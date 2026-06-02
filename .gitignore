@@ -11,3 +11,10 @@ htmlcov/
 .ruff_cache/
 *.joblib
 data/*.csv
+data/*.parquet
+data/*.jsonl
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+node_modules/
+.DS_Store
