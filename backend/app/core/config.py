@@ -20,3 +20,10 @@ class Settings(BaseSettings):
     model_path: str = "backend/app/ml/model.joblib"
     training_data_path: str | None = None
     virustotal_api_key: str | None = None
+    google_safe_browsing_api_key: str | None = None
+
+    @model_validator(mode="after")
+    def require_production_secret(self) -> "Settings":
+        if self.app_env.lower() == "production" and self.secret_key == (
+            "development-only-change-before-deploying"
+        ):
