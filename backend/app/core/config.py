@@ -12,3 +12,11 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    app_env: str = "development"
+    secret_key: str = Field(default="development-only-change-before-deploying", min_length=32)
+    database_url: str = "postgresql+psycopg://phishshield:phishshield@localhost:5432/phishshield"
+    access_token_expire_minutes: int = Field(default=30, gt=0, le=1440)
+    frontend_origins: str = "http://localhost:5173"
+    model_path: str = "backend/app/ml/model.joblib"
+    training_data_path: str | None = None
+    virustotal_api_key: str | None = None
