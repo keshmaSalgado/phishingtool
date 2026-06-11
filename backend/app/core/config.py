@@ -27,3 +27,10 @@ class Settings(BaseSettings):
         if self.app_env.lower() == "production" and self.secret_key == (
             "development-only-change-before-deploying"
         ):
+            raise ValueError("SECRET_KEY must be configured in production")
+        return self
+
+    @property
+    def cors_origins(self) -> list[str]:
+        return [origin.strip() for origin in self.frontend_origins.split(",") if origin.strip()]
+
