@@ -27,3 +27,10 @@ def create_access_token(subject: UUID) -> str:
     )
 
 
+def read_access_token(token: str) -> UUID | None:
+    try:
+        payload = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM])
+        subject = payload.get("sub")
+        return UUID(subject) if isinstance(subject, str) else None
+    except (JWTError, ValueError):
+        return None
