@@ -11,3 +11,9 @@ if TYPE_CHECKING:
     from app.models.scan import Scan
 
 
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    username: Mapped[str] = mapped_column(String(32), unique=True, index=True)
+    email: Mapped[str] = mapped_column(String(320), unique=True, index=True)
