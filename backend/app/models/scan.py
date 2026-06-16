@@ -43,3 +43,10 @@ class Scan(Base):
     detected_indicators: Mapped[list[str]] = mapped_column(JSON)
     scan_status: Mapped[str] = mapped_column(String(24), default="completed")
     created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    user: Mapped["User"] = relationship(back_populates="scans")
+    threat_results: Mapped[list["ThreatIntelligenceResult"]] = relationship(
+        back_populates="scan", cascade="all, delete-orphan"
+    )
