@@ -28,3 +28,10 @@ class Scan(Base):
         Index("ix_scans_user_created", "user_id", "created_at"),
     )
 
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    original_url: Mapped[str] = mapped_column(String(2048))
+    normalized_url: Mapped[str] = mapped_column(String(2048))
+    prediction: Mapped[str] = mapped_column(String(16), index=True)
+    risk_score: Mapped[int] = mapped_column(Integer)
+    confidence: Mapped[float] = mapped_column()
