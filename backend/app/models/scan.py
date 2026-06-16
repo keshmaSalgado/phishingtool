@@ -35,3 +35,11 @@ class Scan(Base):
     prediction: Mapped[str] = mapped_column(String(16), index=True)
     risk_score: Mapped[int] = mapped_column(Integer)
     confidence: Mapped[float] = mapped_column()
+    confidence_kind: Mapped[str] = mapped_column(String(24), default="heuristic")
+    model_prediction: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    model_influences: Mapped[list[str]] = mapped_column(JSON, default=list)
+    explanation: Mapped[str] = mapped_column(String(500))
+    extracted_features: Mapped[dict[str, int | float]] = mapped_column(JSON)
+    detected_indicators: Mapped[list[str]] = mapped_column(JSON)
+    scan_status: Mapped[str] = mapped_column(String(24), default="completed")
+    created_at: Mapped[datetime] = mapped_column(
