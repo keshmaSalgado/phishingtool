@@ -18,3 +18,9 @@ class ThreatIntelligenceResult(Base):
     scan_id: Mapped[UUID] = mapped_column(ForeignKey("scans.id", ondelete="CASCADE"), index=True)
     provider: Mapped[str] = mapped_column(String(32))
     detection_status: Mapped[str] = mapped_column(String(32))
+    detection_details: Mapped[dict[str, int | str | bool | None]] = mapped_column(JSON)
+    checked_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    scan: Mapped["Scan"] = relationship(back_populates="threat_results")
