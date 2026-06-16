@@ -11,3 +11,10 @@ if TYPE_CHECKING:
     from app.models.scan import Scan
 
 
+class ThreatIntelligenceResult(Base):
+    __tablename__ = "threat_intelligence_results"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    scan_id: Mapped[UUID] = mapped_column(ForeignKey("scans.id", ondelete="CASCADE"), index=True)
+    provider: Mapped[str] = mapped_column(String(32))
+    detection_status: Mapped[str] = mapped_column(String(32))
