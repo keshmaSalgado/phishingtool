@@ -20,3 +20,11 @@ if TYPE_CHECKING:
     from app.models.threat_intelligence import ThreatIntelligenceResult
     from app.models.user import User
 
+
+class Scan(Base):
+    __tablename__ = "scans"
+    __table_args__ = (
+        CheckConstraint("risk_score >= 0 AND risk_score <= 100", name="ck_scans_risk_score"),
+        Index("ix_scans_user_created", "user_id", "created_at"),
+    )
+
