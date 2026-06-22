@@ -61,3 +61,10 @@ def upgrade() -> None:
         sa.Column("provider", sa.String(length=32), nullable=False),
         sa.Column("detection_status", sa.String(length=32), nullable=False),
         sa.Column("detection_details", sa.JSON(), nullable=False),
+        sa.Column(
+            "checked_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
+        sa.ForeignKeyConstraint(["scan_id"], ["scans.id"], ondelete="CASCADE"),
+        sa.PrimaryKeyConstraint("id"),
+    )
+    op.create_index(
