@@ -76,3 +76,11 @@ def downgrade() -> None:
     op.drop_index(
         "ix_threat_intelligence_results_scan_id", table_name="threat_intelligence_results"
     )
+    op.drop_table("threat_intelligence_results")
+    op.drop_index("ix_scans_user_created", table_name="scans")
+    op.drop_index("ix_scans_prediction", table_name="scans")
+    op.drop_index("ix_scans_user_id", table_name="scans")
+    op.drop_table("scans")
+    op.drop_index("ix_users_email", table_name="users")
+    op.drop_index("ix_users_username", table_name="users")
+    op.drop_table("users")
