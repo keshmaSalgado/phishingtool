@@ -45,3 +45,11 @@ def upgrade() -> None:
         sa.Column("scan_status", sa.String(length=24), nullable=False),
         sa.Column(
             "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
+        sa.CheckConstraint("risk_score >= 0 AND risk_score <= 100", name="ck_scans_risk_score"),
+        sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
+        sa.PrimaryKeyConstraint("id"),
+    )
+    op.create_index("ix_scans_user_id", "scans", ["user_id"])
+    op.create_index("ix_scans_prediction", "scans", ["prediction"])
+    op.create_index("ix_scans_user_created", "scans", ["user_id", "created_at"])
