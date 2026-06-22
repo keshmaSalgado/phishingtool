@@ -37,3 +37,11 @@ def upgrade() -> None:
         sa.Column("risk_score", sa.Integer(), nullable=False),
         sa.Column("confidence", sa.Float(), nullable=False),
         sa.Column("confidence_kind", sa.String(length=24), nullable=False),
+        sa.Column("model_prediction", sa.String(length=16), nullable=True),
+        sa.Column("model_influences", sa.JSON(), nullable=False),
+        sa.Column("explanation", sa.String(length=500), nullable=False),
+        sa.Column("extracted_features", sa.JSON(), nullable=False),
+        sa.Column("detected_indicators", sa.JSON(), nullable=False),
+        sa.Column("scan_status", sa.String(length=24), nullable=False),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
