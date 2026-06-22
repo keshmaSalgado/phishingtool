@@ -68,3 +68,11 @@ def upgrade() -> None:
         sa.PrimaryKeyConstraint("id"),
     )
     op.create_index(
+        "ix_threat_intelligence_results_scan_id", "threat_intelligence_results", ["scan_id"]
+    )
+
+
+def downgrade() -> None:
+    op.drop_index(
+        "ix_threat_intelligence_results_scan_id", table_name="threat_intelligence_results"
+    )
