@@ -53,3 +53,11 @@ def upgrade() -> None:
     op.create_index("ix_scans_user_id", "scans", ["user_id"])
     op.create_index("ix_scans_prediction", "scans", ["prediction"])
     op.create_index("ix_scans_user_created", "scans", ["user_id", "created_at"])
+
+    op.create_table(
+        "threat_intelligence_results",
+        sa.Column("id", sa.Uuid(), nullable=False),
+        sa.Column("scan_id", sa.Uuid(), nullable=False),
+        sa.Column("provider", sa.String(length=32), nullable=False),
+        sa.Column("detection_status", sa.String(length=32), nullable=False),
+        sa.Column("detection_details", sa.JSON(), nullable=False),
