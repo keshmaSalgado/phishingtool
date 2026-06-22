@@ -29,3 +29,11 @@ def upgrade() -> None:
 
     op.create_table(
         "scans",
+        sa.Column("id", sa.Uuid(), nullable=False),
+        sa.Column("user_id", sa.Uuid(), nullable=False),
+        sa.Column("original_url", sa.String(length=2048), nullable=False),
+        sa.Column("normalized_url", sa.String(length=2048), nullable=False),
+        sa.Column("prediction", sa.String(length=16), nullable=False),
+        sa.Column("risk_score", sa.Integer(), nullable=False),
+        sa.Column("confidence", sa.Float(), nullable=False),
+        sa.Column("confidence_kind", sa.String(length=24), nullable=False),
