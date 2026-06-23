@@ -12,3 +12,10 @@ class ScanResponse(BaseModel):
     id: UUID
     original_url: str
     normalized_url: str
+    prediction: str
+    risk_score: int
+    risk_category: str
+    confidence: float
+    confidence_kind: str
+    model_prediction: str | None
+    model_influences: list[str]
