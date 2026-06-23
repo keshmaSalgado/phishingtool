@@ -19,3 +19,10 @@ class UserResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
+    username: str
+    email: EmailStr
+    created_at: datetime
+
+
+class TokenResponse(BaseModel):
+    access_token: str
