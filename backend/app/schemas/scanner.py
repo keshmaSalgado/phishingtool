@@ -40,3 +40,10 @@ class ThreatCheckRequest(BaseModel):
 
 class ThreatCheckResponse(BaseModel):
     provider: str
+    detection_status: str
+    detection_details: dict[str, int | str | bool | None]
+    checked_at: datetime
+
+
+class ScanORMResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
