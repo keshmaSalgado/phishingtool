@@ -26,3 +26,10 @@ class ScanResponse(BaseModel):
 
 
 class ScanListResponse(BaseModel):
+    items: list[ScanResponse]
+    total: int
+    limit: int
+    offset: int
+
+
+class ThreatCheckRequest(BaseModel):
