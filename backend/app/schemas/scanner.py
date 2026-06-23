@@ -47,3 +47,10 @@ class ThreatCheckResponse(BaseModel):
 
 class ScanORMResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    original_url: str
+    normalized_url: str
+    prediction: str
+    risk_score: int
+    confidence: float
