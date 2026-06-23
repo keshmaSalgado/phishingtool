@@ -19,3 +19,10 @@ class ScanResponse(BaseModel):
     confidence_kind: str
     model_prediction: str | None
     model_influences: list[str]
+    explanation: str
+    extracted_features: dict[str, int | float]
+    detected_indicators: list[str]
+    created_at: datetime
+
+
+class ScanListResponse(BaseModel):
