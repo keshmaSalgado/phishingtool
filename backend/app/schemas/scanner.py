@@ -33,3 +33,10 @@ class ScanListResponse(BaseModel):
 
 
 class ThreatCheckRequest(BaseModel):
+    scan_id: UUID
+    provider: str = Field(pattern=r"^(virustotal|google_safe_browsing)$")
+    confirm_external_submission: bool
+
+
+class ThreatCheckResponse(BaseModel):
+    provider: str
