@@ -84,3 +84,11 @@ def _parse_url(value: str) -> tuple[SplitResult, str, str, str]:
 
     try:
         host = hostname.encode("idna").decode("ascii").lower().rstrip(".")
+    except UnicodeError as exc:
+        raise InvalidURL("URL contains an invalid internationalized hostname") from exc
+    if not host or len(host) > 253:
+        raise InvalidURL("URL contains an invalid hostname")
+
+    try:
+        ip_address(host)
+    except ValueError:
