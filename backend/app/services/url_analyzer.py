@@ -14,3 +14,11 @@ class AnalyzedURL:
     normalized_url: str
     features: dict[str, int | float]
     indicators: list[str]
+
+
+SUSPICIOUS_KEYWORDS = (
+    "account",
+    "authenticate",
+    "billing",
+    "confirm",
+    "credential",
