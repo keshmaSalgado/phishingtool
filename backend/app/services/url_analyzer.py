@@ -37,3 +37,11 @@ SHORTENING_HOSTS = {
     "is.gd",
     "lnkd.in",
     "rb.gy",
+    "rebrand.ly",
+    "tiny.cc",
+    "tinyurl.com",
+    "t.co",
+    "shorturl.at",
+}
+SUSPICIOUS_EXTENSIONS = {
+    ".apk",
