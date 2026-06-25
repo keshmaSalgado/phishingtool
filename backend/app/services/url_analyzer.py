@@ -6,3 +6,11 @@ from urllib.parse import SplitResult, urlsplit, urlunsplit
 
 class InvalidURL(ValueError):
     pass
+
+
+@dataclass(frozen=True)
+class AnalyzedURL:
+    original_url: str
+    normalized_url: str
+    features: dict[str, int | float]
+    indicators: list[str]
