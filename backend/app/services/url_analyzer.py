@@ -92,3 +92,11 @@ def _parse_url(value: str) -> tuple[SplitResult, str, str, str]:
     try:
         ip_address(host)
     except ValueError:
+        labels = host.split(".")
+        if any(
+            not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label) for label in labels
+        ):
+            raise InvalidURL("URL contains an invalid hostname")
+
+    authority = f"[{host}]" if ":" in host else host
+    if port is not None and not (
