@@ -53,3 +53,11 @@ SUSPICIOUS_EXTENSIONS = {
     ".js",
     ".msi",
     ".ps1",
+    ".scr",
+    ".vbs",
+}
+SPECIAL_CHARACTERS = set("!$%&()*+,;=[]^_`{|}~")
+
+
+def _parse_url(value: str) -> tuple[SplitResult, str, str, str]:
+    if not isinstance(value, str) or not value:
