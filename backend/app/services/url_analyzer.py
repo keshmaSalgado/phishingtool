@@ -116,3 +116,11 @@ def _parse_url(value: str) -> tuple[SplitResult, str, str, str]:
                 for delimiter in "/?#"
                 if (position := candidate.find(delimiter, scheme_end)) >= 0
             ),
+            default=len(candidate),
+        )
+        raw_authority = candidate[scheme_end:authority_end]
+        original_authority = f"redacted@{raw_authority.rsplit('@', 1)[-1]}"
+        redacted_candidate = candidate[:scheme_end] + original_authority + candidate[authority_end:]
+        original_url = redacted_candidate if "://" in value else redacted_candidate[8:]
+
+    normalized = urlunsplit(
