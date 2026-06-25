@@ -45,3 +45,11 @@ SHORTENING_HOSTS = {
 }
 SUSPICIOUS_EXTENSIONS = {
     ".apk",
+    ".bat",
+    ".cmd",
+    ".exe",
+    ".hta",
+    ".iso",
+    ".js",
+    ".msi",
+    ".ps1",
