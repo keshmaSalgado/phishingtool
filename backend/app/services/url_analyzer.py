@@ -77,3 +77,10 @@ def _parse_url(value: str) -> tuple[SplitResult, str, str, str]:
     except ValueError as exc:
         raise InvalidURL("URL contains an invalid host or port") from exc
 
+    if parsed.scheme.lower() not in {"http", "https"} or not hostname:
+        raise InvalidURL("Only absolute http and https URLs are supported")
+    if "%" in hostname:
+        raise InvalidURL("Scoped IP addresses are not supported")
+
+    try:
+        host = hostname.encode("idna").decode("ascii").lower().rstrip(".")
