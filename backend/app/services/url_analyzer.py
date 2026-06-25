@@ -69,3 +69,11 @@ def _parse_url(value: str) -> tuple[SplitResult, str, str, str]:
     if any(character.isspace() for character in value):
         raise InvalidURL("URL must not contain whitespace")
 
+    candidate = value if "://" in value else f"https://{value}"
+    try:
+        parsed = urlsplit(candidate)
+        hostname = parsed.hostname
+        port = parsed.port
+    except ValueError as exc:
+        raise InvalidURL("URL contains an invalid host or port") from exc
+
