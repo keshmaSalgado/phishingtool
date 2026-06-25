@@ -100,3 +100,11 @@ def _parse_url(value: str) -> tuple[SplitResult, str, str, str]:
 
     authority = f"[{host}]" if ":" in host else host
     if port is not None and not (
+        (parsed.scheme.lower() == "https" and port == 443)
+        or (parsed.scheme.lower() == "http" and port == 80)
+    ):
+        authority = f"{authority}:{port}"
+    if parsed.username is not None or parsed.password is not None:
+        authority = f"redacted@{authority}"
+
+    original_url = value
