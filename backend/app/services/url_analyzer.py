@@ -61,3 +61,11 @@ SPECIAL_CHARACTERS = set("!$%&()*+,;=[]^_`{|}~")
 
 def _parse_url(value: str) -> tuple[SplitResult, str, str, str]:
     if not isinstance(value, str) or not value:
+        raise InvalidURL("Enter a non-empty http or https URL")
+    if len(value) > 2048:
+        raise InvalidURL("URL must be 2048 characters or fewer")
+    if any(ord(character) < 32 or ord(character) == 127 for character in value):
+        raise InvalidURL("URL must not contain control characters")
+    if any(character.isspace() for character in value):
+        raise InvalidURL("URL must not contain whitespace")
+
