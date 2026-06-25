@@ -108,3 +108,11 @@ def _parse_url(value: str) -> tuple[SplitResult, str, str, str]:
         authority = f"redacted@{authority}"
 
     original_url = value
+    if parsed.username is not None or parsed.password is not None:
+        scheme_end = candidate.find("://") + 3
+        authority_end = min(
+            (
+                position
+                for delimiter in "/?#"
+                if (position := candidate.find(delimiter, scheme_end)) >= 0
+            ),
