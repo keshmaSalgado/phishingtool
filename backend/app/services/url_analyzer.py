@@ -29,3 +29,11 @@ SUSPICIOUS_KEYWORDS = (
     "secure",
     "signin",
     "verify",
+    "wallet",
+)
+SHORTENING_HOSTS = {
+    "bit.ly",
+    "cutt.ly",
+    "is.gd",
+    "lnkd.in",
+    "rb.gy",
