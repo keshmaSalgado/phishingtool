@@ -124,3 +124,11 @@ def _parse_url(value: str) -> tuple[SplitResult, str, str, str]:
         original_url = redacted_candidate if "://" in value else redacted_candidate[8:]
 
     normalized = urlunsplit(
+        (parsed.scheme.lower(), authority, parsed.path or "/", parsed.query, parsed.fragment)
+    )
+    return parsed, host, normalized, original_url
+
+
+def analyze_url(value: str) -> AnalyzedURL:
+    parsed, host, normalized, original_url = _parse_url(value)
+    labels = host.split(".")
