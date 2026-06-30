@@ -187,3 +187,11 @@ def analyze_url(value: str) -> AnalyzedURL:
         "has_nonstandard_port": int(
             parsed.port is not None
             and parsed.port not in ({443} if parsed.scheme.lower() == "https" else {80})
+        ),
+        "path_depth": sum(1 for segment in parsed.path.split("/") if segment),
+    }
+
+    indicators: list[str] = []
+    if is_ip:
+        indicators.append("The URL uses a literal IP address instead of a domain name.")
+    if features["uses_private_ip"]:
