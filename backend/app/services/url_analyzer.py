@@ -179,3 +179,11 @@ def analyze_url(value: str) -> AnalyzedURL:
             host.startswith("xn--")
             or any(label.startswith("xn--") for label in labels)
             or (not is_ip and len(labels) > 6)
+            or len(host) > 45
+            or (not is_ip and all(label.isdigit() for label in labels))
+        ),
+        "suspicious_extension": int(bool(extension)),
+        "query_parameter_count": query_count,
+        "has_nonstandard_port": int(
+            parsed.port is not None
+            and parsed.port not in ({443} if parsed.scheme.lower() == "https" else {80})
