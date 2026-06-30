@@ -218,3 +218,11 @@ def analyze_url(value: str) -> AnalyzedURL:
         indicators.append(f"The URL path ends in a potentially risky {extension} file extension.")
     if query_count >= 6:
         indicators.append("The URL contains many query parameters.")
+    if features["has_nonstandard_port"]:
+        indicators.append("The URL uses a non-standard web port.")
+    return AnalyzedURL(
+        original_url=original_url,
+        normalized_url=normalized,
+        features=features,
+        indicators=indicators,
+    )
