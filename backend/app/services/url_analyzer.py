@@ -195,3 +195,10 @@ def analyze_url(value: str) -> AnalyzedURL:
     if is_ip:
         indicators.append("The URL uses a literal IP address instead of a domain name.")
     if features["uses_private_ip"]:
+        indicators.append("The IP address is not globally routable.")
+    if features["uses_local_hostname"]:
+        indicators.append("The hostname uses a local or reserved domain suffix.")
+    if len(value) >= 75:
+        indicators.append("The URL is unusually long.")
+    if features["host_length"] > 45:
+        indicators.append("The hostname is unusually long.")
