@@ -132,3 +132,11 @@ def _parse_url(value: str) -> tuple[SplitResult, str, str, str]:
 def analyze_url(value: str) -> AnalyzedURL:
     parsed, host, normalized, original_url = _parse_url(value)
     labels = host.split(".")
+    try:
+        ip_address(host)
+        is_ip = 1
+    except ValueError:
+        is_ip = 0
+
+    full_url = value.lower()
+    path = parsed.path.lower()
