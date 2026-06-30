@@ -155,3 +155,11 @@ def analyze_url(value: str) -> AnalyzedURL:
         "hyphen_count": host.count("-"),
         "special_character_count": sum(character in SPECIAL_CHARACTERS for character in value),
         "uses_ip_address": is_ip,
+        "uses_private_ip": int(is_ip and not ip_address(host).is_global),
+        "uses_local_hostname": int(
+            host == "localhost"
+            or host.endswith(
+                (
+                    ".localhost",
+                    ".local",
+                    ".internal",
