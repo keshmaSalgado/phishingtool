@@ -171,3 +171,11 @@ def analyze_url(value: str) -> AnalyzedURL:
                 )
             )
         ),
+        "uses_https": int(parsed.scheme.lower() == "https"),
+        "suspicious_keyword_count": keyword_count,
+        "has_at_symbol": int("@" in value),
+        "uses_shortener": shortener,
+        "unusual_domain_structure": int(
+            host.startswith("xn--")
+            or any(label.startswith("xn--") for label in labels)
+            or (not is_ip and len(labels) > 6)
