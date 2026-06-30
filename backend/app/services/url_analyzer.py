@@ -163,3 +163,11 @@ def analyze_url(value: str) -> AnalyzedURL:
                     ".localhost",
                     ".local",
                     ".internal",
+                    ".test",
+                    ".invalid",
+                    ".example",
+                    ".home.arpa",
+                    ".onion",
+                )
+            )
+        ),
