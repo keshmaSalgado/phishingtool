@@ -140,3 +140,10 @@ def analyze_url(value: str) -> AnalyzedURL:
 
     full_url = value.lower()
     path = parsed.path.lower()
+    extension = next(
+        (suffix for suffix in SUSPICIOUS_EXTENSIONS if path.endswith(suffix)),
+        "",
+    )
+    shortener = int(host in SHORTENING_HOSTS)
+    keyword_count = sum(full_url.count(keyword) for keyword in SUSPICIOUS_KEYWORDS)
+    query_count = sum(1 for part in parsed.query.split("&") if part) if parsed.query else 0
