@@ -147,3 +147,11 @@ def analyze_url(value: str) -> AnalyzedURL:
     shortener = int(host in SHORTENING_HOSTS)
     keyword_count = sum(full_url.count(keyword) for keyword in SUSPICIOUS_KEYWORDS)
     query_count = sum(1 for part in parsed.query.split("&") if part) if parsed.query else 0
+    features: dict[str, int | float] = {
+        "url_length": len(value),
+        "host_length": len(host),
+        "dot_count": host.count("."),
+        "subdomain_count": max(0, len(labels) - 2) if not is_ip else 0,
+        "hyphen_count": host.count("-"),
+        "special_character_count": sum(character in SPECIAL_CHARACTERS for character in value),
+        "uses_ip_address": is_ip,
