@@ -202,3 +202,11 @@ def analyze_url(value: str) -> AnalyzedURL:
         indicators.append("The URL is unusually long.")
     if features["host_length"] > 45:
         indicators.append("The hostname is unusually long.")
+    if features["subdomain_count"] >= 4:
+        indicators.append("The hostname contains multiple subdomain levels.")
+    if features["hyphen_count"] >= 3:
+        indicators.append("The hostname contains several hyphens.")
+    if keyword_count:
+        indicators.append("The URL contains account or credential-related keywords.")
+    if features["has_at_symbol"]:
+        indicators.append("The URL contains an @ symbol, which can obscure the actual host.")
