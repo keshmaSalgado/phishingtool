@@ -210,3 +210,11 @@ def analyze_url(value: str) -> AnalyzedURL:
         indicators.append("The URL contains account or credential-related keywords.")
     if features["has_at_symbol"]:
         indicators.append("The URL contains an @ symbol, which can obscure the actual host.")
+    if shortener:
+        indicators.append("The hostname belongs to a known URL-shortening service.")
+    if features["unusual_domain_structure"]:
+        indicators.append("The hostname has an unusual structure or internationalized label.")
+    if extension:
+        indicators.append(f"The URL path ends in a potentially risky {extension} file extension.")
+    if query_count >= 6:
+        indicators.append("The URL contains many query parameters.")
