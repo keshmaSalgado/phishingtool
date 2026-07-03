@@ -69,3 +69,11 @@ async def check_provider(url: str, provider: str) -> tuple[str, dict[str, int | 
     try:
         async with httpx.AsyncClient(timeout=8.0, follow_redirects=False) as client:
             if provider == "virustotal":
+                response = await client.get(endpoint, headers=headers)
+            else:
+                response = await client.post(endpoint, params=params, json=payload)
+    except httpx.TimeoutException:
+        return "provider_timeout", {"message": "Threat intelligence provider timed out."}
+    except httpx.RequestError:
+        return "provider_unavailable", {"message": "Threat intelligence provider is unavailable."}
+
