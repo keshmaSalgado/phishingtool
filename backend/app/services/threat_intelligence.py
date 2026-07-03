@@ -53,3 +53,11 @@ async def check_provider(url: str, provider: str) -> tuple[str, dict[str, int | 
         endpoint = "https://safebrowsing.googleapis.com/v4/threatMatches:find"
         headers = {}
         params = {"key": settings.google_safe_browsing_api_key}
+    else:
+        raise ValueError("Unsupported threat intelligence provider")
+
+    payload = {
+        "client": {"clientId": "phishshield-ai", "clientVersion": "0.1.0"},
+        "threatInfo": {
+            "threatTypes": ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE"],
+            "platformTypes": ["ANY_PLATFORM"],
