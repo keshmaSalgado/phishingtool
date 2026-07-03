@@ -22,3 +22,10 @@ def _validate_public_target(url: str) -> None:
         blocked_suffixes = (
             ".localhost",
             ".local",
+            ".internal",
+            ".test",
+            ".invalid",
+            ".example",
+            ".home.arpa",
+            ".onion",
+        )
