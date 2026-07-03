@@ -77,3 +77,11 @@ async def check_provider(url: str, provider: str) -> tuple[str, dict[str, int | 
     except httpx.RequestError:
         return "provider_unavailable", {"message": "Threat intelligence provider is unavailable."}
 
+    if response.status_code == 429:
+        return "rate_limited", {"message": "Provider rate limit reached; no verdict was returned."}
+    if response.status_code == 404 and provider == "virustotal":
+        return "not_found", {"message": "No VirusTotal report was found for this URL."}
+    if response.status_code != 200:
+        return "provider_unavailable", {"message": "Provider returned no usable verdict."}
+
+    try:
