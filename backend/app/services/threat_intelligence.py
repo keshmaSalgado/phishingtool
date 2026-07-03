@@ -45,3 +45,11 @@ async def check_provider(url: str, provider: str) -> tuple[str, dict[str, int | 
             return "not_configured", {"message": "VirusTotal API key is not configured."}
         url_id = base64.urlsafe_b64encode(url.encode()).decode().rstrip("=")
         endpoint = f"https://www.virustotal.com/api/v3/urls/{url_id}"
+        headers = {"x-apikey": settings.virustotal_api_key}
+        params = None
+    elif provider == "google_safe_browsing":
+        if not settings.google_safe_browsing_api_key:
+            return "not_configured", {"message": "Google Safe Browsing API key is not configured."}
+        endpoint = "https://safebrowsing.googleapis.com/v4/threatMatches:find"
+        headers = {}
+        params = {"key": settings.google_safe_browsing_api_key}
