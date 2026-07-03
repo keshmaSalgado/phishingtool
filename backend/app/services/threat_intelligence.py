@@ -61,3 +61,11 @@ async def check_provider(url: str, provider: str) -> tuple[str, dict[str, int | 
         "threatInfo": {
             "threatTypes": ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE"],
             "platformTypes": ["ANY_PLATFORM"],
+            "threatEntryTypes": ["URL"],
+            "threatEntries": [{"url": url}],
+        },
+    }
+
+    try:
+        async with httpx.AsyncClient(timeout=8.0, follow_redirects=False) as client:
+            if provider == "virustotal":
