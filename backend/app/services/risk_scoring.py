@@ -25,3 +25,10 @@ def score_features(features: dict[str, int | float]) -> RiskAssessment:
     score += 8 if features["query_parameter_count"] >= 6 else 0
     score += 10 if features["special_character_count"] >= 8 else 0
     score += 5 if features["has_nonstandard_port"] else 0
+    score = min(score, 100)
+
+    prediction = "safe" if score < 30 else "suspicious" if score < 60 else "phishing"
+    category = (
+        "low" if score < 30 else "medium" if score < 60 else "high" if score < 80 else "critical"
+    )
+    return RiskAssessment(score=score, prediction=prediction, category=category)
