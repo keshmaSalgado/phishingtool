@@ -18,3 +18,10 @@ def score_features(features: dict[str, int | float]) -> RiskAssessment:
     score += 25 if features["uses_shortener"] else 0
     score += 14 if features["suspicious_extension"] else 0
     score += 15 if features["unusual_domain_structure"] else 0
+    score += 15 if features["subdomain_count"] >= 4 else 0
+    score += 8 if features["hyphen_count"] >= 3 else 0
+    score += 8 if features["url_length"] >= 75 else 0
+    score += 14 if features["url_length"] >= 150 else 0
+    score += 8 if features["query_parameter_count"] >= 6 else 0
+    score += 10 if features["special_character_count"] >= 8 else 0
+    score += 5 if features["has_nonstandard_port"] else 0
