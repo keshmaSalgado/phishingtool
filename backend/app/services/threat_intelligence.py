@@ -37,3 +37,11 @@ def _validate_public_target(url: str) -> None:
             "Private, loopback, and reserved IP addresses cannot be submitted"
         )
 
+
+async def check_provider(url: str, provider: str) -> tuple[str, dict[str, int | str | bool | None]]:
+    _validate_public_target(url)
+    if provider == "virustotal":
+        if not settings.virustotal_api_key:
+            return "not_configured", {"message": "VirusTotal API key is not configured."}
+        url_id = base64.urlsafe_b64encode(url.encode()).decode().rstrip("=")
+        endpoint = f"https://www.virustotal.com/api/v3/urls/{url_id}"
