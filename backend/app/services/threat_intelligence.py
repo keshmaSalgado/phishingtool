@@ -29,3 +29,11 @@ def _validate_public_target(url: str) -> None:
             ".home.arpa",
             ".onion",
         )
+        if "." not in host or host == "localhost" or host.endswith(blocked_suffixes):
+            raise UnsafeExternalCheck("Local or reserved hostnames cannot be submitted externally")
+        return
+    if not address.is_global:
+        raise UnsafeExternalCheck(
+            "Private, loopback, and reserved IP addresses cannot be submitted"
+        )
+
