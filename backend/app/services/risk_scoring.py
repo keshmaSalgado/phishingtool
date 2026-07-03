@@ -12,3 +12,9 @@ def score_features(features: dict[str, int | float]) -> RiskAssessment:
     score = 0
     score += 40 if features["uses_ip_address"] else 0
     score += 35 if features["uses_private_ip"] else 0
+    score += 30 if features["uses_local_hostname"] else 0
+    score += min(int(features["suspicious_keyword_count"]), 3) * 10
+    score += 25 if features["has_at_symbol"] else 0
+    score += 25 if features["uses_shortener"] else 0
+    score += 14 if features["suspicious_extension"] else 0
+    score += 15 if features["unusual_domain_structure"] else 0
