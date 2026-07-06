@@ -100,3 +100,11 @@ async def check_provider(url: str, provider: str) -> tuple[str, dict[str, int | 
         suspicious = int(stats.get("suspicious", 0))
         details: dict[str, int | str | bool | None] = {
             "malicious_detections": malicious,
+            "suspicious_detections": suspicious,
+        }
+        return (
+            "malicious" if malicious else "suspicious" if suspicious else "no_detections"
+        ), details
+
+    matches = data.get("matches", [])
+    if not isinstance(matches, list):
