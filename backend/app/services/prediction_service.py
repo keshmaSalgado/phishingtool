@@ -57,3 +57,11 @@ def predict(
     severity = {"safe": 0, "suspicious": 1, "phishing": 2}
     prediction = max((model_prediction, risk.prediction), key=severity.__getitem__)
     influences = []
+    confidence = 0.5
+    if hasattr(model, "predict_proba"):
+        probabilities = model.predict_proba(row)[0]
+        classes = list(model.classes_)
+        prediction_index = classes.index(model_prediction)
+        confidence = float(probabilities[prediction_index])
+        base_score = float(probabilities[prediction_index])
+        sensitivities = []
