@@ -108,3 +108,11 @@ async def check_provider(url: str, provider: str) -> tuple[str, dict[str, int | 
 
     matches = data.get("matches", [])
     if not isinstance(matches, list):
+        return "provider_unavailable", {"message": "Provider returned an unreadable report."}
+    details = {
+        "threat_match_count": len(matches),
+        "threat_types": ", ".join(
+            sorted({str(item.get("threatType", "unknown")) for item in matches})
+        ),
+    }
+    return ("malicious" if matches else "no_detections"), details
