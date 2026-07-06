@@ -43,3 +43,10 @@ def _load_model() -> Any | None:
 def predict(
     features: dict[str, int | float],
 ) -> tuple[RiskAssessment, float, str, str | None, list[str]]:
+    risk = score_features(features)
+    model = _load_model()
+    if model is None:
+        return risk, min(0.95, 0.55 + risk.score / 250), "heuristic", None, []
+
+    row = [[float(features[name]) for name in FEATURE_ORDER]]
+    model_prediction = str(model.predict(row)[0]).lower()
