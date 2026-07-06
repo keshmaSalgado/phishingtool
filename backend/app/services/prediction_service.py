@@ -20,3 +20,11 @@ FEATURE_ORDER = (
     "uses_https",
     "suspicious_keyword_count",
     "has_at_symbol",
+    "uses_shortener",
+    "unusual_domain_structure",
+    "suspicious_extension",
+    "query_parameter_count",
+    "has_nonstandard_port",
+    "path_depth",
+)
+
