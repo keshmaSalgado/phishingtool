@@ -92,3 +92,11 @@ async def check_provider(url: str, provider: str) -> tuple[str, dict[str, int | 
         return "provider_unavailable", {"message": "Provider returned an unreadable response."}
     if provider == "virustotal":
         result_data = data.get("data")
+        attributes = result_data.get("attributes") if isinstance(result_data, dict) else None
+        stats = attributes.get("last_analysis_stats", {}) if isinstance(attributes, dict) else {}
+        if not isinstance(stats, dict):
+            return "provider_unavailable", {"message": "Provider returned an unreadable report."}
+        malicious = int(stats.get("malicious", 0))
+        suspicious = int(stats.get("suspicious", 0))
+        details: dict[str, int | str | bool | None] = {
+            "malicious_detections": malicious,
