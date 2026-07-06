@@ -65,3 +65,10 @@ def predict(
         confidence = float(probabilities[prediction_index])
         base_score = float(probabilities[prediction_index])
         sensitivities = []
+        for index, name in enumerate(FEATURE_ORDER):
+            if row[0][index] == 0:
+                continue
+            counterfactual = [row[0].copy()]
+            counterfactual[0][index] = 0
+            counterfactual_score = float(model.predict_proba(counterfactual)[0][prediction_index])
+            delta = base_score - counterfactual_score
