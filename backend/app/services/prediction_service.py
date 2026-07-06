@@ -72,3 +72,11 @@ def predict(
             counterfactual[0][index] = 0
             counterfactual_score = float(model.predict_proba(counterfactual)[0][prediction_index])
             delta = base_score - counterfactual_score
+            if abs(delta) >= 0.01:
+                sensitivities.append((abs(delta), name, row[0][index], delta))
+        sensitivities.sort(reverse=True)
+        influences = [
+            f"Setting {name.replace('_', ' ')} from {value:g} to 0 changed the model's "
+            f"{model_prediction} score by {delta * 100:+.1f} percentage points."
+            for _, name, value, delta in sensitivities[:5]
+        ]
