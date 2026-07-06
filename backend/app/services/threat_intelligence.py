@@ -85,3 +85,10 @@ async def check_provider(url: str, provider: str) -> tuple[str, dict[str, int | 
         return "provider_unavailable", {"message": "Provider returned no usable verdict."}
 
     try:
+        data = response.json()
+    except ValueError:
+        return "provider_unavailable", {"message": "Provider returned an unreadable response."}
+    if not isinstance(data, dict):
+        return "provider_unavailable", {"message": "Provider returned an unreadable response."}
+    if provider == "virustotal":
+        result_data = data.get("data")
