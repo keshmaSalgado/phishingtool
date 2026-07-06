@@ -35,3 +35,11 @@ def _load_model() -> Any | None:
     if not path.is_file():
         return None
     artifact = joblib.load(path)
+    if not isinstance(artifact, dict) or artifact.get("feature_order") != list(FEATURE_ORDER):
+        raise RuntimeError("The configured model artifact has an incompatible feature schema")
+    return artifact["model"]
+
+
+def predict(
+    features: dict[str, int | float],
+) -> tuple[RiskAssessment, float, str, str | None, list[str]]:
