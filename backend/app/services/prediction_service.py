@@ -28,3 +28,10 @@ FEATURE_ORDER = (
     "path_depth",
 )
 
+
+@lru_cache(maxsize=1)
+def _load_model() -> Any | None:
+    path = Path(settings.model_path)
+    if not path.is_file():
+        return None
+    artifact = joblib.load(path)
