@@ -50,3 +50,10 @@ def predict(
 
     row = [[float(features[name]) for name in FEATURE_ORDER]]
     model_prediction = str(model.predict(row)[0]).lower()
+    aliases = {"legitimate": "safe", "benign": "safe", "malicious": "phishing"}
+    model_prediction = aliases.get(model_prediction, model_prediction)
+    if model_prediction not in {"safe", "suspicious", "phishing"}:
+        raise RuntimeError("The configured model returned an unsupported classification")
+    severity = {"safe": 0, "suspicious": 1, "phishing": 2}
+    prediction = max((model_prediction, risk.prediction), key=severity.__getitem__)
+    influences = []
