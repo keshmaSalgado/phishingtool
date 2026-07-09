@@ -52,3 +52,11 @@ def _dataset_features(frame: pd.DataFrame) -> tuple[list[list[float]], list[str]
     for row_number, row in frame.iterrows():
         try:
             analyzed = analyze_url(str(row["url"]))
+            label = _label(row["label"])
+        except (InvalidURL, ValueError) as exc:
+            raise ValueError(f"Invalid dataset row {row_number + 2}: {exc}") from exc
+        existing = examples.get(analyzed.normalized_url)
+        if existing and existing[1] != label:
+            raise ValueError(f"Conflicting labels for normalized URL at row {row_number + 2}")
+        examples[analyzed.normalized_url] = (
+            [float(analyzed.features[name]) for name in FEATURE_ORDER],
