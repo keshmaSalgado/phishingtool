@@ -37,3 +37,11 @@ LABELS = {
 }
 
 
+def _label(value: Any) -> str:
+    normalized = str(value).strip().lower()
+    if normalized not in LABELS:
+        raise ValueError(f"Unsupported label {value!r}; use safe, suspicious, or phishing labels")
+    return LABELS[normalized]
+
+
+def _dataset_features(frame: pd.DataFrame) -> tuple[list[list[float]], list[str], list[str]]:
