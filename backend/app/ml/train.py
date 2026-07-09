@@ -45,3 +45,10 @@ def _label(value: Any) -> str:
 
 
 def _dataset_features(frame: pd.DataFrame) -> tuple[list[list[float]], list[str], list[str]]:
+    required = {"url", "label"}
+    if not required.issubset(frame.columns):
+        raise ValueError("CSV must contain 'url' and 'label' columns")
+    examples: dict[str, tuple[list[float], str]] = {}
+    for row_number, row in frame.iterrows():
+        try:
+            analyzed = analyze_url(str(row["url"]))
