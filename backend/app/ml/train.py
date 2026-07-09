@@ -29,3 +29,11 @@ LABELS = {
     "benign": "safe",
     "good": "safe",
     "0": "safe",
+    "suspicious": "suspicious",
+    "phishing": "phishing",
+    "malicious": "phishing",
+    "bad": "phishing",
+    "1": "phishing",
+}
+
+
