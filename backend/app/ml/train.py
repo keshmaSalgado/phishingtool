@@ -60,3 +60,11 @@ def _dataset_features(frame: pd.DataFrame) -> tuple[list[list[float]], list[str]
             raise ValueError(f"Conflicting labels for normalized URL at row {row_number + 2}")
         examples[analyzed.normalized_url] = (
             [float(analyzed.features[name]) for name in FEATURE_ORDER],
+            label,
+        )
+    if len(examples) < 4:
+        raise ValueError("At least four unique labeled URLs are required")
+    rows = list(examples.values())
+    return [features for features, _ in rows], [label for _, label in rows], list(examples)
+
+
