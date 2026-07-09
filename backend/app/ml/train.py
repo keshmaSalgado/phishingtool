@@ -21,3 +21,11 @@ from sklearn.tree import DecisionTreeClassifier
 
 from app.core.config import settings
 from app.services.prediction_service import FEATURE_ORDER
+from app.services.url_analyzer import InvalidURL, analyze_url
+
+LABELS = {
+    "safe": "safe",
+    "legitimate": "safe",
+    "benign": "safe",
+    "good": "safe",
+    "0": "safe",
