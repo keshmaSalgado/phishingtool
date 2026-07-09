@@ -80,3 +80,10 @@ def predict(
             f"{model_prediction} score by {delta * 100:+.1f} percentage points."
             for _, name, value, delta in sensitivities[:5]
         ]
+    return (
+        RiskAssessment(score=risk.score, prediction=prediction, category=risk.category),
+        confidence,
+        "model",
+        model_prediction,
+        influences,
+    )
