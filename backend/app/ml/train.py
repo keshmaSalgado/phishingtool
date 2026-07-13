@@ -91,3 +91,11 @@ def _evaluate(model: Any, x_test: list[list[float]], y_test: list[str]) -> dict[
                     probabilities[:, 1],
                 )
             )
+        else:
+            metrics["roc_auc_ovr_macro"] = float(
+                roc_auc_score(
+                    y_test,
+                    probabilities,
+                    labels=model.classes_,
+                    multi_class="ovr",
+                    average="macro",
