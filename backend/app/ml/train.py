@@ -114,3 +114,11 @@ def train(data_path: Path, model_path: Path) -> dict[str, Any]:
             "Every class must contain at least two unique URLs for stratified evaluation"
         )
 
+    class_count = len(label_counts)
+    test_count = max(class_count, math.ceil(len(labels) * 0.2))
+    if len(labels) - test_count < class_count:
+        raise ValueError("Dataset is too small to keep every class in both train and test splits")
+    x_train, x_test, y_train, y_test = train_test_split(
+        features,
+        labels,
+        test_size=test_count,
