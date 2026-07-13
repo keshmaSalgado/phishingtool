@@ -83,3 +83,11 @@ def _evaluate(model: Any, x_test: list[list[float]], y_test: list[str]) -> dict[
     }
     if hasattr(model, "predict_proba") and set(y_test) == set(model.classes_):
         probabilities = model.predict_proba(x_test)
+        if len(model.classes_) == 2:
+            positive_label = model.classes_[1]
+            metrics["roc_auc"] = float(
+                roc_auc_score(
+                    [int(label == positive_label) for label in y_test],
+                    probabilities[:, 1],
+                )
+            )
