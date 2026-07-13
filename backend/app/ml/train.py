@@ -138,3 +138,10 @@ def train(data_path: Path, model_path: Path) -> dict[str, Any]:
             max_depth=12,
             class_weight="balanced",
             random_state=42,
+        ),
+    }
+    evaluated = {}
+    for name, model in candidates.items():
+        model.fit(x_train, y_train)
+        evaluated[name] = _evaluate(model, x_test, y_test)
+    winner_name = max(evaluated, key=lambda name: evaluated[name]["f1_macro"])
