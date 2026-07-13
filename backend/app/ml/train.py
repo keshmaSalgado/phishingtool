@@ -130,3 +130,11 @@ def train(data_path: Path, model_path: Path) -> dict[str, Any]:
         "random_forest": RandomForestClassifier(
             n_estimators=300,
             max_features="sqrt",
+            class_weight="balanced",
+            random_state=42,
+            n_jobs=-1,
+        ),
+        "decision_tree": DecisionTreeClassifier(
+            max_depth=12,
+            class_weight="balanced",
+            random_state=42,
