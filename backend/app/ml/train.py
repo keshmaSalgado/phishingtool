@@ -107,3 +107,10 @@ def _evaluate(model: Any, x_test: list[list[float]], y_test: list[str]) -> dict[
 def train(data_path: Path, model_path: Path) -> dict[str, Any]:
     raw_bytes = data_path.read_bytes()
     frame = pd.read_csv(data_path)
+    features, labels, normalized_urls = _dataset_features(frame)
+    label_counts = pd.Series(labels).value_counts()
+    if label_counts.min() < 2:
+        raise ValueError(
+            "Every class must contain at least two unique URLs for stratified evaluation"
+        )
+
