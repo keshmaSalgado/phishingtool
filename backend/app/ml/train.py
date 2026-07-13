@@ -145,3 +145,11 @@ def train(data_path: Path, model_path: Path) -> dict[str, Any]:
         model.fit(x_train, y_train)
         evaluated[name] = _evaluate(model, x_test, y_test)
     winner_name = max(evaluated, key=lambda name: evaluated[name]["f1_macro"])
+    winner = candidates[winner_name]
+    winner.fit(features, labels)
+    model_path.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(
+        {
+            "model": winner,
+            "feature_order": list(FEATURE_ORDER),
+            "classes": list(winner.classes_),
