@@ -68,3 +68,11 @@ def _dataset_features(frame: pd.DataFrame) -> tuple[list[list[float]], list[str]
     return [features for features, _ in rows], [label for _, label in rows], list(examples)
 
 
+def _evaluate(model: Any, x_test: list[list[float]], y_test: list[str]) -> dict[str, Any]:
+    predicted = model.predict(x_test)
+    labels = sorted(set(y_test) | set(predicted))
+    metrics: dict[str, Any] = {
+        "accuracy": float(accuracy_score(y_test, predicted)),
+        "precision_macro": float(
+            precision_score(y_test, predicted, average="macro", zero_division=0)
+        ),
