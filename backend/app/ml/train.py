@@ -76,3 +76,10 @@ def _evaluate(model: Any, x_test: list[list[float]], y_test: list[str]) -> dict[
         "precision_macro": float(
             precision_score(y_test, predicted, average="macro", zero_division=0)
         ),
+        "recall_macro": float(recall_score(y_test, predicted, average="macro", zero_division=0)),
+        "f1_macro": float(f1_score(y_test, predicted, average="macro", zero_division=0)),
+        "labels": labels,
+        "confusion_matrix": confusion_matrix(y_test, predicted, labels=labels).tolist(),
+    }
+    if hasattr(model, "predict_proba") and set(y_test) == set(model.classes_):
+        probabilities = model.predict_proba(x_test)
