@@ -153,3 +153,11 @@ def train(data_path: Path, model_path: Path) -> dict[str, Any]:
             "model": winner,
             "feature_order": list(FEATURE_ORDER),
             "classes": list(winner.classes_),
+            "selected_model": winner_name,
+            "evaluation": evaluated,
+            "dataset_sha256": hashlib.sha256(raw_bytes).hexdigest(),
+            "dataset_rows": len(normalized_urls),
+        },
+        model_path,
+    )
+    return {
