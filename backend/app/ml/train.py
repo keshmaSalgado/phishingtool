@@ -122,3 +122,11 @@ def train(data_path: Path, model_path: Path) -> dict[str, Any]:
         features,
         labels,
         test_size=test_count,
+        random_state=42,
+        stratify=labels,
+    )
+
+    candidates = {
+        "random_forest": RandomForestClassifier(
+            n_estimators=300,
+            max_features="sqrt",
