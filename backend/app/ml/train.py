@@ -99,3 +99,11 @@ def _evaluate(model: Any, x_test: list[list[float]], y_test: list[str]) -> dict[
                     labels=model.classes_,
                     multi_class="ovr",
                     average="macro",
+                )
+            )
+    return metrics
+
+
+def train(data_path: Path, model_path: Path) -> dict[str, Any]:
+    raw_bytes = data_path.read_bytes()
+    frame = pd.read_csv(data_path)
