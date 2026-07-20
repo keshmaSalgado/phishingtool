@@ -6,3 +6,11 @@ from app.api.dependencies import CurrentUser, DatabaseSession
 from app.core.limiter import limiter
 from app.core.security import create_access_token, hash_password, verify_password
 from app.models.user import User
+from app.schemas.auth import AuthResponse, LoginRequest, RegisterRequest, UserResponse
+
+router = APIRouter(prefix="/auth", tags=["authentication"])
+
+
+@router.post("/register", response_model=AuthResponse, status_code=status.HTTP_201_CREATED)
+@limiter.limit("5/minute")
+def register(payload: RegisterRequest, request: Request, db: DatabaseSession) -> AuthResponse:
