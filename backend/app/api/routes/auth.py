@@ -21,3 +21,11 @@ def register(payload: RegisterRequest, request: Request, db: DatabaseSession) ->
     )
     if existing is not None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Account already exists")
+
+    user = User(
+        username=payload.username,
+        email=payload.email.lower(),
+        password_hash=hash_password(payload.password),
+    )
+    db.add(user)
+    try:
