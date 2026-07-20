@@ -169,3 +169,10 @@ def train(data_path: Path, model_path: Path) -> dict[str, Any]:
     }
 
 
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Train and evaluate URL classifiers from real labeled CSV data."
+    )
+    parser.add_argument("--data", type=Path, default=settings.training_data_path)
+    parser.add_argument("--output", type=Path, default=settings.model_path)
+    args = parser.parse_args()
