@@ -176,3 +176,11 @@ def main() -> None:
     parser.add_argument("--data", type=Path, default=settings.training_data_path)
     parser.add_argument("--output", type=Path, default=settings.model_path)
     args = parser.parse_args()
+    if args.data is None:
+        parser.error("Provide --data or set TRAINING_DATA_PATH to a real labeled CSV.")
+    report = train(args.data, args.output)
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()
