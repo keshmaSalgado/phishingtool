@@ -11,3 +11,10 @@ from app.models.user import User
 bearer_scheme = HTTPBearer(auto_error=False)
 DatabaseSession = Annotated[Session, Depends(get_db)]
 
+
+def get_current_user(
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)],
+    db: DatabaseSession,
+) -> User:
+    unauthorized = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
