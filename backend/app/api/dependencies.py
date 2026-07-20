@@ -24,3 +24,10 @@ def get_current_user(
     if credentials is None:
         raise unauthorized
     user_id = read_access_token(credentials.credentials)
+    user = db.get(User, user_id) if user_id else None
+    if user is None:
+        raise unauthorized
+    return user
+
+
+CurrentUser = Annotated[User, Depends(get_current_user)]
