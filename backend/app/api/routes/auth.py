@@ -29,3 +29,11 @@ def register(payload: RegisterRequest, request: Request, db: DatabaseSession) ->
     )
     db.add(user)
     try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Account already exists",
+        ) from None
+    db.refresh(user)
