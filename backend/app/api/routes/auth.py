@@ -14,3 +14,10 @@ router = APIRouter(prefix="/auth", tags=["authentication"])
 @router.post("/register", response_model=AuthResponse, status_code=status.HTTP_201_CREATED)
 @limiter.limit("5/minute")
 def register(payload: RegisterRequest, request: Request, db: DatabaseSession) -> AuthResponse:
+    existing = db.scalar(
+        select(User).where(
+            or_(User.email == payload.email.lower(), User.username == payload.username)
+        )
+    )
+    if existing is not None:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Account already exists")
