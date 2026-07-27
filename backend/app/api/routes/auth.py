@@ -45,3 +45,10 @@ def register(payload: RegisterRequest, request: Request, db: DatabaseSession) ->
 @router.post("/login", response_model=AuthResponse)
 @limiter.limit("10/minute")
 def login(payload: LoginRequest, request: Request, db: DatabaseSession) -> AuthResponse:
+    user = db.scalar(select(User).where(User.email == payload.email.lower()))
+    if user is None or not verify_password(payload.password, user.password_hash):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
