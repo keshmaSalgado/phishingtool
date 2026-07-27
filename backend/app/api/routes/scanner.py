@@ -13,3 +13,11 @@ from app.services.prediction_service import predict
 from app.services.risk_scoring import score_features
 from app.services.url_analyzer import InvalidURL, analyze_url
 
+router = APIRouter(prefix="/scanner", tags=["scanner"])
+
+
+def _response(scan: Scan) -> ScanResponse:
+    risk = score_features(scan.extracted_features)
+    return ScanResponse(
+        id=scan.id,
+        original_url=scan.original_url,
