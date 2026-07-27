@@ -37,3 +37,10 @@ def _response(scan: Scan) -> ScanResponse:
 
 
 @router.post("/scan", response_model=ScanResponse, status_code=status.HTTP_201_CREATED)
+@limiter.limit("10/minute")
+def scan_url(
+    payload: ScanRequest,
+    request: Request,
+    response: Response,
+    db: DatabaseSession,
+    user: CurrentUser,
