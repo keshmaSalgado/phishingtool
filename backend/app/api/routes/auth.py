@@ -52,3 +52,11 @@ def login(payload: LoginRequest, request: Request, db: DatabaseSession) -> AuthR
             detail="Invalid email or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
+    return AuthResponse(
+        access_token=create_access_token(user.id), user=UserResponse.model_validate(user)
+    )
+
+
+@router.get("/me", response_model=UserResponse)
+def get_me(user: CurrentUser) -> UserResponse:
+    return UserResponse.model_validate(user)
