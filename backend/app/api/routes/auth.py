@@ -37,3 +37,11 @@ def register(payload: RegisterRequest, request: Request, db: DatabaseSession) ->
             detail="Account already exists",
         ) from None
     db.refresh(user)
+    return AuthResponse(
+        access_token=create_access_token(user.id), user=UserResponse.model_validate(user)
+    )
+
+
+@router.post("/login", response_model=AuthResponse)
+@limiter.limit("10/minute")
+def login(payload: LoginRequest, request: Request, db: DatabaseSession) -> AuthResponse:
