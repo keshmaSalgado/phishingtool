@@ -44,3 +44,11 @@ def scan_url(
     response: Response,
     db: DatabaseSession,
     user: CurrentUser,
+) -> ScanResponse:
+    try:
+        analyzed = analyze_url(payload.url)
+    except InvalidURL as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
+        ) from exc
+
