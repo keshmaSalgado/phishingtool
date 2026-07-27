@@ -29,3 +29,11 @@ def _response(scan: Scan) -> ScanResponse:
         confidence_kind=scan.confidence_kind,
         model_prediction=scan.model_prediction,
         model_influences=scan.model_influences,
+        explanation=scan.explanation,
+        extracted_features=scan.extracted_features,
+        detected_indicators=scan.detected_indicators,
+        created_at=scan.created_at,
+    )
+
+
+@router.post("/scan", response_model=ScanResponse, status_code=status.HTTP_201_CREATED)
