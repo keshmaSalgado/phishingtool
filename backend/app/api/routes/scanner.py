@@ -21,3 +21,11 @@ def _response(scan: Scan) -> ScanResponse:
     return ScanResponse(
         id=scan.id,
         original_url=scan.original_url,
+        normalized_url=scan.normalized_url,
+        prediction=scan.prediction,
+        risk_score=scan.risk_score,
+        risk_category=risk.category,
+        confidence=scan.confidence,
+        confidence_kind=scan.confidence_kind,
+        model_prediction=scan.model_prediction,
+        model_influences=scan.model_influences,
