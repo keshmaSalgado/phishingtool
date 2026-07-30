@@ -83,3 +83,11 @@ def scan_url(
     db.add(scan)
     db.commit()
     db.refresh(scan)
+    return _response(scan)
+
+
+@router.get("/history", response_model=ScanListResponse)
+def get_history(
+    user: CurrentUser,
+    db: DatabaseSession,
+    q: Annotated[str | None, Query(max_length=200)] = None,
