@@ -98,3 +98,11 @@ def get_history(
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> ScanListResponse:
     if start_date and end_date and start_date > end_date:
+        raise HTTPException(status_code=422, detail="start_date must be on or before end_date")
+    filters = [Scan.user_id == user.id]
+    if q:
+        filters.append(Scan.normalized_url.ilike(f"%{q}%"))
+    if classification:
+        filters.append(Scan.prediction == classification)
+    if start_date:
+        filters.append(Scan.created_at >= datetime.combine(start_date, time.min, UTC))
