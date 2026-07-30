@@ -129,3 +129,11 @@ def get_scan(scan_id: UUID, user: CurrentUser, db: DatabaseSession) -> ScanRespo
     return _response(scan)
 
 
+@router.delete("/{scan_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_scan(scan_id: UUID, user: CurrentUser, db: DatabaseSession) -> Response:
+    scan = db.scalar(select(Scan).where(Scan.id == scan_id, Scan.user_id == user.id))
+    if scan is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Scan not found")
+    db.delete(scan)
+    db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
