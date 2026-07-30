@@ -114,3 +114,11 @@ def get_history(
         select(Scan).where(*filters).order_by(Scan.created_at.desc()).limit(limit).offset(offset)
     ).all()
     return ScanListResponse(
+        items=[_response(scan) for scan in scans],
+        total=total,
+        limit=limit,
+        offset=offset,
+    )
+
+
+@router.get("/{scan_id}", response_model=ScanResponse)
