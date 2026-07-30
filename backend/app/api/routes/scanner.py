@@ -68,3 +68,10 @@ def scan_url(
         )
     scan = Scan(
         user_id=user.id,
+        original_url=analyzed.original_url,
+        normalized_url=analyzed.normalized_url,
+        prediction=assessment.prediction,
+        risk_score=assessment.score,
+        confidence=confidence,
+        confidence_kind=confidence_kind,
+        model_prediction=model_prediction,
