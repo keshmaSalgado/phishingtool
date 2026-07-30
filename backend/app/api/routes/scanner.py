@@ -91,3 +91,10 @@ def get_history(
     user: CurrentUser,
     db: DatabaseSession,
     q: Annotated[str | None, Query(max_length=200)] = None,
+    classification: Annotated[str | None, Query(pattern=r"^(safe|suspicious|phishing)$")] = None,
+    start_date: date | None = None,
+    end_date: date | None = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 25,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> ScanListResponse:
+    if start_date and end_date and start_date > end_date:
