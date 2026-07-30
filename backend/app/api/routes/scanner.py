@@ -122,3 +122,10 @@ def get_history(
 
 
 @router.get("/{scan_id}", response_model=ScanResponse)
+def get_scan(scan_id: UUID, user: CurrentUser, db: DatabaseSession) -> ScanResponse:
+    scan = db.scalar(select(Scan).where(Scan.id == scan_id, Scan.user_id == user.id))
+    if scan is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Scan not found")
+    return _response(scan)
+
+
