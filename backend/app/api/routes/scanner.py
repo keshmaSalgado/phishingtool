@@ -106,3 +106,11 @@ def get_history(
         filters.append(Scan.prediction == classification)
     if start_date:
         filters.append(Scan.created_at >= datetime.combine(start_date, time.min, UTC))
+    if end_date:
+        filters.append(Scan.created_at < datetime.combine(end_date, time.max, UTC))
+
+    total = db.scalar(select(func.count()).select_from(Scan).where(*filters)) or 0
+    scans = db.scalars(
+        select(Scan).where(*filters).order_by(Scan.created_at.desc()).limit(limit).offset(offset)
+    ).all()
+    return ScanListResponse(
