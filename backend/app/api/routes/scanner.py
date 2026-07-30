@@ -52,3 +52,11 @@ def scan_url(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
 
+    assessment, confidence, confidence_kind, model_prediction, model_influences = predict(
+        analyzed.features
+    )
+    if confidence_kind == "heuristic":
+        explanation = (
+            "This is a transparent URL-structure heuristic, not a trained-model verdict or "
+            "a reputation check. HTTPS is not treated as proof of safety."
+        )
