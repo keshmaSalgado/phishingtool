@@ -60,3 +60,11 @@ def scan_url(
             "This is a transparent URL-structure heuristic, not a trained-model verdict or "
             "a reputation check. HTTPS is not treated as proof of safety."
         )
+    else:
+        explanation = (
+            "The final classification is the more cautious of the configured model and static URL "
+            "rules; the 0–100 score is rule-based. Model confidence is not the probability that a "
+            "website is malicious, and HTTPS alone is not proof of safety."
+        )
+    scan = Scan(
+        user_id=user.id,
