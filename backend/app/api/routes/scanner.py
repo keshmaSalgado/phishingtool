@@ -75,3 +75,11 @@ def scan_url(
         confidence=confidence,
         confidence_kind=confidence_kind,
         model_prediction=model_prediction,
+        model_influences=model_influences,
+        explanation=explanation,
+        extracted_features=analyzed.features,
+        detected_indicators=analyzed.indicators,
+    )
+    db.add(scan)
+    db.commit()
+    db.refresh(scan)
