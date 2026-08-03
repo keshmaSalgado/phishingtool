@@ -21,3 +21,10 @@ async def check_threat_intelligence(
     db: DatabaseSession,
     user: CurrentUser,
 ) -> ThreatCheckResponse:
+    if not payload.confirm_external_submission:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Explicit confirmation is required before external URL submission",
+        )
+    scan = db.scalar(select(Scan).where(Scan.id == payload.scan_id, Scan.user_id == user.id))
+    if scan is None:
