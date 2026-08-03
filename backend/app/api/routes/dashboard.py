@@ -50,3 +50,10 @@ def risk_distribution(user: CurrentUser, db: DatabaseSession) -> list[dict[str, 
                 (Scan.risk_score < 80, "high"),
                 else_="critical",
             ).label("category"),
+            func.count().label("count"),
+        )
+        .where(Scan.user_id == user.id)
+        .group_by("category")
+    ).all()
+    return [{"category": category, "count": count} for category, count in result]
+
