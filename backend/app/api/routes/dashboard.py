@@ -20,3 +20,11 @@ def get_stats(user: CurrentUser, db: DatabaseSession) -> dict[str, int]:
         .group_by(Scan.prediction)
     ).all()
     counts = {name: count for name, count in grouped}
+    return {
+        "total_scanned": sum(counts.values()),
+        "safe": counts.get("safe", 0),
+        "suspicious": counts.get("suspicious", 0),
+        "phishing": counts.get("phishing", 0),
+    }
+
+
