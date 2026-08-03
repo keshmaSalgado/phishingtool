@@ -13,3 +13,10 @@ router = APIRouter(prefix="/dashboard", tags=["dashboard"])
 
 
 @router.get("/stats")
+def get_stats(user: CurrentUser, db: DatabaseSession) -> dict[str, int]:
+    grouped = db.execute(
+        select(Scan.prediction, func.count())
+        .where(Scan.user_id == user.id)
+        .group_by(Scan.prediction)
+    ).all()
+    counts = {name: count for name, count in grouped}
