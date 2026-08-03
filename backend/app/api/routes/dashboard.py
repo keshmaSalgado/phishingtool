@@ -42,3 +42,11 @@ def recent_scans(
 
 @router.get("/risk-distribution")
 def risk_distribution(user: CurrentUser, db: DatabaseSession) -> list[dict[str, int | str]]:
+    result = db.execute(
+        select(
+            case(
+                (Scan.risk_score < 30, "low"),
+                (Scan.risk_score < 60, "medium"),
+                (Scan.risk_score < 80, "high"),
+                else_="critical",
+            ).label("category"),
