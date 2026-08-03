@@ -35,3 +35,10 @@ def recent_scans(
     limit: Annotated[int, Query(ge=1, le=20)] = 8,
 ) -> list[ScanResponse]:
     scans = db.scalars(
+        select(Scan).where(Scan.user_id == user.id).order_by(Scan.created_at.desc()).limit(limit)
+    ).all()
+    return [_response(scan) for scan in scans]
+
+
+@router.get("/risk-distribution")
+def risk_distribution(user: CurrentUser, db: DatabaseSession) -> list[dict[str, int | str]]:
