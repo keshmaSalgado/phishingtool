@@ -65,3 +65,10 @@ def scan_history(
     days: Annotated[int, Query(ge=1, le=90)] = 14,
 ) -> list[dict[str, int | str]]:
     start = datetime.now(UTC) - timedelta(days=days - 1)
+    result = db.execute(
+        select(func.date(Scan.created_at), func.count())
+        .where(Scan.user_id == user.id, Scan.created_at >= start)
+        .group_by(func.date(Scan.created_at))
+        .order_by(func.date(Scan.created_at))
+    ).all()
+    return [{"date": str(day), "count": count} for day, count in result]
