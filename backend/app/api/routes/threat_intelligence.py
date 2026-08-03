@@ -13,3 +13,11 @@ from app.services.threat_intelligence import UnsafeExternalCheck, check_provider
 router = APIRouter(prefix="/threat-intelligence", tags=["threat intelligence"])
 
 
+@router.post("/check", response_model=ThreatCheckResponse)
+@limiter.limit("5/minute")
+async def check_threat_intelligence(
+    payload: ThreatCheckRequest,
+    request: Request,
+    db: DatabaseSession,
+    user: CurrentUser,
+) -> ThreatCheckResponse:
