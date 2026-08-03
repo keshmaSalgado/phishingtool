@@ -28,3 +28,10 @@ def get_stats(user: CurrentUser, db: DatabaseSession) -> dict[str, int]:
     }
 
 
+@router.get("/recent-scans", response_model=list[ScanResponse])
+def recent_scans(
+    user: CurrentUser,
+    db: DatabaseSession,
+    limit: Annotated[int, Query(ge=1, le=20)] = 8,
+) -> list[ScanResponse]:
+    scans = db.scalars(
