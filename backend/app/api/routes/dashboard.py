@@ -57,3 +57,11 @@ def risk_distribution(user: CurrentUser, db: DatabaseSession) -> list[dict[str, 
     ).all()
     return [{"category": category, "count": count} for category, count in result]
 
+
+@router.get("/scan-history")
+def scan_history(
+    user: CurrentUser,
+    db: DatabaseSession,
+    days: Annotated[int, Query(ge=1, le=90)] = 14,
+) -> list[dict[str, int | str]]:
+    start = datetime.now(UTC) - timedelta(days=days - 1)
