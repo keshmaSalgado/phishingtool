@@ -28,3 +28,11 @@ async def check_threat_intelligence(
         )
     scan = db.scalar(select(Scan).where(Scan.id == payload.scan_id, Scan.user_id == user.id))
     if scan is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Scan not found")
+    try:
+        detection_status, details = await check_provider(scan.normalized_url, payload.provider)
+    except UnsafeExternalCheck as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
+        ) from exc
+
