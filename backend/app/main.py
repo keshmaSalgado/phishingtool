@@ -19,3 +19,10 @@ app.add_exception_handler(
     RateLimitExceeded,
     lambda request, exc: JSONResponse(
         status_code=429,
+        content={"detail": "Rate limit exceeded; try again later."},
+        headers={"Retry-After": str(getattr(exc, "retry_after", 60))},
+    ),
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins,
