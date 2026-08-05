@@ -12,3 +12,10 @@ app = FastAPI(
     description=(
         "Static URL risk analysis with user-specific history. Scanning never visits submitted URLs."
     ),
+    version="0.1.0",
+)
+app.state.limiter = limiter
+app.add_exception_handler(
+    RateLimitExceeded,
+    lambda request, exc: JSONResponse(
+        status_code=429,
