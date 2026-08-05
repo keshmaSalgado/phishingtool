@@ -43,3 +43,11 @@ async def check_threat_intelligence(
         detection_details=details,
     )
     db.add(result)
+    db.commit()
+    db.refresh(result)
+    return ThreatCheckResponse(
+        provider=result.provider,
+        detection_status=result.detection_status,
+        detection_details=result.detection_details,
+        checked_at=result.checked_at or datetime.now(UTC),
+    )
