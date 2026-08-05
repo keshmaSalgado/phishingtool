@@ -36,3 +36,10 @@ async def check_threat_intelligence(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
 
+    result = ThreatIntelligenceResult(
+        scan_id=scan.id,
+        provider=payload.provider,
+        detection_status=detection_status,
+        detection_details=details,
+    )
+    db.add(result)
