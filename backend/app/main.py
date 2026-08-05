@@ -55,3 +55,10 @@ async def security_headers(request: Request, call_next):
 
 app.include_router(auth.router, prefix="/api")
 app.include_router(scanner.router, prefix="/api")
+app.include_router(dashboard.router, prefix="/api")
+app.include_router(threat_intelligence.router, prefix="/api")
+
+
+@app.get("/health", tags=["health"])
+def health() -> dict[str, str]:
+    return {"status": "ok"}
