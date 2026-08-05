@@ -5,3 +5,10 @@ from slowapi.errors import RateLimitExceeded
 
 from app.api.routes import auth, dashboard, scanner, threat_intelligence
 from app.core.config import settings
+from app.core.limiter import limiter
+
+app = FastAPI(
+    title="PhishShield AI API",
+    description=(
+        "Static URL risk analysis with user-specific history. Scanning never visits submitted URLs."
+    ),
