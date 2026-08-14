@@ -13,3 +13,10 @@ def test_password_hash_is_not_plaintext_and_verifies() -> None:
     assert verify_password(password, hashed)
     assert not verify_password("incorrect-password", hashed)
 
+
+def test_access_token_round_trip() -> None:
+    from uuid import uuid4
+
+    user_id = uuid4()
+    assert read_access_token(create_access_token(user_id)) == user_id
+    assert read_access_token("not-a-token") is None
