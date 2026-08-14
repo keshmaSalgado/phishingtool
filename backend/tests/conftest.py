@@ -36,3 +36,11 @@ def client():
 def registered_user(client: TestClient) -> tuple[TestClient, str]:
     response = client.post(
         "/api/auth/register",
+        json={
+            "username": "security_user",
+            "email": "security@example.com",
+            "password": "a-very-long-test-password",
+        },
+    )
+    assert response.status_code == 201
+    return client, response.json()["access_token"]
