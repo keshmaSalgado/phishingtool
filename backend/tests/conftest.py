@@ -29,3 +29,10 @@ def client():
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
+    Base.metadata.drop_all(bind=engine)
+
+
+@pytest.fixture
+def registered_user(client: TestClient) -> tuple[TestClient, str]:
+    response = client.post(
+        "/api/auth/register",
