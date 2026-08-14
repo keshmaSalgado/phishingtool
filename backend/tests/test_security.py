@@ -5,3 +5,11 @@ from app.services.threat_intelligence import UnsafeExternalCheck, _validate_publ
 from app.services.url_analyzer import analyze_url
 
 
+def test_password_hash_is_not_plaintext_and_verifies() -> None:
+    password = "a-unique-long-password"
+    hashed = hash_password(password)
+
+    assert hashed != password
+    assert verify_password(password, hashed)
+    assert not verify_password("incorrect-password", hashed)
+
