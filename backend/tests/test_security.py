@@ -28,3 +28,10 @@ def test_access_token_round_trip() -> None:
         "http://127.0.0.1/admin",
         "http://10.2.3.4/",
         "http://localhost/",
+        "http://printer.local/",
+        "http://service.internal/",
+    ],
+)
+def test_external_intel_blocks_private_or_local_urls(url: str) -> None:
+    with pytest.raises(UnsafeExternalCheck):
+        _validate_public_target(analyze_url(url).normalized_url)
