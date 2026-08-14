@@ -13,3 +13,11 @@ engine = create_engine(
     "sqlite://",
     connect_args={"check_same_thread": False},
     poolclass=StaticPool,
+)
+TestingSession = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
+
+
+@pytest.fixture
+def client():
+    Base.metadata.create_all(bind=engine)
+
