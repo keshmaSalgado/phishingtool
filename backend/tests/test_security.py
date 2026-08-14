@@ -20,3 +20,11 @@ def test_access_token_round_trip() -> None:
     user_id = uuid4()
     assert read_access_token(create_access_token(user_id)) == user_id
     assert read_access_token("not-a-token") is None
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://127.0.0.1/admin",
+        "http://10.2.3.4/",
+        "http://localhost/",
