@@ -21,3 +21,10 @@ def test_rejects_invalid_urls(value: str) -> None:
 
 def test_normalizes_domain_and_redacts_userinfo() -> None:
     analyzed = analyze_url("HTTP://alice:secret@ExAmPlE.com:80/path")
+
+    assert analyzed.normalized_url == "http://redacted@example.com/path"
+    assert analyzed.original_url == "HTTP://redacted@ExAmPlE.com:80/path"
+    assert analyzed.features["has_at_symbol"] == 1
+    assert "secret" not in analyzed.normalized_url
+
+
