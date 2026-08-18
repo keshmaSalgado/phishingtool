@@ -28,3 +28,11 @@ def test_normalizes_domain_and_redacts_userinfo() -> None:
     assert "secret" not in analyzed.normalized_url
 
 
+def test_https_does_not_reduce_risk_score() -> None:
+    http = analyze_url("http://accounts-login.example.com/verify").features
+    https = analyze_url("https://accounts-login.example.com/verify").features
+
+    assert score_features(http).score == score_features(https).score
+
+
+def test_identifies_ip_shortener_and_risky_extension() -> None:
