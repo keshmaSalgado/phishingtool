@@ -51,3 +51,10 @@ def test_risk_categories_follow_documented_thresholds() -> None:
     assert risky.score >= 60
     assert risky.prediction == "phishing"
     assert risky.category in {"high", "critical"}
+
+
+def test_local_hostname_is_flagged_as_nonpublic() -> None:
+    analyzed = analyze_url("http://metadata.google.internal/latest")
+
+    assert analyzed.features["uses_local_hostname"] == 1
+    assert any("local or reserved" in item for item in analyzed.indicators)
