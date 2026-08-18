@@ -43,3 +43,11 @@ def test_identifies_ip_shortener_and_risky_extension() -> None:
     assert analyzed.indicators
 
 
+def test_risk_categories_follow_documented_thresholds() -> None:
+    safe = score_features(analyze_url("https://example.com").features)
+    risky = score_features(analyze_url("https://127.0.0.1/login@example.com").features)
+
+    assert (safe.score, safe.prediction, safe.category) == (0, "safe", "low")
+    assert risky.score >= 60
+    assert risky.prediction == "phishing"
+    assert risky.category in {"high", "critical"}
