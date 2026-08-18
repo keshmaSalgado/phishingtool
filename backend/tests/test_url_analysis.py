@@ -36,3 +36,10 @@ def test_https_does_not_reduce_risk_score() -> None:
 
 
 def test_identifies_ip_shortener_and_risky_extension() -> None:
+    analyzed = analyze_url("http://192.0.2.4/signin/update.exe")
+
+    assert analyzed.features["uses_ip_address"] == 1
+    assert analyzed.features["suspicious_extension"] == 1
+    assert analyzed.indicators
+
+
