@@ -13,3 +13,11 @@ def test_authentication_scan_history_and_owner_isolation(
         json={"email": "security@example.com", "password": "a-very-long-test-password"},
     )
     assert login.status_code == 200
+    assert (
+        client.post(
+            "/api/auth/login",
+            json={"email": "security@example.com", "password": "wrong-password"},
+        ).status_code
+        == 401
+    )
+
