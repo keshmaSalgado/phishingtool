@@ -12,3 +12,10 @@ class SafeClassifier:
         return [[0.99, 0.01]]
 
 
+def test_model_cannot_override_a_more_severe_rule_assessment(monkeypatch) -> None:
+    monkeypatch.setattr(prediction_service, "_load_model", lambda: SafeClassifier())
+    features = analyze_url("http://metadata.google.internal/latest").features
+
+    assessment, confidence, confidence_kind, model_prediction, influences = (
+        prediction_service.predict(features)
+    )
