@@ -19,3 +19,10 @@ def test_model_cannot_override_a_more_severe_rule_assessment(monkeypatch) -> Non
     assessment, confidence, confidence_kind, model_prediction, influences = (
         prediction_service.predict(features)
     )
+
+    assert assessment.prediction == "suspicious"
+    assert assessment.score >= 30
+    assert confidence == 0.99
+    assert confidence_kind == "model"
+    assert model_prediction == "safe"
+    assert influences == []
