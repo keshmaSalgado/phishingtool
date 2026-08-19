@@ -44,3 +44,11 @@ def test_authentication_scan_history_and_owner_isolation(
 
 
 def test_scan_requires_auth_and_rejects_malformed_input(client: TestClient) -> None:
+    assert client.post("/api/scanner/scan", json={"url": "https://example.com"}).status_code == 401
+    response = client.post(
+        "/api/auth/register",
+        json={
+            "username": "second_user",
+            "email": "second@example.com",
+            "password": "long-enough-password",
+        },
