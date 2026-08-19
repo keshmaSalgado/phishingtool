@@ -59,3 +59,11 @@ def test_scan_requires_auth_and_rejects_malformed_input(client: TestClient) -> N
         headers={"Authorization": f"Bearer {token}"},
         json={"url": "file:///C:/Windows/win.ini"},
     )
+    assert response.status_code == 422
+
+
+def test_dashboard_is_user_specific(registered_user: tuple[TestClient, str]) -> None:
+    client, token = registered_user
+    response = client.get(
+        "/api/dashboard/stats",
+        headers={"Authorization": f"Bearer {token}"},
