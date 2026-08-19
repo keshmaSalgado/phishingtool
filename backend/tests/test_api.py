@@ -74,3 +74,11 @@ def test_dashboard_is_user_specific(registered_user: tuple[TestClient, str]) -> 
 
 
 def test_external_check_requires_consent_and_blocks_private_url(
+    registered_user: tuple[TestClient, str],
+) -> None:
+    client, token = registered_user
+    headers = {"Authorization": f"Bearer {token}"}
+    scan = client.post(
+        "/api/scanner/scan",
+        headers=headers,
+        json={"url": "http://127.0.0.1/login"},
