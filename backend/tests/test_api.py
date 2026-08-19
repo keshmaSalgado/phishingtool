@@ -21,3 +21,11 @@ def test_authentication_scan_history_and_owner_isolation(
         == 401
     )
 
+    scan_response = client.post(
+        "/api/scanner/scan",
+        headers=headers,
+        json={"url": "https://example.com/login"},
+    )
+    assert scan_response.status_code == 201
+    scan = scan_response.json()
+    assert scan["prediction"] in {"safe", "suspicious", "phishing"}
