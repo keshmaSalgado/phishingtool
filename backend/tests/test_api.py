@@ -36,3 +36,11 @@ def test_authentication_scan_history_and_owner_isolation(
     assert history.status_code == 200
     assert history.json()["total"] == 1
     assert client.get(f"/api/scanner/{scan['id']}", headers=headers).status_code == 200
+    assert client.get("/api/dashboard/recent-scans", headers=headers).json()[0]["id"] == scan["id"]
+    assert client.get("/api/dashboard/risk-distribution", headers=headers).json()
+    assert client.get("/api/dashboard/scan-history", headers=headers).json()
+    assert client.delete(f"/api/scanner/{scan['id']}", headers=headers).status_code == 204
+    assert client.get("/api/scanner/history", headers=headers).json()["total"] == 0
+
+
+def test_scan_requires_auth_and_rejects_malformed_input(client: TestClient) -> None:
