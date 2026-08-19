@@ -52,3 +52,10 @@ def test_scan_requires_auth_and_rejects_malformed_input(client: TestClient) -> N
             "email": "second@example.com",
             "password": "long-enough-password",
         },
+    )
+    token = response.json()["access_token"]
+    response = client.post(
+        "/api/scanner/scan",
+        headers={"Authorization": f"Bearer {token}"},
+        json={"url": "file:///C:/Windows/win.ini"},
+    )
