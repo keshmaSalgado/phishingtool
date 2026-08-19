@@ -67,3 +67,10 @@ def test_dashboard_is_user_specific(registered_user: tuple[TestClient, str]) -> 
     response = client.get(
         "/api/dashboard/stats",
         headers={"Authorization": f"Bearer {token}"},
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {"total_scanned": 0, "safe": 0, "suspicious": 0, "phishing": 0}
+
+
+def test_external_check_requires_consent_and_blocks_private_url(
