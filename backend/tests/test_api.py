@@ -82,3 +82,11 @@ def test_external_check_requires_consent_and_blocks_private_url(
         "/api/scanner/scan",
         headers=headers,
         json={"url": "http://127.0.0.1/login"},
+    ).json()
+
+    no_consent = client.post(
+        "/api/threat-intelligence/check",
+        headers=headers,
+        json={
+            "scan_id": scan["id"],
+            "provider": "virustotal",
