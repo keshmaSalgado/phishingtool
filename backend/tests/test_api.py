@@ -29,3 +29,10 @@ def test_authentication_scan_history_and_owner_isolation(
     assert scan_response.status_code == 201
     scan = scan_response.json()
     assert scan["prediction"] in {"safe", "suspicious", "phishing"}
+    assert scan["risk_score"] in range(101)
+    assert scan["confidence_kind"] == "heuristic"
+
+    history = client.get("/api/scanner/history", headers=headers)
+    assert history.status_code == 200
+    assert history.json()["total"] == 1
+    assert client.get(f"/api/scanner/{scan['id']}", headers=headers).status_code == 200
