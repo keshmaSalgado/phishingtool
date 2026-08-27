@@ -97,3 +97,11 @@ def test_external_check_requires_consent_and_blocks_private_url(
         "/api/threat-intelligence/check",
         headers=headers,
         json={
+            "scan_id": scan["id"],
+            "provider": "virustotal",
+            "confirm_external_submission": True,
+        },
+    )
+
+    assert no_consent.status_code == 400
+    assert private_url.status_code == 422
