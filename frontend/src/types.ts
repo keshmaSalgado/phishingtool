@@ -21,3 +21,10 @@ export interface Scan {
   confidence: number;
   confidence_kind: "heuristic" | "model";
   model_prediction: "safe" | "suspicious" | "phishing" | null;
+  model_influences: string[];
+  explanation: string;
+  extracted_features: Record<string, number>;
+  detected_indicators: string[];
+  created_at: string;
+}
+
