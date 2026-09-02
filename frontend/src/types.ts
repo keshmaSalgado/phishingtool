@@ -13,3 +13,11 @@ export interface AuthResponse {
 
 export interface Scan {
   id: string;
+  original_url: string;
+  normalized_url: string;
+  prediction: "safe" | "suspicious" | "phishing";
+  risk_score: number;
+  risk_category: "low" | "medium" | "high" | "critical";
+  confidence: number;
+  confidence_kind: "heuristic" | "model";
+  model_prediction: "safe" | "suspicious" | "phishing" | null;
