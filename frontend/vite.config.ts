@@ -10,3 +10,9 @@ export default defineConfig({
       "/docs": "http://localhost:8000",
       "/openapi.json": "http://localhost:8000",
       "/redoc": "http://localhost:8000",
+    },
+  },
+  test: {
+    environment: "jsdom",
+  },
+});
