@@ -28,3 +28,11 @@ export interface Scan {
   created_at: string;
 }
 
+export interface ScanHistory {
+  items: Scan[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface DashboardStats {
