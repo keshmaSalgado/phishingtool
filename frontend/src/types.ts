@@ -36,3 +36,10 @@ export interface ScanHistory {
 }
 
 export interface DashboardStats {
+  total_scanned: number;
+  safe: number;
+  suspicious: number;
+  phishing: number;
+}
+
+export interface RiskBucket {
