@@ -43,3 +43,11 @@ export interface DashboardStats {
 }
 
 export interface RiskBucket {
+  category: string;
+  count: number;
+}
+
+export interface HistoryPoint {
+  date: string;
+  count: number;
+}
