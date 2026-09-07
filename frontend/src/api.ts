@@ -27,3 +27,10 @@ export function getErrorMessage(error: unknown): string {
   if (axios.isAxiosError<{ detail?: string }>(error)) {
     return error.response?.data?.detail ?? "The request failed. Please try again.";
   }
+  return "An unexpected error occurred. Please try again.";
+}
+
+export const authApi = {
+  login: async (email: string, password: string) =>
+    (await api.post<AuthResponse>("/auth/login", { email, password })).data,
+  register: async (username: string, email: string, password: string) =>
