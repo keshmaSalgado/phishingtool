@@ -41,3 +41,11 @@ export const authApi = {
 export const scannerApi = {
   scan: async (url: string) => (await api.post<Scan>("/scanner/scan", { url })).data,
   get: async (id: string) => (await api.get<Scan>(`/scanner/${id}`)).data,
+  history: async (params: Record<string, string | number>) =>
+    (await api.get<ScanHistory>("/scanner/history", { params })).data,
+  remove: async (id: string) => api.delete(`/scanner/${id}`),
+};
+
+export const dashboardApi = {
+  stats: async () => (await api.get<DashboardStats>("/dashboard/stats")).data,
+  recent: async () => (await api.get<Scan[]>("/dashboard/recent-scans")).data,
