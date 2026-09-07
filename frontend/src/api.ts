@@ -56,3 +56,10 @@ export const dashboardApi = {
 export const threatApi = {
   check: async (scanId: string, provider: string) =>
     (
+      await api.post<ThreatResult>("/threat-intelligence/check", {
+        scan_id: scanId,
+        provider,
+        confirm_external_submission: true,
+      })
+    ).data,
+};
