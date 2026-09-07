@@ -20,3 +20,10 @@ export const api = axios.create({
 api.interceptors.request.use((config) => {
   const token = sessionStorage.getItem("phishshield-token");
   if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+export function getErrorMessage(error: unknown): string {
+  if (axios.isAxiosError<{ detail?: string }>(error)) {
+    return error.response?.data?.detail ?? "The request failed. Please try again.";
+  }
