@@ -5,3 +5,11 @@ import type { User } from "./types";
 
 interface AuthContextValue {
   user: User | null;
+  loading: boolean;
+  sessionError: string | null;
+  signIn(email: string, password: string): Promise<void>;
+  register(username: string, email: string, password: string): Promise<void>;
+  signOut(): void;
+}
+
+const AuthContext = createContext<AuthContextValue | null>(null);
