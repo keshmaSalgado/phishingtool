@@ -49,3 +49,10 @@ export const scannerApi = {
 export const dashboardApi = {
   stats: async () => (await api.get<DashboardStats>("/dashboard/stats")).data,
   recent: async () => (await api.get<Scan[]>("/dashboard/recent-scans")).data,
+  risk: async () => (await api.get<RiskBucket[]>("/dashboard/risk-distribution")).data,
+  history: async () => (await api.get<HistoryPoint[]>("/dashboard/scan-history")).data,
+};
+
+export const threatApi = {
+  check: async (scanId: string, provider: string) =>
+    (
