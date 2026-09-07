@@ -51,3 +51,10 @@ export interface HistoryPoint {
   date: string;
   count: number;
 }
+
+export interface ThreatResult {
+  provider: string;
+  detection_status: string;
+  detection_details: Record<string, number | string | boolean | null>;
+  checked_at: string;
+}
