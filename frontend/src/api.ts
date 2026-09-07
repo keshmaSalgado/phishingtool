@@ -34,3 +34,10 @@ export const authApi = {
   login: async (email: string, password: string) =>
     (await api.post<AuthResponse>("/auth/login", { email, password })).data,
   register: async (username: string, email: string, password: string) =>
+    (await api.post<AuthResponse>("/auth/register", { username, email, password })).data,
+  me: async () => (await api.get<User>("/auth/me")).data,
+};
+
+export const scannerApi = {
+  scan: async (url: string) => (await api.post<Scan>("/scanner/scan", { url })).data,
+  get: async (id: string) => (await api.get<Scan>(`/scanner/${id}`)).data,
