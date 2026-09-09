@@ -57,3 +57,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setSessionError(null);
         setUser(result.user);
       },
+      async register(username, email, password) {
+        const result = await authApi.register(username, email, password);
+        sessionStorage.setItem("phishshield-token", result.access_token);
+        setSessionError(null);
+        setUser(result.user);
+      },
+      signOut() {
