@@ -20,3 +20,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [sessionError, setSessionError] = useState<string | null>(null);
 
   useEffect(() => {
+    let active = true;
+    const token = sessionStorage.getItem("phishshield-token");
+    if (!token) {
+      setLoading(false);
+      return () => {
+        active = false;
+      };
