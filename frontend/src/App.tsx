@@ -20,3 +20,10 @@ const SettingsPage = lazy(() =>
 
 function ProtectedLayout() {
   const { user, loading, sessionError } = useAuth();
+  if (loading) return <div className="loading-view"><span className="loading-spinner" /> Loading your workspace…</div>;
+  if (sessionError) return <div className="loading-view"><div className="auth-gate"><Activity size={20} /><strong>Could not verify your session</strong><span>{sessionError}</span><a className="button button-outline button-small" href="/login">Sign in again</a></div></div>;
+  if (!user) return <Navigate to="/login" replace />;
+  return <AppShell />;
+}
+
+function PublicOnly({ children }: { children: React.ReactNode }) {
