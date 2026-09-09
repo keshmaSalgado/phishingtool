@@ -13,3 +13,10 @@ const ScanDetailPage = lazy(() => import("./pages/ScanDetailPage"));
 const ScannerPage = lazy(() => import("./pages/ScannerPage"));
 const ProfilePage = lazy(() =>
   import("./pages/AccountPages").then((module) => ({ default: module.ProfilePage })),
+);
+const SettingsPage = lazy(() =>
+  import("./pages/AccountPages").then((module) => ({ default: module.SettingsPage })),
+);
+
+function ProtectedLayout() {
+  const { user, loading, sessionError } = useAuth();
