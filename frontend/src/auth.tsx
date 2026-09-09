@@ -64,3 +64,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(result.user);
       },
       signOut() {
+        sessionStorage.removeItem("phishshield-token");
+        setUser(null);
+      },
+    }),
+    [user, loading, sessionError],
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
