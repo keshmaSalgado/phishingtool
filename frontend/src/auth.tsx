@@ -50,3 +50,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     () => ({
       user,
       loading,
+      sessionError,
+      async signIn(email, password) {
+        const result = await authApi.login(email, password);
+        sessionStorage.setItem("phishshield-token", result.access_token);
+        setSessionError(null);
+        setUser(result.user);
+      },
