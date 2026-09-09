@@ -27,3 +27,10 @@ function ProtectedLayout() {
 }
 
 function PublicOnly({ children }: { children: React.ReactNode }) {
+  const { user, loading } = useAuth();
+  if (loading) return <div className="loading-view"><span className="loading-spinner" /> Loading…</div>;
+  return user ? <Navigate to="/app" replace /> : children;
+}
+
+function AppRoutes() {
+  return (
