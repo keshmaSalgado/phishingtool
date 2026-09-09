@@ -27,3 +27,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return () => {
         active = false;
       };
+    }
+    authApi
+      .me()
+      .then((currentUser) => {
+        if (active) setUser(currentUser);
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
