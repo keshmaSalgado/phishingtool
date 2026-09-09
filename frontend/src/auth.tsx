@@ -42,3 +42,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (active) setLoading(false);
       });
     return () => {
+      active = false;
+    };
+  }, []);
+
+  const value = useMemo<AuthContextValue>(
+    () => ({
+      user,
+      loading,
