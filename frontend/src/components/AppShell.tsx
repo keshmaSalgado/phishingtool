@@ -76,3 +76,11 @@ export default function AppShell() {
                 </div>
               )}
             </div>
+          </div>
+        </header>
+        <main className="page-content"><Outlet /></main>
+        <footer className="app-footer"><span><Activity size={13} /> Static analysis only — no submitted website is opened.</span><span>PhishShield AI</span></footer>
+      </div>
+    </div>
+  );
+}
