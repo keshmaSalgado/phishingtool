@@ -21,3 +21,11 @@ const mainNavigation = [
   { to: "/app/history", label: "Scan history", icon: Clock3 },
 ];
 
+export default function AppShell() {
+  const { user, signOut } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const navigate = useNavigate();
+
+  function leave() {
+    signOut();
