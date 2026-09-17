@@ -45,3 +45,11 @@ export default function AppShell() {
         <nav className="side-nav" aria-label="Main navigation">
           {mainNavigation.map(({ to, label, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end} onClick={() => setMenuOpen(false)} className={({ isActive }) => `nav-link ${isActive ? "nav-link-active" : ""}`}>
+              <Icon size={18} /><span>{label}</span>
+            </NavLink>
+          ))}
+        </nav>
+        <div className="sidebar-bottom">
+          <div className="sidebar-status"><span className="status-dot" /> Static analysis active</div>
+          <button className="nav-link" onClick={leave}><LogOut size={18} /><span>Sign out</span></button>
+          <div className="sidebar-version">PHISHSHIELD AI <span>v0.1.0</span></div>
