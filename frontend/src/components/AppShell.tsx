@@ -61,3 +61,10 @@ export default function AppShell() {
           <button className="icon-button mobile-menu" onClick={() => setMenuOpen(true)} aria-label="Open navigation"><Menu size={19} /></button>
           <div className="breadcrumb"><span>Workspace</span><span className="breadcrumb-divider">/</span><strong>Security</strong></div>
           <div className="topbar-right">
+            <span className="topbar-live"><span className="status-dot" /> SYSTEM OPERATIONAL</span>
+            <div className="profile-wrap">
+              <button className="profile-trigger" onClick={() => setProfileOpen(!profileOpen)} aria-expanded={profileOpen}>
+                <span className="avatar">{user?.username.slice(0, 1).toUpperCase() ?? "U"}</span>
+                <span className="profile-name">{user?.username ?? "Account"}</span>
+                <ChevronDown size={15} />
+              </button>
