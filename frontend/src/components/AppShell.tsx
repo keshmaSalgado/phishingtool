@@ -29,3 +29,11 @@ export default function AppShell() {
 
   function leave() {
     signOut();
+    navigate("/");
+  }
+
+  return (
+    <div className="app-frame">
+      {menuOpen && <button className="mobile-backdrop" onClick={() => setMenuOpen(false)} aria-label="Close menu" />}
+      <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}`}>
+        <div className="brand-lockup">
