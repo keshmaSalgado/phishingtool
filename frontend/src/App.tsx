@@ -42,3 +42,10 @@ function AppRoutes() {
         <Route path="/app" element={<ProtectedLayout />}>
           <Route index element={<DashboardPage />} />
           <Route path="scanner" element={<ScannerPage />} />
+          <Route path="scan/:scanId" element={<ScanDetailPage />} />
+          <Route path="history" element={<HistoryPage />} />
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="settings" element={<SettingsPage />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
