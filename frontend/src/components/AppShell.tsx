@@ -68,3 +68,11 @@ export default function AppShell() {
                 <span className="profile-name">{user?.username ?? "Account"}</span>
                 <ChevronDown size={15} />
               </button>
+              {profileOpen && (
+                <div className="profile-menu">
+                  <NavLink to="/app/profile" onClick={() => setProfileOpen(false)}><UserRound size={15} /> Profile</NavLink>
+                  <NavLink to="/app/settings" onClick={() => setProfileOpen(false)}><Settings size={15} /> Settings</NavLink>
+                  <button onClick={leave}><LogOut size={15} /> Sign out</button>
+                </div>
+              )}
+            </div>
