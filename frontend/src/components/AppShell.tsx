@@ -37,3 +37,11 @@ export default function AppShell() {
       {menuOpen && <button className="mobile-backdrop" onClick={() => setMenuOpen(false)} aria-label="Close menu" />}
       <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}`}>
         <div className="brand-lockup">
+          <div className="brand-mark"><img src="/phishing-shield-security-scan.webp" alt="" /></div>
+          <div><strong>phishshield</strong><span>AI SECURITY</span></div>
+          <button className="icon-button mobile-close" onClick={() => setMenuOpen(false)} aria-label="Close navigation"><X size={18} /></button>
+        </div>
+        <div className="workspace-label">WORKSPACE</div>
+        <nav className="side-nav" aria-label="Main navigation">
+          {mainNavigation.map(({ to, label, icon: Icon, end }) => (
+            <NavLink key={to} to={to} end={end} onClick={() => setMenuOpen(false)} className={({ isActive }) => `nav-link ${isActive ? "nav-link-active" : ""}`}>
