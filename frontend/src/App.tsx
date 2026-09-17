@@ -34,3 +34,11 @@ function PublicOnly({ children }: { children: React.ReactNode }) {
 
 function AppRoutes() {
   return (
+    <Suspense fallback={<div className="loading-view"><span className="loading-spinner" /> Loading page…</div>}>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<PublicOnly><LoginPage mode="login" /></PublicOnly>} />
+        <Route path="/register" element={<PublicOnly><LoginPage mode="register" /></PublicOnly>} />
+        <Route path="/app" element={<ProtectedLayout />}>
+          <Route index element={<DashboardPage />} />
+          <Route path="scanner" element={<ScannerPage />} />
