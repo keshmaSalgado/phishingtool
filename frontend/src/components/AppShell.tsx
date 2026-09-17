@@ -53,3 +53,11 @@ export default function AppShell() {
           <div className="sidebar-status"><span className="status-dot" /> Static analysis active</div>
           <button className="nav-link" onClick={leave}><LogOut size={18} /><span>Sign out</span></button>
           <div className="sidebar-version">PHISHSHIELD AI <span>v0.1.0</span></div>
+        </div>
+      </aside>
+
+      <div className="main-column">
+        <header className="topbar">
+          <button className="icon-button mobile-menu" onClick={() => setMenuOpen(true)} aria-label="Open navigation"><Menu size={19} /></button>
+          <div className="breadcrumb"><span>Workspace</span><span className="breadcrumb-divider">/</span><strong>Security</strong></div>
+          <div className="topbar-right">
