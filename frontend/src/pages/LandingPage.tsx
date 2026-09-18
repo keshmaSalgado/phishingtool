@@ -43,3 +43,10 @@ export default function LandingPage() {
               <div className="hero-form-heading">
                 <label htmlFor="landing-url">Website URL</label>
                 <span>{user ? "Analyze without opening the destination." : "Sign in to run a scan and view your results."}</span>
+              </div>
+              <form className="hero-scan-form" onSubmit={submit}>
+                <div className="input-icon"><ShieldAlert size={18} /></div>
+                <input id="landing-url" type="text" inputMode="url" autoCapitalize="none" spellCheck={false} value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://example.com" required maxLength={2048} />
+                <button className="button button-primary" type="submit">{user ? "Scan URL" : "Sign in to scan"} <ArrowRight size={16} /></button>
+              </form>
+              <div className="hero-note"><LockKeyhole size={13} /> Private static analysis <span>•</span> URLs are never opened</div>
