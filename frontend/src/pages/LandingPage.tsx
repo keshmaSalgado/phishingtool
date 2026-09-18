@@ -28,3 +28,10 @@ export default function LandingPage() {
       <motion.header className="landing-nav" initial={reduceMotion ? false : { opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: motionDuration }}>
         <Link className="brand-lockup" to="/"><div className="brand-mark"><img src="/phishing-shield-security-scan.webp" alt="" /></div><div><strong>phishshield</strong><span>AI SECURITY</span></div></Link>
         <nav aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#security">Features</a></nav>
+        <div className="landing-actions">
+          {user ? <Link className="button button-outline button-small" to="/app">Open dashboard <ArrowRight size={15} /></Link> : <><Link className="nav-login" to="/login">Log in</Link><Link className="button button-primary button-small" to="/register">Get started <ChevronRight size={15} /></Link></>}
+        </div>
+      </motion.header>
+
+      <main>
+        <section className="hero-section">
