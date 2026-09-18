@@ -35,3 +35,11 @@ export default function LandingPage() {
 
       <main>
         <section className="hero-section">
+          <div className="hero-grid">
+            <motion.div className="hero-copy" initial={reduceMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: motionDuration, delay: reduceMotion ? 0 : 0.08 }}>
+              <div className="eyebrow"><span className="eyebrow-pulse" /> URL THREAT INTELLIGENCE <span className="eyebrow-rule" /></div>
+              <h1>Trust the link.<br /><span>Not the look.</span></h1>
+              <p className="hero-lede">Expose suspicious URL patterns before they become a security incident. Clear signals, transparent risk, no destination visits.</p>
+              <div className="hero-form-heading">
+                <label htmlFor="landing-url">Website URL</label>
+                <span>{user ? "Analyze without opening the destination." : "Sign in to run a scan and view your results."}</span>
