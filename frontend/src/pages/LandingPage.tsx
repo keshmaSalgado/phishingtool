@@ -65,3 +65,11 @@ export default function LandingPage() {
             </motion.figure>
           </div>
           <div className="hero-bottom"><span>BUILT FOR RESPONSIBLE URL TRIAGE</span><div><span>Static-first</span><span>Human-readable</span><span>Privacy-conscious</span></div></div>
+        </section>
+
+        <section className="how-section" id="how-it-works">
+          <div className="section-heading"><span className="section-kicker">A CLEARER WAY TO CHECK</span><h2>Understand the risk.<br /><span>Keep control.</span></h2><p>PhishShield reads URL features locally in the analysis service. A familiar lock icon is not a verdict.</p></div>
+          <motion.div className="feature-grid" id="security">
+            {capabilities.map(({ icon: Icon, title, text }, index) => <motion.article className="feature-card" key={title} initial={reduceMotion ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: motionDuration, delay: reduceMotion ? 0 : index * 0.08 }} whileHover={reduceMotion ? undefined : { y: -2 }}><div className="feature-card-head"><span className="feature-icon"><Icon size={19} /></span><span className="feature-index">0{index + 1}</span></div><h3>{title}</h3><p>{text}</p></motion.article>)}
+          </motion.div>
+        </section>
