@@ -5,3 +5,11 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../auth";
 
+const capabilities = [
+  { icon: Radar, title: "Static URL analysis", text: "Inspect URL structure without opening the destination or exposing your network." },
+  { icon: Fingerprint, title: "Explainable signals", text: "See the URL characteristics behind every score, in plain language." },
+  { icon: LockKeyhole, title: "Private by default", text: "External reputation checks are optional and require a deliberate confirmation." },
+];
+
+export default function LandingPage() {
+  const [url, setUrl] = useState("");
