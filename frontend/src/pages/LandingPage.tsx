@@ -58,3 +58,10 @@ export default function LandingPage() {
                 className="hero-art"
                 src="/phishing-shield-security-scan.webp"
                 alt="A phishing hook and warning sign highlighted by a protective shield and magnifying glass"
+                width={1254}
+                height={1254}
+              />
+              <figcaption className="visual-caption"><ShieldCheck size={15} /> STATIC-FIRST PHISHING PROTECTION</figcaption>
+            </motion.figure>
+          </div>
+          <div className="hero-bottom"><span>BUILT FOR RESPONSIBLE URL TRIAGE</span><div><span>Static-first</span><span>Human-readable</span><span>Privacy-conscious</span></div></div>
