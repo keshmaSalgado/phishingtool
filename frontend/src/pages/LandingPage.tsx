@@ -73,3 +73,10 @@ export default function LandingPage() {
             {capabilities.map(({ icon: Icon, title, text }, index) => <motion.article className="feature-card" key={title} initial={reduceMotion ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: motionDuration, delay: reduceMotion ? 0 : index * 0.08 }} whileHover={reduceMotion ? undefined : { y: -2 }}><div className="feature-card-head"><span className="feature-icon"><Icon size={19} /></span><span className="feature-index">0{index + 1}</span></div><h3>{title}</h3><p>{text}</p></motion.article>)}
           </motion.div>
         </section>
+
+        <motion.section className="cta-section" initial={reduceMotion ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: motionDuration }}><div className="cta-glow" /><div><span className="section-kicker">SEE THE SIGNAL, NOT A GUESS</span><h2>Ready to look closer?</h2><p>Create a private workspace for your URL checks and scan history.</p></div><Link className="button button-primary" to="/register">Create your workspace <ArrowRight size={16} /></Link></motion.section>
+      </main>
+      <footer className="landing-footer"><Link className="brand-lockup" to="/"><div className="brand-mark"><img src="/phishing-shield-security-scan.webp" alt="" /></div><div><strong>phishshield</strong><span>AI SECURITY</span></div></Link><p>Static analysis supports judgment. It does not guarantee a site is safe.</p><span>© {new Date().getFullYear()} PhishShield AI</span></footer>
+    </div>
+  );
+}
