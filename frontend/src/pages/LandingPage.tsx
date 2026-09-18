@@ -20,3 +20,11 @@ export default function LandingPage() {
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    navigate(user ? "/app/scanner" : "/login", { state: { scanUrl: url } });
+  }
+
+  return (
+    <div className="landing-page">
+      <motion.header className="landing-nav" initial={reduceMotion ? false : { opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: motionDuration }}>
+        <Link className="brand-lockup" to="/"><div className="brand-mark"><img src="/phishing-shield-security-scan.webp" alt="" /></div><div><strong>phishshield</strong><span>AI SECURITY</span></div></Link>
+        <nav aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#security">Features</a></nav>
