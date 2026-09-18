@@ -13,3 +13,10 @@ const capabilities = [
 
 export default function LandingPage() {
   const [url, setUrl] = useState("");
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const reduceMotion = useReducedMotion();
+  const motionDuration = reduceMotion ? 0 : 0.45;
+
+  function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
