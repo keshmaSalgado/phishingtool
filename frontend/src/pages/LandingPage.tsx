@@ -50,3 +50,11 @@ export default function LandingPage() {
                 <button className="button button-primary" type="submit">{user ? "Scan URL" : "Sign in to scan"} <ArrowRight size={16} /></button>
               </form>
               <div className="hero-note"><LockKeyhole size={13} /> Private static analysis <span>•</span> URLs are never opened</div>
+              <div className="hero-proof"><div className="proof-avatars"><span><Shield size={14} /></span><span><Fingerprint size={13} /></span><span><Radar size={13} /></span></div><p>Designed for <strong>careful analysis</strong>, not blind certainty.</p></div>
+            </motion.div>
+
+            <motion.figure className="hero-visual" initial={reduceMotion ? false : { opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: motionDuration + 0.15, delay: reduceMotion ? 0 : 0.12 }}>
+              <img
+                className="hero-art"
+                src="/phishing-shield-security-scan.webp"
+                alt="A phishing hook and warning sign highlighted by a protective shield and magnifying glass"
