@@ -35,3 +35,11 @@ export default function DashboardPage() {
         if (!active) return;
         setStats(nextStats);
         setRecent(nextRecent);
+        setRisk(nextRisk);
+        setHistory(nextHistory);
+      })
+      .catch((requestError: unknown) => {
+        if (active) setError(getErrorMessage(requestError));
+      });
+    return () => { active = false; };
+  }, []);
