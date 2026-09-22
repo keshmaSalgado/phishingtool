@@ -33,3 +33,10 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
     }
   }
 
+  return (
+    <div className="auth-page">
+      <div className="auth-left">
+        <Link className="brand-lockup" to="/"><div className="brand-mark"><img src="/phishing-shield-security-scan.webp" alt="" /></div><div><strong>phishshield</strong><span>AI SECURITY</span></div></Link>
+        <div className="auth-story"><div className="auth-kicker"><span className="eyebrow-pulse" /> SECURITY STARTS WITH A SECOND LOOK</div><h1>Know what<br />a URL <span>reveals.</span></h1><p>Static analysis. Clear signals. Your submitted URLs are never opened by the scanner.</p><div className="auth-story-line"><span><Shield size={15} /> Private by default</span><span><span className="status-dot" /> Explainable results</span></div></div>
+        <div className="auth-bottom">PHISHSHIELD AI <span>•</span> RESPONSIBLE URL TRIAGE</div>
+      </div>
