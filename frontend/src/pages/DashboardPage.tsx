@@ -13,3 +13,10 @@ const riskColors: Record<string, string> = {
   critical: "#EF4444",
 };
 
+function formatDate(value: string) {
+  return new Date(value).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+
+function StatusBadge({ value }: { value: Scan["prediction"] }) {
+  return <span className={`status-badge badge-${value}`}><span />{value}</span>;
+}
