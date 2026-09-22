@@ -54,3 +54,10 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
             <button className="button button-primary auth-submit" disabled={submitting}>{submitting ? "Please wait…" : isRegister ? "Create account" : "Sign in"} <ArrowRight size={16} /></button>
           </form>
           <div className="auth-switch">{isRegister ? "Already have an account?" : "New to PhishShield?"} <Link to={isRegister ? "/login" : "/register"}>{isRegister ? "Sign in" : "Create an account"}</Link></div>
+          <div className="auth-trust"><Shield size={14} /> Your URLs stay private unless you explicitly request an external reputation check.</div>
+        </div>
+        <div className="auth-right-footer">By continuing, you agree to use this tool for responsible security analysis.</div>
+      </div>
+    </div>
+  );
+}
