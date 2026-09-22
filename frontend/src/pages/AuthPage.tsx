@@ -12,3 +12,10 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const { signIn, register } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
