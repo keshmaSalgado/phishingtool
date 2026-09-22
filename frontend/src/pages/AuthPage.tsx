@@ -47,3 +47,10 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
           <h2>{isRegister ? "Create your account" : "Sign in to PhishShield"}</h2>
           <p className="auth-subtitle">{isRegister ? "Set up an account to keep your scan history private." : "Your security workspace is ready when you are."}</p>
           {error && <div className="error-banner" role="alert">{error}</div>}
+          <form className="auth-form" onSubmit={submit}>
+            {isRegister && <label>Username<input value={username} onChange={(event) => setUsername(event.target.value)} required minLength={3} maxLength={32} pattern="[A-Za-z0-9_.-]+" autoComplete="username" placeholder="security_analyst" /></label>}
+            <label>Email address<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required maxLength={320} autoComplete="email" placeholder="you@company.com" /></label>
+            <label>Password<div className="password-input"><input type={showPassword ? "text" : "password"} value={password} onChange={(event) => setPassword(event.target.value)} required minLength={isRegister ? 12 : 1} maxLength={128} autoComplete={isRegister ? "new-password" : "current-password"} placeholder={isRegister ? "At least 12 characters" : "Enter your password"} /><button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? <EyeOff size={16} /> : <Eye size={16} />}</button></div></label>
+            <button className="button button-primary auth-submit" disabled={submitting}>{submitting ? "Please wait…" : isRegister ? "Create account" : "Sign in"} <ArrowRight size={16} /></button>
+          </form>
+          <div className="auth-switch">{isRegister ? "Already have an account?" : "New to PhishShield?"} <Link to={isRegister ? "/login" : "/register"}>{isRegister ? "Sign in" : "Create an account"}</Link></div>
