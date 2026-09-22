@@ -40,3 +40,10 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
         <div className="auth-story"><div className="auth-kicker"><span className="eyebrow-pulse" /> SECURITY STARTS WITH A SECOND LOOK</div><h1>Know what<br />a URL <span>reveals.</span></h1><p>Static analysis. Clear signals. Your submitted URLs are never opened by the scanner.</p><div className="auth-story-line"><span><Shield size={15} /> Private by default</span><span><span className="status-dot" /> Explainable results</span></div></div>
         <div className="auth-bottom">PHISHSHIELD AI <span>•</span> RESPONSIBLE URL TRIAGE</div>
       </div>
+      <div className="auth-right">
+        <Link className="back-link" to="/"><ArrowLeft size={15} /> Back to home</Link>
+        <div className="auth-form-wrap">
+          <div className="auth-form-kicker">{isRegister ? "YOUR SECURITY WORKSPACE" : "WELCOME BACK"}</div>
+          <h2>{isRegister ? "Create your account" : "Sign in to PhishShield"}</h2>
+          <p className="auth-subtitle">{isRegister ? "Set up an account to keep your scan history private." : "Your security workspace is ready when you are."}</p>
+          {error && <div className="error-banner" role="alert">{error}</div>}
