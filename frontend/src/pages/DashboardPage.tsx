@@ -20,3 +20,11 @@ function formatDate(value: string) {
 function StatusBadge({ value }: { value: Scan["prediction"] }) {
   return <span className={`status-badge badge-${value}`}><span />{value}</span>;
 }
+
+export default function DashboardPage() {
+  const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [recent, setRecent] = useState<Scan[]>([]);
+  const [risk, setRisk] = useState<RiskBucket[]>([]);
+  const [history, setHistory] = useState<HistoryPoint[]>([]);
+  const [error, setError] = useState("");
+
