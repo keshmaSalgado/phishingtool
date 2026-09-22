@@ -28,3 +28,10 @@ export default function DashboardPage() {
   const [history, setHistory] = useState<HistoryPoint[]>([]);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    let active = true;
+    Promise.all([dashboardApi.stats(), dashboardApi.recent(), dashboardApi.risk(), dashboardApi.history()])
+      .then(([nextStats, nextRecent, nextRisk, nextHistory]) => {
+        if (!active) return;
+        setStats(nextStats);
+        setRecent(nextRecent);
