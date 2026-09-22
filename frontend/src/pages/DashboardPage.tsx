@@ -5,3 +5,11 @@ import { Link } from "react-router-dom";
 
 import { dashboardApi, getErrorMessage } from "../api";
 import type { DashboardStats, HistoryPoint, RiskBucket, Scan } from "../types";
+
+const riskColors: Record<string, string> = {
+  low: "#10B981",
+  medium: "#F59E0B",
+  high: "#EF4444",
+  critical: "#EF4444",
+};
+
