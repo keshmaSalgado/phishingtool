@@ -26,3 +26,10 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
       else await signIn(email, password);
       const state = location.state as { scanUrl?: string } | null;
       navigate(state?.scanUrl ? "/app/scanner" : "/app", { replace: true, state: state?.scanUrl ? { url: state.scanUrl } : undefined });
+    } catch (requestError: unknown) {
+      setError(getErrorMessage(requestError));
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
