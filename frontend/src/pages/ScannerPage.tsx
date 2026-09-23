@@ -35,3 +35,11 @@ export default function ScannerPage() {
 
       <section className="scanner-workspace">
         <div className="scanner-form-panel">
+          <div className="scanner-panel-icon"><ScanLine size={20} /></div>
+          <span className="section-kicker">NEW ANALYSIS</span>
+          <h2>Check a URL</h2>
+          <p>Paste a complete web address. We examine its text and structure without contacting the destination.</p>
+          {error && <div className="error-banner" role="alert"><AlertTriangle size={16} />{error}</div>}
+          <form onSubmit={submit} className="scanner-form">
+            <label htmlFor="scan-url">Website URL</label>
+            <div className="scanner-input-wrap"><input id="scan-url" value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://example.com/path?query=value" required maxLength={2048} autoComplete="url" /></div>
