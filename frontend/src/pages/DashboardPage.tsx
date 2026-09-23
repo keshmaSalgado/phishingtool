@@ -72,3 +72,11 @@ export default function DashboardPage() {
         <article className="panel risk-panel">
           <div className="panel-heading"><div><h2>Risk distribution</h2><p>Structural rule-score bands</p></div><button className="icon-button" aria-label="Risk score information" title="Risk scores summarize URL features and are not proof of site behavior."><Sparkles size={16} /></button></div>
           <div className="risk-chart-wrap">
+            {totalRiskScans ? <ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={riskData} dataKey="count" nameKey="category" innerRadius="67%" outerRadius="91%" paddingAngle={4} stroke="none">{riskData.map((item) => <Cell key={item.category} fill={riskColors[item.category]} />)}</Pie><Tooltip contentStyle={{ background: "#111A2E", border: "1px solid #263449", borderRadius: 12, color: "#F1F5F9" }} formatter={(value, name) => [value, String(name).toUpperCase()]} /></PieChart></ResponsiveContainer> : <div className="risk-empty"><div><Target size={19} /></div><span>No scans yet</span></div>}
+            {totalRiskScans > 0 && <div className="risk-center"><strong>{totalRiskScans}</strong><span>SCANS</span></div>}
+          </div>
+          <div className="risk-legend">{riskData.map((item) => <div key={item.category}><span style={{ background: riskColors[item.category] }} /><span>{item.category}</span><strong>{item.count}</strong></div>)}</div>
+        </article>
+      </section>
+
+      <section className="panel recent-panel">
