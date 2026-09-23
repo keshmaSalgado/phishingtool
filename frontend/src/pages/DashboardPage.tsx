@@ -65,3 +65,10 @@ export default function DashboardPage() {
       </section>
 
       <section className="chart-grid">
+        <article className="panel chart-panel">
+          <div className="panel-heading"><div><h2>Scan activity</h2><p>Recent URL checks in your workspace</p></div><span className="panel-tag"><span className="status-dot" /> LAST 14 DAYS</span></div>
+          {history.length ? <div className="chart-area"><ResponsiveContainer width="100%" height="100%"><AreaChart data={history} margin={{ top: 10, right: 12, left: -18, bottom: 0 }}><defs><linearGradient id="activityFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#00D4FF" stopOpacity={0.2} /><stop offset="95%" stopColor="#00D4FF" stopOpacity={0} /></linearGradient></defs><CartesianGrid stroke="#263449" strokeDasharray="3 5" vertical={false} /><XAxis dataKey="date" tickFormatter={formatDate} tick={{ fill: "#94A3B8", fontSize: 11 }} axisLine={false} tickLine={false} /><YAxis allowDecimals={false} tick={{ fill: "#94A3B8", fontSize: 11 }} axisLine={false} tickLine={false} /><Tooltip contentStyle={{ background: "#111A2E", border: "1px solid #263449", borderRadius: 12, color: "#F1F5F9" }} labelFormatter={(label) => formatDate(String(label))} /><Area type="monotone" dataKey="count" stroke="#00D4FF" strokeWidth={2} fill="url(#activityFill)" activeDot={{ r: 4, fill: "#00D4FF", stroke: "#080D1A" }} /></AreaChart></ResponsiveContainer></div> : <div className="chart-empty"><div className="empty-chart-icon"><Activity size={18} /></div><strong>{stats?.total_scanned ? "No scans in this period" : "Your activity will appear here"}</strong><span>Scan a URL to start building your private history.</span></div>}
+        </article>
+        <article className="panel risk-panel">
+          <div className="panel-heading"><div><h2>Risk distribution</h2><p>Structural rule-score bands</p></div><button className="icon-button" aria-label="Risk score information" title="Risk scores summarize URL features and are not proof of site behavior."><Sparkles size={16} /></button></div>
+          <div className="risk-chart-wrap">
