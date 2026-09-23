@@ -5,3 +5,11 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { getErrorMessage, scannerApi } from "../api";
 
 export default function ScannerPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const routeState = location.state as { url?: string } | null;
+  const [url, setUrl] = useState(routeState?.url ?? "");
+  const [error, setError] = useState("");
+  const [scanning, setScanning] = useState(false);
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
