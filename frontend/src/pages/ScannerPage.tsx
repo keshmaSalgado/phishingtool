@@ -13,3 +13,10 @@ export default function ScannerPage() {
   const [scanning, setScanning] = useState(false);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    setScanning(true);
+    try {
+      const scan = await scannerApi.scan(url);
+      navigate(`/app/scan/${scan.id}`, { state: { scan } });
+    } catch (requestError: unknown) {
