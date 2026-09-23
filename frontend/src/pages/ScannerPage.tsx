@@ -20,3 +20,11 @@ export default function ScannerPage() {
       const scan = await scannerApi.scan(url);
       navigate(`/app/scan/${scan.id}`, { state: { scan } });
     } catch (requestError: unknown) {
+      setError(getErrorMessage(requestError));
+    } finally {
+      setScanning(false);
+    }
+  }
+
+  return (
+    <div className="page-stack">
