@@ -80,3 +80,10 @@ export default function DashboardPage() {
       </section>
 
       <section className="panel recent-panel">
+        <div className="panel-heading"><div><h2>Recent scans</h2><p>Latest URL analyses from your workspace</p></div><Link className="text-link" to="/app/history">View history <ArrowUpRight size={14} /></Link></div>
+        {recent.length ? <div className="table-scroll"><table className="data-table"><thead><tr><th>URL</th><th>Classification</th><th>Risk score</th><th>Scanned</th><th /></tr></thead><tbody>{recent.map((scan) => <tr key={scan.id}><td><Link to={`/app/scan/${scan.id}`} className="url-cell">{scan.normalized_url}</Link></td><td><StatusBadge value={scan.prediction} /></td><td><span className="score-cell"><span className={`score-dot score-${scan.risk_category}`} />{scan.risk_score}<small>/100</small></span></td><td className="muted-cell">{new Date(scan.created_at).toLocaleString()}</td><td><Link className="row-arrow" to={`/app/scan/${scan.id}`} aria-label="Open scan report"><ArrowRight size={15} /></Link></td></tr>)}</tbody></table></div> : <div className="table-empty"><div className="empty-chart-icon"><Shield size={18} /></div><div><strong>No URL scans yet</strong><span>Run a static analysis and your recent results will show up here.</span></div><Link className="text-link" to="/app/scanner">Start a scan <ArrowRight size={14} /></Link></div>}
+      </section>
+      <div className="dashboard-footnote"><Sparkles size={14} /><span>Machine-learning confidence, when configured, is not the probability that a website is malicious. Structural signals are not a guarantee of safety.</span></div>
+    </div>
+  );
+}
