@@ -43,3 +43,10 @@ export default function DashboardPage() {
       });
     return () => { active = false; };
   }, []);
+
+  const riskData = useMemo(() => ["low", "medium", "high", "critical"].map((category) => ({
+    category,
+    count: risk.find((bucket) => bucket.category === category)?.count ?? 0,
+  })), [risk]);
+  const totalRiskScans = riskData.reduce((sum, item) => sum + item.count, 0);
+
