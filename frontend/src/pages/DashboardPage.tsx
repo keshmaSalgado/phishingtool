@@ -57,3 +57,11 @@ export default function DashboardPage() {
         <Link to="/app/scanner" className="button button-primary"><Activity size={16} /> Scan a URL</Link>
       </div>
       {error && <div className="error-banner" role="alert">{error}</div>}
+      <section className="stat-grid" aria-label="Scan totals">
+        <article className="stat-card stat-card-primary"><div className="stat-card-top"><span>Total scans</span><span className="stat-icon"><Target size={17} /></span></div><strong>{stats?.total_scanned ?? "—"}</strong><small>All scans in your workspace</small><div className="stat-sparkline spark-blue"><span /><span /><span /><span /><span /><span /><span /></div></article>
+        <article className="stat-card"><div className="stat-card-top"><span>Low risk</span><span className="stat-icon icon-green"><ShieldCheck size={17} /></span></div><strong>{stats?.safe ?? "—"}</strong><small>Heuristic low-risk findings</small><div className="stat-mini-label green-text"><span className="status-dot" />STRUCTURE ONLY</div></article>
+        <article className="stat-card"><div className="stat-card-top"><span>Review needed</span><span className="stat-icon icon-amber"><CircleAlert size={17} /></span></div><strong>{stats ? stats.suspicious + stats.phishing : "—"}</strong><small>Suspicious + phishing labels</small><div className="stat-mini-label amber-text"><span className="status-dot" />CHECK DETAILS</div></article>
+        <article className="stat-card"><div className="stat-card-top"><span>Phishing signals</span><span className="stat-icon icon-red"><ShieldX size={17} /></span></div><strong>{stats?.phishing ?? "—"}</strong><small>High-risk static assessments</small><div className="stat-mini-label red-text"><span className="status-dot" />DO NOT TRUST BLINDLY</div></article>
+      </section>
+
+      <section className="chart-grid">
