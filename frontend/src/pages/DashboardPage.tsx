@@ -50,3 +50,10 @@ export default function DashboardPage() {
   })), [risk]);
   const totalRiskScans = riskData.reduce((sum, item) => sum + item.count, 0);
 
+  return (
+    <div className="page-stack">
+      <div className="page-heading">
+        <div><div className="page-eyebrow"><span className="eyebrow-pulse" /> SECURITY OVERVIEW</div><h1>Dashboard</h1><p>Understand your recent URL analysis at a glance.</p></div>
+        <Link to="/app/scanner" className="button button-primary"><Activity size={16} /> Scan a URL</Link>
+      </div>
+      {error && <div className="error-banner" role="alert">{error}</div>}
