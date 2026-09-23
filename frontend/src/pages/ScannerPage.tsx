@@ -28,3 +28,10 @@ export default function ScannerPage() {
 
   return (
     <div className="page-stack">
+      <div className="page-heading">
+        <div><div className="page-eyebrow"><span className="eyebrow-pulse" /> STATIC URL INSPECTION</div><h1>URL scanner</h1><p>Inspect a URL's structure for suspicious patterns before you interact with it.</p></div>
+        <div className="scanner-mode"><span className="status-dot" /> STATIC MODE</div>
+      </div>
+
+      <section className="scanner-workspace">
+        <div className="scanner-form-panel">
