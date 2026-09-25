@@ -13,3 +13,10 @@ export default function HistoryPage() {
   const [query, setQuery] = useState("");
   const [classification, setClassification] = useState("");
   const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [history, setHistory] = useState<ScanHistory | null>(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
