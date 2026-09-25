@@ -34,3 +34,11 @@ export default function HistoryPage() {
             setError("");
           }
         })
+        .catch((requestError: unknown) => {
+          if (active) setError(getErrorMessage(requestError));
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+    }, 180);
+    return () => {
