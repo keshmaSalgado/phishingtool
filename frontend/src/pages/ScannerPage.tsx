@@ -43,3 +43,10 @@ export default function ScannerPage() {
           <form onSubmit={submit} className="scanner-form">
             <label htmlFor="scan-url">Website URL</label>
             <div className="scanner-input-wrap"><input id="scan-url" value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://example.com/path?query=value" required maxLength={2048} autoComplete="url" /></div>
+            <div className="input-hint"><Info size={13} /> If you omit the scheme, HTTPS is assumed for parsing only.</div>
+            <button type="submit" className="button button-primary scanner-submit" disabled={scanning || !url.trim()}>{scanning ? <><LoaderCircle className="spin" size={16} /> Analyzing URL…</> : <><ScanLine size={16} /> Scan URL <ArrowRight size={16} /></>}</button>
+          </form>
+          <div className="privacy-callout"><LockKeyhole size={16} /><div><strong>Private by default</strong><span>Your URL is analyzed as text. It is not opened, fetched, or sent to external reputation services.</span></div></div>
+        </div>
+
+        <aside className="scanner-side-panel">
