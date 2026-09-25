@@ -27,3 +27,10 @@ export default function HistoryPage() {
       if (classification) params.classification = classification;
       if (startDate) params.start_date = startDate;
       if (endDate) params.end_date = endDate;
+      scannerApi.history(params)
+        .then((result) => {
+          if (active) {
+            setHistory(result);
+            setError("");
+          }
+        })
