@@ -50,3 +50,11 @@ export default function ScannerPage() {
         </div>
 
         <aside className="scanner-side-panel">
+          <div className="side-panel-heading"><span className="panel-icon"><Shield size={16} /></span><div><h3>What we inspect</h3><span>Signals, not assumptions</span></div></div>
+          <div className="signal-preview-list">
+            <div><span className="signal-preview-number">01</span><div><strong>Hostname structure</strong><span>Subdomains, length, IP address, and encoding.</span></div></div>
+            <div><span className="signal-preview-number">02</span><div><strong>URL patterns</strong><span>Credential terms, separators, and parameters.</span></div></div>
+            <div><span className="signal-preview-number">03</span><div><strong>Risk explanation</strong><span>Observed features and a readable score breakdown.</span></div></div>
+          </div>
+          <div className="scanner-warning"><AlertTriangle size={16} /><p>A low score is not a safety guarantee. HTTPS alone never means a site is trustworthy.</p></div>
+          <div className="side-panel-footer"><Sparkles size={14} /> External threat checks are optional and require your confirmation.</div>
