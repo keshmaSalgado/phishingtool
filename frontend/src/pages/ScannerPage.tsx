@@ -58,3 +58,10 @@ export default function ScannerPage() {
           </div>
           <div className="scanner-warning"><AlertTriangle size={16} /><p>A low score is not a safety guarantee. HTTPS alone never means a site is trustworthy.</p></div>
           <div className="side-panel-footer"><Sparkles size={14} /> External threat checks are optional and require your confirmation.</div>
+        </aside>
+      </section>
+
+      <section className="scanner-bottom-note"><span className="note-line" /><p>Use this as one signal in your security decision. If unsure, avoid opening the link and verify through a trusted channel.</p><span className="note-line" /></section>
+    </div>
+  );
+}
