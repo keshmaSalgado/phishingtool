@@ -20,3 +20,10 @@ export default function HistoryPage() {
 
   useEffect(() => {
     let active = true;
+    setLoading(true);
+    const timer = window.setTimeout(() => {
+      const params: Record<string, string | number> = { limit: 50, offset: 0 };
+      if (query.trim()) params.q = query.trim();
+      if (classification) params.classification = classification;
+      if (startDate) params.start_date = startDate;
+      if (endDate) params.end_date = endDate;
