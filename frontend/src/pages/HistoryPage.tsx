@@ -42,3 +42,10 @@ export default function HistoryPage() {
         });
     }, 180);
     return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [query, classification, startDate, endDate]);
+
+  async function removeScan(scan: Scan) {
+    if (!window.confirm(`Delete the scan record for ${scan.normalized_url}?`)) return;
