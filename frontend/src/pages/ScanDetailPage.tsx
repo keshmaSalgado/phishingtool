@@ -37,3 +37,11 @@ export default function ScanDetailPage() {
 
   async function confirmExternalCheck() {
     if (!provider || !consent) return;
+    setChecking(true);
+    setError("");
+    try {
+      setExternalResult(await threatApi.check(scanId, provider));
+      setProvider("");
+      setConsent(false);
+    } catch (requestError: unknown) {
+      setError(getErrorMessage(requestError));
