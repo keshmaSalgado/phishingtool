@@ -63,3 +63,11 @@ export default function HistoryPage() {
       {error && <div className="error-banner" role="alert">{error}</div>}
       <section className="panel history-panel">
         <div className="history-toolbar">
+          <label className="history-search"><Search size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search URLs…" aria-label="Search scan history" /><kbd>URL</kbd></label>
+          <div className="history-filters">
+            <label className="select-filter"><ArrowDownUp size={14} /><select value={classification} onChange={(event) => setClassification(event.target.value)} aria-label="Filter by classification"><option value="">All classifications</option><option value="safe">Safe</option><option value="suspicious">Suspicious</option><option value="phishing">Phishing</option></select></label>
+            <label className="date-filter"><CalendarDays size={14} /><input type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} aria-label="Start date" /></label>
+            <span className="date-separator">to</span>
+            <label className="date-filter"><CalendarDays size={14} /><input type="date" value={endDate} onChange={(event) => setEndDate(event.target.value)} aria-label="End date" /></label>
+          </div>
+        </div>
