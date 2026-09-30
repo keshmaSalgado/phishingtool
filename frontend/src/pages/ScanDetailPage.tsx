@@ -29,3 +29,11 @@ export default function ScanDetailPage() {
   useEffect(() => {
     if (scan?.id === scanId) return;
     let active = true;
+    scannerApi.get(scanId)
+      .then((result) => { if (active) setScan(result); })
+      .catch((requestError: unknown) => { if (active) setError(getErrorMessage(requestError)); });
+    return () => { active = false; };
+  }, [scanId, scan?.id]);
+
+  async function confirmExternalCheck() {
+    if (!provider || !consent) return;
