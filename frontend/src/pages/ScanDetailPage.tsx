@@ -53,3 +53,11 @@ export default function ScanDetailPage() {
   if (!scan && !error) return <div className="loading-view"><span className="loading-spinner" /> Loading scan report…</div>;
   if (!scan) return <div className="page-stack"><Link className="back-link" to="/app/history"><ArrowLeft size={15} /> Back to history</Link><div className="error-banner" role="alert">{error}</div></div>;
   const band = scan.risk_category;
+
+  return (
+    <div className="page-stack">
+      <Link className="back-link" to="/app/history"><ArrowLeft size={15} /> Back to scan history</Link>
+      <div className="page-heading report-heading"><div><div className="page-eyebrow"><span className="eyebrow-pulse" /> ANALYSIS REPORT <span className="report-id">ID {scan.id.slice(0, 8).toUpperCase()}</span></div><h1>Security assessment</h1><p>Static analysis of the URL's structure. No destination content was fetched.</p></div><span className="report-date">{new Date(scan.created_at).toLocaleString()}</span></div>
+      {error && <div className="error-banner" role="alert">{error}</div>}
+      <section className={`report-summary summary-${scan.prediction}`}>
+        <div className="report-status-icon"><PredictionIcon prediction={scan.prediction} /></div>
