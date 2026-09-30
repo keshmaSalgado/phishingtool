@@ -49,3 +49,10 @@ export default function HistoryPage() {
 
   async function removeScan(scan: Scan) {
     if (!window.confirm(`Delete the scan record for ${scan.normalized_url}?`)) return;
+    try {
+      await scannerApi.remove(scan.id);
+      setHistory((current) => current ? { ...current, items: current.items.filter((item) => item.id !== scan.id), total: Math.max(0, current.total - 1) } : current);
+    } catch (requestError: unknown) {
+      setError(getErrorMessage(requestError));
+    }
+  }
