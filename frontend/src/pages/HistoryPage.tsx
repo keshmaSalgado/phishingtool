@@ -56,3 +56,10 @@ export default function HistoryPage() {
       setError(getErrorMessage(requestError));
     }
   }
+
+  return (
+    <div className="page-stack">
+      <div className="page-heading"><div><div className="page-eyebrow"><span className="eyebrow-pulse" /> PRIVATE WORKSPACE</div><h1>Scan history</h1><p>Search and review the URL analyses saved to your account.</p></div><Link className="button button-primary" to="/app/scanner"><span>＋</span> New scan</Link></div>
+      {error && <div className="error-banner" role="alert">{error}</div>}
+      <section className="panel history-panel">
+        <div className="history-toolbar">
