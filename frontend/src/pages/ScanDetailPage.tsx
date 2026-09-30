@@ -45,3 +45,11 @@ export default function ScanDetailPage() {
       setConsent(false);
     } catch (requestError: unknown) {
       setError(getErrorMessage(requestError));
+    } finally {
+      setChecking(false);
+    }
+  }
+
+  if (!scan && !error) return <div className="loading-view"><span className="loading-spinner" /> Loading scan report…</div>;
+  if (!scan) return <div className="page-stack"><Link className="back-link" to="/app/history"><ArrowLeft size={15} /> Back to history</Link><div className="error-banner" role="alert">{error}</div></div>;
+  const band = scan.risk_category;
