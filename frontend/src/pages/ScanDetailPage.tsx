@@ -22,3 +22,10 @@ export default function ScanDetailPage() {
   const [scan, setScan] = useState<Scan | null>(routeState?.scan?.id === scanId ? routeState.scan : null);
   const [error, setError] = useState("");
   const [provider, setProvider] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [externalResult, setExternalResult] = useState<ThreatResult | null>(null);
+  const [checking, setChecking] = useState(false);
+
+  useEffect(() => {
+    if (scan?.id === scanId) return;
+    let active = true;
