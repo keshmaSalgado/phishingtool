@@ -14,3 +14,11 @@ function PredictionIcon({ prediction }: { prediction: Scan["prediction"] }) {
 function humanizeFeature(key: string) {
   return key.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
+
+export default function ScanDetailPage() {
+  const { scanId = "" } = useParams();
+  const location = useLocation();
+  const routeState = location.state as { scan?: Scan } | null;
+  const [scan, setScan] = useState<Scan | null>(routeState?.scan?.id === scanId ? routeState.scan : null);
+  const [error, setError] = useState("");
+  const [provider, setProvider] = useState("");
