@@ -76,3 +76,11 @@ export default function ScanDetailPage() {
           <div className="confidence-value">{Math.round(scan.confidence * 100)}<span>%</span></div>
           <div className="confidence-bar"><span style={{ width: `${Math.min(100, Math.max(0, scan.confidence * 100))}%` }} /></div>
           <div className="confidence-disclaimer"><Info size={14} /><p>{scan.confidence_kind === "model" ? `Confidence describes the classifier's ${scan.model_prediction ?? "model"} output. It is not the probability the URL is malicious; static rules can raise the final label.` : "This is a heuristic strength indicator, not an ML probability and not a guarantee of safety."}</p></div>
+        </article>
+      </section>
+
+      <section className="panel features-panel">
+        <div className="panel-heading"><div><h2>Extracted URL features</h2><p>Values provided to the static assessment pipeline</p></div><span className="feature-count">{Object.keys(scan.extracted_features).length} FEATURES</span></div>
+        <div className="feature-grid-values">{Object.entries(scan.extracted_features).map(([name, value]) =>         <div className="feature-value" key={name}><span>{humanizeFeature(name)}</span><strong>{["uses_https", "uses_ip_address", "uses_private_ip", "uses_local_hostname", "has_at_symbol", "uses_shortener", "suspicious_extension"].includes(name) ? (value ? "Yes" : "No") : value}</strong></div>)}</div>
+      </section>
+
