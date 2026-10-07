@@ -18,3 +18,10 @@ export function ProfilePage() {
   );
 }
 
+export function SettingsPage() {
+  return (
+    <div className="page-stack">
+      <div className="page-heading"><div><div className="page-eyebrow"><span className="eyebrow-pulse" /> PREFERENCES & PRIVACY</div><h1>Settings</h1><p>How PhishShield handles your URL analyses and account data.</p></div></div>
+      <section className="settings-list">
+        <article className="settings-card panel"><div className="settings-icon"><LockKeyhole size={18} /></div><div className="settings-copy"><h2>URL privacy</h2><p>Scans use static URL features. The API does not visit the destination. External reputation checks are disabled unless you choose a provider and confirm a specific check.</p><span className="settings-state"><span className="status-dot" /> STATIC BY DEFAULT</span></div></article>
+        <article className="settings-card panel"><div className="settings-icon"><SlidersHorizontal size={18} /></div><div className="settings-copy"><h2>Detection model</h2><p>This workspace may use a trained model when a real labeled dataset has been configured by the operator. Otherwise, risk assessments use transparent URL heuristics.</p><span className="settings-state settings-state-neutral"><span /> MODEL STATUS IS SHOWN PER SCAN</span></div></article>
