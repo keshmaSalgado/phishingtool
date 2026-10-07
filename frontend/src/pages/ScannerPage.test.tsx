@@ -13,3 +13,10 @@ import ScannerPage from "./ScannerPage";
 describe("ScannerPage", () => {
   beforeEach(() => {
     scanMock.mockReset();
+  });
+
+  it("submits the URL to the static scan API and opens its report", async () => {
+    scanMock.mockResolvedValue({ id: "scan-123" });
+    render(
+      <MemoryRouter initialEntries={["/app/scanner"]}>
+        <Routes>
