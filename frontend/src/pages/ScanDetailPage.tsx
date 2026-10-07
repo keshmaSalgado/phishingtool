@@ -69,3 +69,10 @@ export default function ScanDetailPage() {
         <article className="panel report-panel">
           <div className="panel-heading"><div><h2>Why this result?</h2><p>Observed URL characteristics for this assessment</p></div><CircleHelp size={17} className="muted-icon" /></div>
           {scan.detected_indicators.length ? <ul className="indicator-list">{scan.detected_indicators.map((indicator) => <li key={indicator}><span className="indicator-check"><AlertTriangle size={14} /></span><span>{indicator}</span></li>)}</ul> : <div className="no-indicators"><Check size={16} /><span>No listed suspicious structural indicators were detected. This does not confirm the destination is safe.</span></div>}
+          <div className="explanation-footnote"><Info size={14} /><span>{scan.confidence_kind === "model" ? "The configured model classifies extracted URL features. Its confidence score is not the probability that a website is malicious." : "This result uses transparent structural heuristics, not a trained model or external reputation database."}</span></div>
+        </article>
+        <article className="panel confidence-panel">
+          <div className="panel-heading"><div><h2>{scan.confidence_kind === "model" ? "Classifier confidence" : "Heuristic strength"}</h2><p>Confidence type: {scan.confidence_kind}</p></div><Sparkles size={17} className="muted-icon" /></div>
+          <div className="confidence-value">{Math.round(scan.confidence * 100)}<span>%</span></div>
+          <div className="confidence-bar"><span style={{ width: `${Math.min(100, Math.max(0, scan.confidence * 100))}%` }} /></div>
+          <div className="confidence-disclaimer"><Info size={14} /><p>{scan.confidence_kind === "model" ? `Confidence describes the classifier's ${scan.model_prediction ?? "model"} output. It is not the probability the URL is malicious; static rules can raise the final label.` : "This is a heuristic strength indicator, not an ML probability and not a guarantee of safety."}</p></div>
