@@ -20,3 +20,11 @@ describe("ScannerPage", () => {
     render(
       <MemoryRouter initialEntries={["/app/scanner"]}>
         <Routes>
+          <Route path="/app/scanner" element={<ScannerPage />} />
+          <Route path="/app/scan/:scanId" element={<p>Report opened</p>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    fireEvent.change(screen.getByLabelText("Website URL"), {
+      target: { value: "https://example.com/login" },
