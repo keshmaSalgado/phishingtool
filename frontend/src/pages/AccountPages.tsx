@@ -12,3 +12,9 @@ export function ProfilePage() {
         <div className="account-avatar">{user?.username.slice(0, 1).toUpperCase()}<span className="avatar-online" /></div>
         <div className="account-card-content"><span className="section-kicker">PERSONAL ACCOUNT</span><h2>{user?.username}</h2><p>Member since {user?.created_at ? new Date(user.created_at).toLocaleDateString(undefined, { month: "long", year: "numeric" }) : "—"}</p><div className="account-detail"><UserRound size={15} /><span>Username</span><strong>{user?.username}</strong></div><div className="account-detail"><Mail size={15} /><span>Email address</span><strong>{user?.email}</strong></div><div className="account-detail"><KeyRound size={15} /><span>Authentication</span><strong>Short-lived bearer token</strong></div></div>
         <div className="account-actions"><span className="verified-chip"><Shield size={13} /> ACCOUNT ACTIVE</span><button className="button button-outline" onClick={signOut}><LogOut size={15} /> Sign out</button></div>
+      </section>
+      <div className="account-footnote"><LockKeyhole size={15} /> Passwords are stored as Argon2 hashes and are never shown in your profile.</div>
+    </div>
+  );
+}
+
