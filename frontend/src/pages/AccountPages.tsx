@@ -25,3 +25,10 @@ export function SettingsPage() {
       <section className="settings-list">
         <article className="settings-card panel"><div className="settings-icon"><LockKeyhole size={18} /></div><div className="settings-copy"><h2>URL privacy</h2><p>Scans use static URL features. The API does not visit the destination. External reputation checks are disabled unless you choose a provider and confirm a specific check.</p><span className="settings-state"><span className="status-dot" /> STATIC BY DEFAULT</span></div></article>
         <article className="settings-card panel"><div className="settings-icon"><SlidersHorizontal size={18} /></div><div className="settings-copy"><h2>Detection model</h2><p>This workspace may use a trained model when a real labeled dataset has been configured by the operator. Otherwise, risk assessments use transparent URL heuristics.</p><span className="settings-state settings-state-neutral"><span /> MODEL STATUS IS SHOWN PER SCAN</span></div></article>
+        <article className="settings-card panel"><div className="settings-icon"><Bell size={18} /></div><div className="settings-copy"><h2>Security notifications</h2><p>No email or push notifications are sent. Scan history and dashboard alerts are visible only after you sign in.</p><span className="settings-state settings-state-neutral"><span /> NO NOTIFICATIONS CONFIGURED</span></div></article>
+        <article className="settings-card panel"><div className="settings-icon"><CircleHelp size={18} /></div><div className="settings-copy"><h2>Need help?</h2><p>Review how the scanner works and inspect the API documentation for deployment configuration and provider setup.</p><div className="settings-links"><Link to="/">How it works <ArrowRight size={13} /></Link><a href="/docs" target="_blank" rel="noreferrer">API documentation <ArrowRight size={13} /></a></div></div></article>
+      </section>
+      <div className="settings-disclaimer"><Shield size={15} /><span>A low risk score does not guarantee that a site is safe. HTTPS alone is not a trust signal.</span></div>
+    </div>
+  );
+}
