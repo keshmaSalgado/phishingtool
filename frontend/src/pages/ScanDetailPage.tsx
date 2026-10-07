@@ -84,3 +84,11 @@ export default function ScanDetailPage() {
         <div className="feature-grid-values">{Object.entries(scan.extracted_features).map(([name, value]) =>         <div className="feature-value" key={name}><span>{humanizeFeature(name)}</span><strong>{["uses_https", "uses_ip_address", "uses_private_ip", "uses_local_hostname", "has_at_symbol", "uses_shortener", "suspicious_extension"].includes(name) ? (value ? "Yes" : "No") : value}</strong></div>)}</div>
       </section>
 
+      {scan.confidence_kind === "model" && <section className="panel model-sensitivity-panel">
+        <div className="panel-heading"><div><h2>Local model sensitivity</h2><p>One-feature counterfactuals for the classifier's {scan.model_prediction ?? "predicted"} output</p></div><Sparkles size={17} className="muted-icon" /></div>
+        {scan.model_influences.length ? <ul className="model-influence-list">{scan.model_influences.map((influence) => <li key={influence}><span className="influence-mark"><ArrowRight size={13} /></span><span>{influence}</span></li>)}</ul> : <div className="no-indicators"><Info size={15} /><span>No individual non-zero feature changed the classifier score by at least 1 percentage point in this check.</span></div>}
+        <div className="explanation-footnote"><Info size={14} /><span>Each listed value was set to 0 while holding other inputs fixed. This sensitivity check can miss feature interactions and is not a causal explanation.</span></div>
+      </section>}
+
+      <section className="panel threat-panel">
+        <div className="panel-heading"><div><h2>Optional threat intelligence</h2><p>Separate from the PhishShield static assessment above</p></div><span className="optional-badge">OPT-IN</span></div>
