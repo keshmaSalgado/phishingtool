@@ -61,3 +61,11 @@ export default function ScanDetailPage() {
       {error && <div className="error-banner" role="alert">{error}</div>}
       <section className={`report-summary summary-${scan.prediction}`}>
         <div className="report-status-icon"><PredictionIcon prediction={scan.prediction} /></div>
+        <div className="report-summary-copy"><span className="section-kicker">URL CLASSIFICATION</span><h2>{scan.prediction}</h2><p>{scan.explanation}</p>{scan.model_prediction && scan.model_prediction !== scan.prediction && <div className="model-override-note">Classifier output: <strong>{scan.model_prediction}</strong>. The final label was raised by the more cautious URL-rule assessment.</div>}</div>
+        <div className={`risk-score-large risk-${band}`}><span>STRUCTURAL SCORE</span><strong>{scan.risk_score}<small>/100</small></strong><em>{band} risk</em></div>
+      </section>
+
+      <section className="report-two-col">
+        <article className="panel report-panel">
+          <div className="panel-heading"><div><h2>Why this result?</h2><p>Observed URL characteristics for this assessment</p></div><CircleHelp size={17} className="muted-icon" /></div>
+          {scan.detected_indicators.length ? <ul className="indicator-list">{scan.detected_indicators.map((indicator) => <li key={indicator}><span className="indicator-check"><AlertTriangle size={14} /></span><span>{indicator}</span></li>)}</ul> : <div className="no-indicators"><Check size={16} /><span>No listed suspicious structural indicators were detected. This does not confirm the destination is safe.</span></div>}
