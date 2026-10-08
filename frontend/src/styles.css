@@ -61,3 +61,10 @@ button { color: inherit; }
 a { color: inherit; text-decoration: none; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 ::selection { color: var(--text); background: #2563EB; }
+
+h1, h2 { font-family: var(--font-display); }
+code, pre, kbd, samp { font-family: var(--font-mono); }
+
+.brand-lockup { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark { display: grid; width: 52px; height: 52px; place-items: center; overflow: hidden; background: linear-gradient(145deg, #123a52, #10243a); border: 1px solid #23617e; border-radius: 12px; box-shadow: inset 0 0 14px #2c9ac624; }
+.brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
