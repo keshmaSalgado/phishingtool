@@ -28,3 +28,10 @@ describe("ScannerPage", () => {
 
     fireEvent.change(screen.getByLabelText("Website URL"), {
       target: { value: "https://example.com/login" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /scan url/i }));
+
+    await waitFor(() => expect(scanMock).toHaveBeenCalledWith("https://example.com/login"));
+    expect(await screen.findByText("Report opened")).toBeTruthy();
+  });
+});
