@@ -21,3 +21,11 @@
   font-style: normal;
   font-weight: 100 800;
   font-display: swap;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  font-family: "Inter Variable", Inter, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  color: #F1F5F9;
+  background: #080D1A;
