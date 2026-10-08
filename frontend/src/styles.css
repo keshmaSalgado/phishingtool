@@ -68,3 +68,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .brand-lockup { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
 .brand-mark { display: grid; width: 52px; height: 52px; place-items: center; overflow: hidden; background: linear-gradient(145deg, #123a52, #10243a); border: 1px solid #23617e; border-radius: 12px; box-shadow: inset 0 0 14px #2c9ac624; }
 .brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.brand-lockup > div:last-child { display: flex; flex-direction: column; gap: 2px; }
+.brand-lockup strong { color: #f1f7fc; font-size: 15px; font-weight: 720; letter-spacing: -.035em; }
+.brand-lockup span { color: #688096; font-size: 8px; font-weight: 800; letter-spacing: .19em; }
+.button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 9px; padding: 0 16px; border: 1px solid transparent; border-radius: 9px; font-size: 12px; font-weight: 690; letter-spacing: .01em; cursor: pointer; transition: background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+.button:hover:not(:disabled) { transform: translateY(-1px); }
+.button:disabled { cursor: not-allowed; opacity: .58; }
+.button-primary { color: #062032; background: linear-gradient(115deg, #5ed6f5, #44b4f0); box-shadow: 0 5px 18px #25a9dc20; }
+.button-primary:hover:not(:disabled) { background: linear-gradient(115deg, #77e4fb, #66cafa); box-shadow: 0 6px 22px #25a9dc35; }
