@@ -92,3 +92,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .landing-nav > nav a, .nav-login { color: #91a1b1; font-size: 11px; font-weight: 550; transition: color .18s ease; }
 .landing-nav > nav a:hover, .nav-login:hover { color: #e8f5ff; }
 .landing-actions { display: flex; align-items: center; gap: 20px; }
+.hero-section { position: relative; width: calc(100% - 48px); max-width: 1800px; min-height: 625px; margin: 0 auto; padding: 0 32px; }
+.hero-section::before { position: absolute; top: -90px; right: 4%; width: 540px; height: 540px; content: ""; pointer-events: none; background: radial-gradient(circle, #0d5c7c24 0, #0d5c7c0c 46%, transparent 70%); }
+.hero-grid { position: relative; display: grid; min-height: 570px; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 5%; padding: 40px 0 28px; }
+.hero-copy { position: relative; z-index: 2; padding: 0 0 14px 5px; }
+.eyebrow, .page-eyebrow, .auth-kicker { display: flex; align-items: center; gap: 10px; color: #79b9d1; font-size: 9px; font-weight: 800; letter-spacing: .17em; }
+.eyebrow-rule { width: 28px; height: 1px; margin-left: 3px; background: #2a5970; }
+.hero-copy h1 { margin: 25px 0 18px; color: #f1f7fc; font-size: clamp(46px, 5.2vw, 68px); font-weight: 670; letter-spacing: -.067em; line-height: .99; }
+.hero-copy h1 span { color: #66cbee; }
