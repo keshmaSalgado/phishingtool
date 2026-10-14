@@ -147,3 +147,10 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .landing-footer .brand-mark { width: 48px; height: 48px; border-radius: 11px; }
 .landing-footer .brand-lockup strong { font-size: 14px; }
 .landing-footer .brand-lockup span { font-size: 8px; }
+.landing-footer p, .landing-footer > span { color: #6f8395; font-size: 9px; }
+
+/* Authentication */
+.auth-page { display: grid; min-height: 100vh; grid-template-columns: minmax(350px, .92fr) 1.08fr; background: #0b1521; }
+.auth-left { position: relative; display: flex; min-height: 100vh; flex-direction: column; justify-content: space-between; padding: 35px 7.5%; overflow: hidden; background: radial-gradient(ellipse at 18% 82%, #0c638133 0, transparent 48%), linear-gradient(145deg, #0d2130 0%, #0b1825 64%, #09131f 100%); border-right: 1px solid #1e3242; }
+.auth-left::after { position: absolute; right: -210px; bottom: -240px; width: 640px; height: 640px; content: ""; pointer-events: none; border: 1px solid #2c64734a; border-radius: 50%; box-shadow: 0 0 0 60px #12303a12, 0 0 0 120px #12303a0d; }
+.auth-story { position: relative; z-index: 1; max-width: 430px; margin: auto 0; padding: 55px 0; }
