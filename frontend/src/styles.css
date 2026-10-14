@@ -162,3 +162,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .auth-story-line > span { display: flex; align-items: center; gap: 7px; color: #a0b7c5; font-size: 9px; }
 .auth-story-line svg { color: #64cce5; }
 .auth-story-line .status-dot { width: 5px; height: 5px; }
+.auth-bottom { position: relative; z-index: 1; color: #5d788a; font-size: 8px; font-weight: 750; letter-spacing: .15em; }
+.auth-bottom span { margin: 0 5px; color: #3282a0; }
+.auth-right { display: flex; min-height: 100vh; flex-direction: column; align-items: center; justify-content: space-between; padding: 34px 7%; }
+.back-link { display: inline-flex; align-items: center; gap: 7px; color: #91a4b4; font-size: 10px; transition: color .18s ease; }
+.back-link:hover { color: #d8ebf5; }
+.auth-right > .back-link { align-self: flex-end; }
+.auth-form-wrap { width: min(100%, 390px); margin: auto 0; padding: 44px 0; }
+.auth-form-kicker { color: #6bbbd6; font-size: 8px; font-weight: 800; letter-spacing: .16em; }
