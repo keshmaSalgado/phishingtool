@@ -123,3 +123,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .visual-caption svg { color: #64d5ef; }
 .hero-bottom { display: flex; min-height: 55px; align-items: center; justify-content: space-between; border-top: 1px solid #1b2b3a; color: #61798b; font-size: 8px; font-weight: 780; letter-spacing: .14em; }
 .hero-bottom > div { display: flex; gap: 26px; color: #8398a8; font-size: 9px; font-weight: 500; letter-spacing: .02em; }
+.hero-bottom > div span::before { margin-right: 7px; color: #4bc7ea; content: "•"; }
+.how-section { width: calc(100% - 48px); max-width: 1800px; margin: 0 auto; padding: 64px 32px 60px; border-top: 1px solid #172635; }
+.section-heading { max-width: 610px; margin: 0 auto 32px; text-align: center; }
+.section-kicker { color: #65b8d5; font-size: 8px; font-weight: 800; letter-spacing: .17em; }
+.section-heading h2, .cta-section h2 { margin: 13px 0; color: #eaf3fa; font-size: 37px; font-weight: 640; letter-spacing: -.055em; line-height: 1.11; }
+.section-heading h2 span { color: #6acbed; }
+.section-heading p, .cta-section p { margin: 0; color: #899cad; font-size: 12px; line-height: 1.7; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
