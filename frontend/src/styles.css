@@ -178,3 +178,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .auth-form input:focus { border-color: #3b89a9; box-shadow: 0 0 0 3px #45badd14; }
 .auth-form input::placeholder { color: #617588; }
 .password-input { position: relative; }
+.password-input input { padding-right: 40px; }
+.password-input button { position: absolute; top: 0; right: 4px; display: grid; width: 36px; height: 43px; color: #7d92a5; background: transparent; border: 0; cursor: pointer; place-items: center; }
+.auth-submit { width: 100%; min-height: 45px; margin-top: 3px; }
+.auth-switch { margin-top: 20px; color: #8495a5; text-align: center; font-size: 10px; }
+.auth-switch a { margin-left: 4px; color: #66cbea; font-weight: 650; }
+.auth-switch a:hover { color: #a0e9ff; }
+.auth-trust { display: flex; align-items: flex-start; gap: 8px; margin-top: 30px; padding: 12px; color: #8195a5; background: #101e2b; border: 1px solid #213344; border-radius: 8px; font-size: 9px; line-height: 1.6; }
+.auth-trust svg { flex: 0 0 14px; margin-top: 1px; color: #54bdda; }
