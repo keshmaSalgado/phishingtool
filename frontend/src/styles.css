@@ -115,3 +115,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .proof-avatars span { display: grid; width: 27px; height: 27px; margin-left: -4px; color: #9cddf4; background: #14293a; border: 2px solid #08121e; border-radius: 50%; place-items: center; }
 .proof-avatars span:nth-child(2) { color: #78d7b4; background: #142c2b; }
 .proof-avatars span:nth-child(3) { color: #a4b8fa; background: #212743; }
+.hero-proof p { margin: 0; color: #8497a7; font-size: 10px; }
+.hero-proof strong { color: #d5e0e9; font-weight: 650; }
+.hero-visual { position: relative; display: flex; min-height: 480px; margin: 0; align-items: center; flex-direction: column; justify-content: center; }
+.hero-art { display: block; width: min(100%, 600px); height: auto; filter: drop-shadow(0 24px 54px #00789735); }
+.visual-caption { display: flex; align-items: center; gap: 8px; margin-top: -8px; color: #78b9d1; font-size: 8px; font-weight: 750; letter-spacing: .14em; }
+.visual-caption svg { color: #64d5ef; }
+.hero-bottom { display: flex; min-height: 55px; align-items: center; justify-content: space-between; border-top: 1px solid #1b2b3a; color: #61798b; font-size: 8px; font-weight: 780; letter-spacing: .14em; }
+.hero-bottom > div { display: flex; gap: 26px; color: #8398a8; font-size: 9px; font-weight: 500; letter-spacing: .02em; }
