@@ -264,3 +264,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .chart-empty strong, .history-empty strong { color: #bdcbd5; font-size: 10px; font-weight: 580; }
 .chart-empty span, .history-empty span { color: #73889a; font-size: 8px; }
 .risk-panel { display: flex; min-height: 275px; flex-direction: column; }
+.risk-chart-wrap { position: relative; width: 100%; height: 154px; margin: 8px auto 0; }
+.risk-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.risk-center strong { color: #e2edf4; font-size: 22px; font-weight: 680; letter-spacing: -.05em; }
+.risk-center span { margin-top: 1px; color: #708699; font-size: 7px; font-weight: 780; letter-spacing: .12em; }
+.risk-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #73889a; font-size: 8px; }
+.risk-empty > div { display: grid; width: 35px; height: 35px; color: #72cde9; background: #173448; border-radius: 50%; place-items: center; }
+.risk-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 14px; margin: auto 5px 1px; }
+.risk-legend > div { display: grid; grid-template-columns: 6px 1fr auto; align-items: center; gap: 6px; color: #8798a8; font-size: 8px; text-transform: capitalize; }
