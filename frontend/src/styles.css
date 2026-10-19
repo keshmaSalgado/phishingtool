@@ -209,3 +209,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .main-column { display: flex; min-width: 0; min-height: 100vh; flex: 1; flex-direction: column; margin-left: 229px; }
 .topbar { position: sticky; z-index: 10; top: 0; display: flex; height: 59px; flex: 0 0 59px; align-items: center; justify-content: space-between; padding: 0 30px; background: #0b1520eF; border-bottom: 1px solid #1b2a38; backdrop-filter: blur(14px); }
 .breadcrumb { display: flex; align-items: center; gap: 10px; color: #6f8395; font-size: 9px; }
+.breadcrumb-divider { color: #405366; }
+.breadcrumb strong { color: #c2d0db; font-weight: 570; }
+.topbar-right { display: flex; align-items: center; gap: 21px; }
+.topbar-live { display: flex; align-items: center; gap: 7px; color: #81a192; font-size: 7px; font-weight: 780; letter-spacing: .12em; }
+.profile-wrap { position: relative; }
+.profile-trigger { display: flex; align-items: center; gap: 8px; padding: 4px 0 4px 4px; color: #a9bac7; background: transparent; border: 0; cursor: pointer; }
+.profile-trigger > svg { color: #74899a; }
+.avatar { display: grid; width: 27px; height: 27px; color: #9de7f5; background: #15364a; border: 1px solid #2e5a6e; border-radius: 8px; font-size: 10px; font-weight: 700; place-items: center; }
