@@ -256,3 +256,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .panel-heading h2 { margin: 0; color: #dce7ef; font-size: 11px; font-weight: 640; }
 .panel-heading p { margin: 5px 0 0; color: #75899b; font-size: 8px; }
+.panel-tag { display: flex; align-items: center; gap: 6px; color: #708698; font-size: 7px; font-weight: 760; letter-spacing: .08em; }
+.panel-tag .status-dot { width: 5px; height: 5px; }
+.chart-area { height: 205px; margin-top: 19px; }
+.chart-empty { display: flex; height: 215px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #72889a; text-align: center; }
+.empty-chart-icon { display: grid; width: 38px; height: 38px; color: #70c4de; background: #173448; border: 1px solid #294a5d; border-radius: 11px; place-items: center; }
+.chart-empty strong, .history-empty strong { color: #bdcbd5; font-size: 10px; font-weight: 580; }
+.chart-empty span, .history-empty span { color: #73889a; font-size: 8px; }
+.risk-panel { display: flex; min-height: 275px; flex-direction: column; }
