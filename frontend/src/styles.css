@@ -217,3 +217,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .profile-trigger { display: flex; align-items: center; gap: 8px; padding: 4px 0 4px 4px; color: #a9bac7; background: transparent; border: 0; cursor: pointer; }
 .profile-trigger > svg { color: #74899a; }
 .avatar { display: grid; width: 27px; height: 27px; color: #9de7f5; background: #15364a; border: 1px solid #2e5a6e; border-radius: 8px; font-size: 10px; font-weight: 700; place-items: center; }
+.profile-name { max-width: 110px; overflow: hidden; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.profile-menu { position: absolute; top: calc(100% + 9px); right: 0; display: grid; min-width: 150px; padding: 5px; background: #111f2e; border: 1px solid #2b3e50; border-radius: 9px; box-shadow: 0 14px 30px #0006; }
+.profile-menu a, .profile-menu button { display: flex; align-items: center; gap: 9px; padding: 9px; color: #b7c5d0; background: transparent; border: 0; border-radius: 6px; cursor: pointer; text-align: left; font-size: 10px; }
+.profile-menu a:hover, .profile-menu button:hover { color: #e9f4fb; background: #1a2c3e; }
+.mobile-menu, .mobile-close, .mobile-backdrop { display: none; }
+.page-content { width: 100%; flex: 1; margin: 0 auto; padding: 29px 30px 35px; }
+.page-stack { display: grid; gap: 19px; }
+.page-heading { display: flex; min-height: 61px; align-items: center; justify-content: space-between; gap: 20px; }
