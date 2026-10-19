@@ -240,3 +240,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .stat-card-top { display: flex; align-items: center; justify-content: space-between; color: #9aabba; font-size: 9px; font-weight: 560; }
 .stat-icon { display: grid; width: 29px; height: 29px; color: #73cce9; background: #19394b; border-radius: 8px; place-items: center; }
 .icon-green { color: #62dfae; background: #193c34; }
+.icon-amber { color: #f3c66e; background: #41371f; }
+.icon-red { color: #ff8995; background: #472632; }
+.stat-card > strong { display: block; margin-top: 9px; color: #edf5fa; font-size: 25px; font-weight: 680; letter-spacing: -.06em; line-height: 1; }
+.stat-card > small { display: block; margin-top: 6px; color: #74889a; font-size: 8px; }
+.stat-sparkline { position: absolute; right: 13px; bottom: 16px; display: flex; height: 29px; align-items: end; gap: 3px; opacity: .65; }
+.stat-sparkline span { width: 4px; background: #3caed9; border-radius: 3px 3px 1px 1px; }
+.stat-sparkline span:nth-child(1) { height: 25%; }.stat-sparkline span:nth-child(2) { height: 43%; }.stat-sparkline span:nth-child(3) { height: 33%; }.stat-sparkline span:nth-child(4) { height: 63%; }.stat-sparkline span:nth-child(5) { height: 49%; }.stat-sparkline span:nth-child(6) { height: 80%; }.stat-sparkline span:nth-child(7) { height: 100%; }
+.stat-mini-label { display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 7px; font-weight: 770; letter-spacing: .08em; }
