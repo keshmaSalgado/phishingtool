@@ -272,3 +272,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .risk-empty > div { display: grid; width: 35px; height: 35px; color: #72cde9; background: #173448; border-radius: 50%; place-items: center; }
 .risk-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 14px; margin: auto 5px 1px; }
 .risk-legend > div { display: grid; grid-template-columns: 6px 1fr auto; align-items: center; gap: 6px; color: #8798a8; font-size: 8px; text-transform: capitalize; }
+.risk-legend > div > span:first-child { width: 6px; height: 6px; border-radius: 2px; }
+.risk-legend strong { color: #c7d4de; font-size: 8px; font-weight: 570; }
+.recent-panel { padding-bottom: 5px; }
+.recent-panel .panel-heading { align-items: center; margin-bottom: 14px; }
+.text-link { display: inline-flex; align-items: center; gap: 5px; color: #74c8e4; font-size: 9px; font-weight: 600; }
+.text-link:hover { color: #b1edff; }
+.table-scroll { width: 100%; overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; text-align: left; }
