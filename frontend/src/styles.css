@@ -233,3 +233,10 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .app-footer > span:first-child { display: flex; align-items: center; gap: 6px; }
 .app-footer svg { color: #64bed6; }
 
+/* Dashboard */
+.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stat-card { position: relative; min-height: 124px; padding: 14px 15px; overflow: hidden; background: linear-gradient(145deg, #111e2b, #0e1925); border: 1px solid #203142; border-radius: 10px; }
+.stat-card-primary { background: linear-gradient(145deg, #11273a, #101e2c); border-color: #25465b; }
+.stat-card-top { display: flex; align-items: center; justify-content: space-between; color: #9aabba; font-size: 9px; font-weight: 560; }
+.stat-icon { display: grid; width: 29px; height: 29px; color: #73cce9; background: #19394b; border-radius: 8px; place-items: center; }
+.icon-green { color: #62dfae; background: #193c34; }
