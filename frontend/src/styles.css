@@ -194,3 +194,10 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .sidebar .brand-lockup { padding: 0 7px 26px; }
 .sidebar .brand-mark { width: 48px; height: 48px; border-radius: 11px; }
 .sidebar .brand-lockup strong { font-size: 15px; }
+.sidebar .brand-lockup span { font-size: 8px; }
+.workspace-label { padding: 0 11px 9px; color: #61778a; font-size: 8px; font-weight: 800; letter-spacing: .14em; }
+.side-nav { display: grid; gap: 4px; }
+.nav-link { display: flex; min-height: 40px; align-items: center; gap: 11px; padding: 0 11px; color: #8b9dad; background: transparent; border: 1px solid transparent; border-radius: 8px; font-size: 10px; font-weight: 540; transition: color .15s ease, background .15s ease, border-color .15s ease; }
+.nav-link:hover { color: #d6e7f2; background: #132332; }
+.nav-link-active { color: #a9eaff; background: linear-gradient(90deg, #12364a, #102535); border-color: #1d465c; box-shadow: inset 2px 0 #53c7eb; }
+.nav-link-active svg { color: #61d0ee; }
