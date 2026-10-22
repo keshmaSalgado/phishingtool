@@ -350,3 +350,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .scanner-bottom-note { display: flex; align-items: center; gap: 11px; margin: 4px 0; }
 .scanner-bottom-note p { max-width: 490px; margin: 0; color: #71879a; text-align: center; font-size: 8px; line-height: 1.7; }
 .note-line { height: 1px; flex: 1; background: #1c2d3b; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* History */
+.history-panel { overflow: hidden; }
+.history-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 11px; padding: 13px; border-bottom: 1px solid #20303e; }
+.history-search { display: flex; min-width: 190px; height: 35px; flex: 1; align-items: center; gap: 8px; padding: 0 9px; color: #72889b; background: #0b1621; border: 1px solid #26394b; border-radius: 7px; }
+.history-search:focus-within { border-color: #4387a1; }
