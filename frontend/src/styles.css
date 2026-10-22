@@ -366,3 +366,10 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .select-filter select, .date-filter input { min-width: 0; color: #aebdca; background: transparent; border: 0; outline: none; font-size: 8px; }
 .select-filter select { max-width: 125px; cursor: pointer; }
 .select-filter option { color: #dce5ec; background: #111f2d; }
+.date-filter input { width: 102px; color-scheme: dark; }
+.date-separator { color: #718496; font-size: 8px; }
+.history-summary { display: flex; align-items: center; justify-content: space-between; padding: 10px 13px; color: #778b9c; border-bottom: 1px solid #1d2b38; font-size: 8px; }
+.history-table .url-cell { max-width: 330px; }
+.url-host-sub { display: block; margin-top: 4px; color: #63798b; font-family: inherit; font-size: 7px; }
+.risk-score-inline { color: #dce6ed; font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700; }
+.risk-score-inline small { margin-left: 2px; color: #718598; font-size: 7px; font-weight: 400; }
