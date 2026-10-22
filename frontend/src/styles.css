@@ -327,3 +327,10 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .scanner-submit { min-height: 42px; margin-top: 18px; }
 .scanner-form-panel .error-banner { margin-top: 15px; }
 .privacy-callout { display: flex; gap: 10px; margin-top: 20px; padding: 12px; color: #60c5df; background: #102a36; border: 1px solid #214858; border-radius: 8px; }
+.privacy-callout > svg { flex: 0 0 16px; margin-top: 1px; }
+.privacy-callout div { display: grid; gap: 4px; }
+.privacy-callout strong { color: #b8e4ed; font-size: 9px; font-weight: 650; }
+.privacy-callout span { color: #86aab8; font-size: 8px; line-height: 1.6; }
+.scanner-side-panel { display: flex; flex-direction: column; }
+.side-panel-heading { display: flex; align-items: center; gap: 10px; padding-bottom: 17px; border-bottom: 1px solid #203140; }
+.panel-icon { display: grid; width: 31px; height: 31px; color: #71d5ef; background: #173448; border-radius: 9px; place-items: center; }
