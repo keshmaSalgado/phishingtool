@@ -287,3 +287,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .url-cell { display: block; max-width: 360px; overflow: hidden; color: #c4d6e2; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; text-overflow: ellipsis; transition: color .15s ease; }
 .url-cell:hover { color: #75d6f5; }
 .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border: 1px solid transparent; border-radius: 20px; font-size: 7px; font-weight: 760; letter-spacing: .055em; text-transform: uppercase; }
+.status-badge > span { width: 5px; height: 5px; border-radius: 50%; }
+.badge-safe { color: #6cd9ac; background: #15362d; border-color: #235242; }.badge-safe > span { background: #48d6a0; }
+.badge-suspicious { color: #edc36f; background: #3b321e; border-color: #5b4b28; }.badge-suspicious > span { background: #edbe55; }
+.badge-phishing { color: #ff8798; background: #3d222d; border-color: #643443; }.badge-phishing > span { background: #fc697f; }
+.score-cell { display: inline-flex; align-items: center; gap: 6px; color: #d1dce4; font-weight: 650; }
+.score-cell small { margin-left: -4px; color: #74889a; font-size: 7px; font-weight: 450; }
+.score-dot { width: 6px; height: 6px; border-radius: 50%; }
+.score-low { background: #38d49b; }.score-medium { background: #edbf55; }.score-high { background: #fa9268; }.score-critical { background: #fb5d78; }
