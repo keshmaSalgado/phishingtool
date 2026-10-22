@@ -373,3 +373,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .url-host-sub { display: block; margin-top: 4px; color: #63798b; font-family: inherit; font-size: 7px; }
 .risk-score-inline { color: #dce6ed; font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700; }
 .risk-score-inline small { margin-left: 2px; color: #718598; font-size: 7px; font-weight: 400; }
+.risk-low { color: #58d8a6; }.risk-medium { color: #efc267; }.risk-high { color: #ff9b72; }.risk-critical { color: #fa6f87; }
+.row-actions { display: flex; align-items: center; gap: 3px; }
+.row-delete { display: inline-grid; width: 26px; height: 26px; color: #7e8993; background: transparent; border: 1px solid transparent; border-radius: 6px; cursor: pointer; place-items: center; }
+.row-delete:hover { color: #ff8491; background: #3b222b; border-color: #633644; }
+.history-empty { display: flex; min-height: 220px; flex-direction: column; align-items: center; justify-content: center; gap: 9px; text-align: center; }
+.history-empty .button { margin-top: 6px; }
+
+/* Scan report */
