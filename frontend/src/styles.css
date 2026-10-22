@@ -342,3 +342,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .signal-preview-list > div > div { display: grid; gap: 4px; }
 .signal-preview-list strong { color: #b8c8d3; font-size: 9px; font-weight: 600; }
 .signal-preview-list span:last-child { color: #758b9d; font-size: 8px; line-height: 1.55; }
+.scanner-warning { display: flex; align-items: flex-start; gap: 9px; margin-top: auto; padding: 11px; color: #e9bf6e; background: #30291b; border: 1px solid #514328; border-radius: 8px; }
+.scanner-warning svg { flex: 0 0 15px; margin-top: 1px; }
+.scanner-warning p { margin: 0; color: #c8b17f; font-size: 8px; line-height: 1.6; }
+.side-panel-footer { display: flex; align-items: flex-start; gap: 7px; margin-top: 13px; color: #7890a0; font-size: 8px; line-height: 1.5; }
+.side-panel-footer svg { flex: 0 0 14px; color: #64bdd5; }
+.scanner-bottom-note { display: flex; align-items: center; gap: 11px; margin: 4px 0; }
+.scanner-bottom-note p { max-width: 490px; margin: 0; color: #71879a; text-align: center; font-size: 8px; line-height: 1.7; }
+.note-line { height: 1px; flex: 1; background: #1c2d3b; }
