@@ -303,3 +303,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .table-empty strong { color: #c5d2dd; font-size: 10px; }.table-empty span { color: #74899b; font-size: 8px; }
 .dashboard-footnote, .history-privacy, .settings-disclaimer, .report-bottom-note, .account-footnote { display: flex; align-items: flex-start; gap: 8px; color: #718699; font-size: 8px; line-height: 1.6; }
 .dashboard-footnote svg, .report-bottom-note svg, .account-footnote svg, .settings-disclaimer svg { flex: 0 0 14px; color: #69bfd8; }
+.history-privacy { align-items: center; }
+.history-privacy .status-dot { width: 5px; height: 5px; }
+
+/* Scanner */
+.scanner-mode { display: flex; align-items: center; gap: 7px; padding: 8px 10px; color: #77d7b2; background: #122a24; border: 1px solid #224839; border-radius: 7px; font-size: 7px; font-weight: 800; letter-spacing: .1em; }
+.scanner-mode .status-dot { width: 5px; height: 5px; }
+.scanner-workspace { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr); gap: 14px; }
+.scanner-form-panel, .scanner-side-panel { min-width: 0; padding: 22px; background: linear-gradient(145deg, #111f2d, #0e1925); border: 1px solid #223546; border-radius: 11px; }
