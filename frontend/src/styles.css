@@ -358,3 +358,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .history-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 11px; padding: 13px; border-bottom: 1px solid #20303e; }
 .history-search { display: flex; min-width: 190px; height: 35px; flex: 1; align-items: center; gap: 8px; padding: 0 9px; color: #72889b; background: #0b1621; border: 1px solid #26394b; border-radius: 7px; }
 .history-search:focus-within { border-color: #4387a1; }
+.history-search input { width: 100%; min-width: 0; color: #d7e3eb; background: transparent; border: 0; outline: none; font-size: 9px; }
+.history-search input::placeholder { color: #667b8e; }
+.history-search kbd { padding: 3px 5px; color: #71879a; background: #152431; border: 1px solid #293b4b; border-radius: 4px; font-size: 7px; }
+.history-filters { display: flex; align-items: center; gap: 7px; }
+.select-filter, .date-filter { display: flex; height: 35px; align-items: center; gap: 6px; padding: 0 8px; color: #7790a3; background: #0b1621; border: 1px solid #26394b; border-radius: 7px; }
+.select-filter select, .date-filter input { min-width: 0; color: #aebdca; background: transparent; border: 0; outline: none; font-size: 8px; }
+.select-filter select { max-width: 125px; cursor: pointer; }
+.select-filter option { color: #dce5ec; background: #111f2d; }
