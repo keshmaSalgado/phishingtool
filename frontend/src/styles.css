@@ -334,3 +334,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .scanner-side-panel { display: flex; flex-direction: column; }
 .side-panel-heading { display: flex; align-items: center; gap: 10px; padding-bottom: 17px; border-bottom: 1px solid #203140; }
 .panel-icon { display: grid; width: 31px; height: 31px; color: #71d5ef; background: #173448; border-radius: 9px; place-items: center; }
+.side-panel-heading h3 { margin: 0; color: #dbe6ee; font-size: 10px; font-weight: 650; }
+.side-panel-heading span:not(.panel-icon) { display: block; margin-top: 4px; color: #73899b; font-size: 8px; }
+.signal-preview-list { display: grid; gap: 15px; padding: 19px 0; }
+.signal-preview-list > div { display: grid; grid-template-columns: 26px 1fr; align-items: start; gap: 9px; }
+.signal-preview-number { color: #54aac5; font-family: ui-monospace, monospace; font-size: 9px; font-weight: 700; }
+.signal-preview-list > div > div { display: grid; gap: 4px; }
+.signal-preview-list strong { color: #b8c8d3; font-size: 9px; font-weight: 600; }
+.signal-preview-list span:last-child { color: #758b9d; font-size: 8px; line-height: 1.55; }
