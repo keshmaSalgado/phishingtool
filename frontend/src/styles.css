@@ -319,3 +319,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .scanner-form > label { margin-bottom: 7px; color: #b8c6d1; font-size: 9px; font-weight: 600; }
 .scanner-input-wrap { display: flex; height: 46px; align-items: center; gap: 9px; padding: 0 12px; background: #0a1520; border: 1px solid #2a3d50; border-radius: 8px; }
 .scanner-input-wrap:focus-within { border-color: #4384a0; box-shadow: 0 0 0 3px #43b9e314; }
+.scanner-input-wrap > span { color: #6daec6; font-family: ui-monospace, monospace; font-size: 10px; }
+.scanner-input-wrap input { width: 100%; min-width: 0; color: #d9e7ef; background: transparent; border: 0; outline: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+.scanner-input-wrap input::placeholder { color: #63788a; }
+.input-hint { display: flex; align-items: center; gap: 6px; margin-top: 7px; color: #718699; font-size: 8px; }
+.input-hint svg { color: #71bbd0; }
+.scanner-submit { min-height: 42px; margin-top: 18px; }
+.scanner-form-panel .error-banner { margin-top: 15px; }
+.privacy-callout { display: flex; gap: 10px; margin-top: 20px; padding: 12px; color: #60c5df; background: #102a36; border: 1px solid #214858; border-radius: 8px; }
