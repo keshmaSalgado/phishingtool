@@ -295,3 +295,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .score-cell small { margin-left: -4px; color: #74889a; font-size: 7px; font-weight: 450; }
 .score-dot { width: 6px; height: 6px; border-radius: 50%; }
 .score-low { background: #38d49b; }.score-medium { background: #edbf55; }.score-high { background: #fa9268; }.score-critical { background: #fb5d78; }
+.muted-cell { color: #8193a3 !important; font-size: 8px !important; }
+.row-arrow { display: inline-grid; width: 26px; height: 26px; color: #7893a7; background: transparent; border: 1px solid transparent; border-radius: 6px; place-items: center; }
+.row-arrow:hover { color: #88dbf4; background: #1a3040; border-color: #2a4b60; }
+.table-empty { display: flex; min-height: 100px; align-items: center; gap: 12px; padding: 17px 5px; }
+.table-empty > div:nth-child(2) { display: grid; flex: 1; gap: 5px; }
+.table-empty strong { color: #c5d2dd; font-size: 10px; }.table-empty span { color: #74899b; font-size: 8px; }
+.dashboard-footnote, .history-privacy, .settings-disclaimer, .report-bottom-note, .account-footnote { display: flex; align-items: flex-start; gap: 8px; color: #718699; font-size: 8px; line-height: 1.6; }
+.dashboard-footnote svg, .report-bottom-note svg, .account-footnote svg, .settings-disclaimer svg { flex: 0 0 14px; color: #69bfd8; }
