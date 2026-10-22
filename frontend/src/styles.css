@@ -311,3 +311,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .scanner-mode .status-dot { width: 5px; height: 5px; }
 .scanner-workspace { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr); gap: 14px; }
 .scanner-form-panel, .scanner-side-panel { min-width: 0; padding: 22px; background: linear-gradient(145deg, #111f2d, #0e1925); border: 1px solid #223546; border-radius: 11px; }
+.scanner-panel-icon { display: grid; width: 39px; height: 39px; margin-bottom: 16px; color: #79d8f2; background: #17374a; border: 1px solid #2a536a; border-radius: 11px; place-items: center; }
+.scanner-form-panel > .section-kicker { font-size: 7px; }
+.scanner-form-panel > h2 { margin: 8px 0; color: #e4edf4; font-size: 18px; font-weight: 650; letter-spacing: -.035em; }
+.scanner-form-panel > p { max-width: 465px; margin: 0; color: #8296a8; font-size: 9px; line-height: 1.7; }
+.scanner-form { display: grid; margin-top: 21px; }
+.scanner-form > label { margin-bottom: 7px; color: #b8c6d1; font-size: 9px; font-weight: 600; }
+.scanner-input-wrap { display: flex; height: 46px; align-items: center; gap: 9px; padding: 0 12px; background: #0a1520; border: 1px solid #2a3d50; border-radius: 8px; }
+.scanner-input-wrap:focus-within { border-color: #4384a0; box-shadow: 0 0 0 3px #43b9e314; }
