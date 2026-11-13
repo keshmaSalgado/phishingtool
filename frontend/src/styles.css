@@ -428,3 +428,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .model-influence-list { display: grid; gap: 9px; margin: 15px 0; padding: 0; list-style: none; }
 .model-influence-list li { display: grid; grid-template-columns: 22px 1fr; align-items: start; gap: 8px; color: #b6c6d0; font-size: 8px; line-height: 1.55; }
 .influence-mark { display: grid; width: 21px; height: 21px; color: #82d2e8; background: #193445; border-radius: 6px; place-items: center; }
+.threat-panel .panel-heading { align-items: center; }
+.optional-badge { color: #87cba9; background: #16352c; border-color: #285443; }
+.threat-intro { display: flex; align-items: flex-start; gap: 8px; margin: 13px 0; padding: 10px; color: #82a2b1; background: #122431; border: 1px solid #233a49; border-radius: 7px; font-size: 8px; line-height: 1.6; }
+.threat-intro svg { flex: 0 0 14px; margin-top: 1px; color: #66c9df; }
+.provider-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.provider-buttons .button { min-height: 34px; font-size: 9px; }
+.external-confirm { display: grid; gap: 11px; padding: 12px; background: #132230; border: 1px solid #2b4353; border-radius: 8px; }
+.external-confirm > div:first-child { display: grid; gap: 6px; }
