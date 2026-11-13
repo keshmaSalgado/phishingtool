@@ -452,3 +452,10 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 
 /* Account */
 .account-card { display: grid; grid-template-columns: 75px minmax(0, 1fr) auto; align-items: start; gap: 20px; padding: 22px; }
+.account-avatar { position: relative; display: grid; width: 60px; height: 60px; color: #a2edfa; background: linear-gradient(135deg, #19475b, #172c41); border: 1px solid #39718a; border-radius: 17px; font-size: 23px; font-weight: 650; place-items: center; }
+.avatar-online { position: absolute; right: -2px; bottom: -2px; width: 13px; height: 13px; background: #3bd39a; border: 3px solid #111d29; border-radius: 50%; }
+.account-card-content > .section-kicker { font-size: 7px; }
+.account-card-content h2 { margin: 7px 0 4px; color: #e3edf3; font-size: 17px; font-weight: 660; }
+.account-card-content > p { margin: 0 0 16px; color: #798d9e; font-size: 8px; }
+.account-detail { display: grid; grid-template-columns: 18px 120px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 34px; border-top: 1px solid #1d2d3a; }
+.account-detail svg { color: #73bcd0; }
