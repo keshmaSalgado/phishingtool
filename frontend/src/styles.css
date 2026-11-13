@@ -405,3 +405,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .report-two-col { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(230px, .72fr); gap: 12px; }
 .report-panel, .confidence-panel, .features-panel, .threat-panel { min-width: 0; padding: 16px; }
 .muted-icon { color: #71889a; }
+.indicator-list { display: grid; gap: 11px; margin: 17px 0 13px; padding: 0; list-style: none; }
+.indicator-list li { display: grid; grid-template-columns: 24px 1fr; align-items: start; gap: 8px; color: #b3c2cd; font-size: 9px; line-height: 1.55; }
+.indicator-check { display: grid; width: 22px; height: 22px; color: #edc66e; background: #3b321f; border-radius: 6px; place-items: center; }
+.no-indicators { display: flex; align-items: flex-start; gap: 8px; margin: 18px 0 14px; color: #86d9b5; font-size: 9px; line-height: 1.55; }
+.no-indicators svg { flex: 0 0 16px; }
+.explanation-footnote, .confidence-disclaimer { display: flex; align-items: flex-start; gap: 8px; padding: 10px; color: #8da3b2; background: #142230; border: 1px solid #243747; border-radius: 7px; }
+.explanation-footnote svg, .confidence-disclaimer svg { flex: 0 0 14px; margin-top: 1px; color: #62bdd5; }
+.explanation-footnote span { font-size: 8px; line-height: 1.6; }
