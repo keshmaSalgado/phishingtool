@@ -444,3 +444,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .confirm-actions { display: flex; justify-content: flex-end; gap: 7px; }
 .threat-result { display: flex; align-items: flex-start; gap: 9px; margin: 11px 0; padding: 10px; color: #9eb2bf; background: #142431; border: 1px solid #2b4351; border-radius: 7px; }
 .threat-result-dot { width: 7px; height: 7px; flex: 0 0 7px; margin-top: 4px; background: #65cdb0; border-radius: 50%; }
+.threat-malicious .threat-result-dot { background: #fb6f82; }.threat-suspicious .threat-result-dot { background: #edc35d; }
+.threat-result div { display: grid; gap: 4px; }
+.threat-result strong { color: #c8d8e2; font-size: 9px; text-transform: capitalize; }
+.threat-result span { font-size: 8px; line-height: 1.5; }
+.report-bottom-note { align-items: center; }
+
+/* Account */
+.account-card { display: grid; grid-template-columns: 75px minmax(0, 1fr) auto; align-items: start; gap: 20px; padding: 22px; }
