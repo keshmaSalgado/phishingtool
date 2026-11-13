@@ -413,3 +413,10 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .explanation-footnote, .confidence-disclaimer { display: flex; align-items: flex-start; gap: 8px; padding: 10px; color: #8da3b2; background: #142230; border: 1px solid #243747; border-radius: 7px; }
 .explanation-footnote svg, .confidence-disclaimer svg { flex: 0 0 14px; margin-top: 1px; color: #62bdd5; }
 .explanation-footnote span { font-size: 8px; line-height: 1.6; }
+.confidence-value { margin-top: 19px; color: #dff3fa; font-family: ui-monospace, monospace; font-size: 36px; font-weight: 680; letter-spacing: -.07em; }
+.confidence-value span { margin-left: 2px; color: #74cde1; font-size: 18px; }
+.confidence-bar { height: 5px; margin: 9px 0 14px; overflow: hidden; background: #263647; border-radius: 6px; }
+.confidence-bar span { display: block; height: 100%; background: linear-gradient(90deg, #35b8dc, #65d8c0); border-radius: inherit; transition: width .3s ease; }
+.confidence-disclaimer { padding: 9px; }
+.confidence-disclaimer p { margin: 0; font-size: 8px; line-height: 1.6; }
+.feature-count, .optional-badge { padding: 5px 7px; color: #80bdd2; background: #142d3a; border: 1px solid #285064; border-radius: 5px; font-size: 7px; font-weight: 760; letter-spacing: .08em; white-space: nowrap; }
