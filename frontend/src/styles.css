@@ -397,3 +397,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .model-override-note { margin-top: 7px; color: #e2bd69; font-size: 8px; line-height: 1.55; }
 .model-override-note strong { color: #f0cc7f; text-transform: capitalize; }
 .risk-score-large { display: grid; justify-items: end; }
+.risk-score-large > span { color: #75899a; font-size: 7px; font-weight: 760; letter-spacing: .12em; }
+.risk-score-large > strong { margin-top: 2px; font-family: ui-monospace, monospace; font-size: 27px; line-height: 1.05; }
+.risk-score-large small { margin-left: 2px; color: #7e91a1; font-size: 9px; font-weight: 400; }
+.risk-score-large em { margin-top: 3px; color: #78d9b0; font-size: 8px; font-style: normal; text-transform: capitalize; }
+.risk-score-large.risk-medium em { color: #e9bf64; }.risk-score-large.risk-high em { color: #ff9a71; }.risk-score-large.risk-critical em { color: #fc7487; }
+.report-two-col { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(230px, .72fr); gap: 12px; }
+.report-panel, .confidence-panel, .features-panel, .threat-panel { min-width: 0; padding: 16px; }
+.muted-icon { color: #71889a; }
