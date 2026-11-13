@@ -389,3 +389,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .summary-phishing { background: linear-gradient(110deg, #35202a, #191d27); border-color: #5b3442; }
 .report-status-icon { display: grid; width: 43px; height: 43px; color: #6ce0ad; background: #194032; border: 1px solid #28624e; border-radius: 12px; place-items: center; }
 .summary-suspicious .report-status-icon { color: #f2c56b; background: #3c321f; border-color: #66532d; }
+.summary-phishing .report-status-icon { color: #ff8394; background: #492833; border-color: #70404b; }
+.report-summary-copy .section-kicker { font-size: 7px; }
+.report-summary-copy h2 { margin: 4px 0 4px; color: #70deaf; font-size: 18px; font-weight: 720; letter-spacing: -.025em; text-transform: capitalize; }
+.summary-suspicious .report-summary-copy h2 { color: #f1c466; }.summary-phishing .report-summary-copy h2 { color: #ff8798; }
+.report-summary-copy p { max-width: 660px; margin: 0; color: #9aadb8; font-size: 8px; line-height: 1.6; }
+.model-override-note { margin-top: 7px; color: #e2bd69; font-size: 8px; line-height: 1.55; }
+.model-override-note strong { color: #f0cc7f; text-transform: capitalize; }
+.risk-score-large { display: grid; justify-items: end; }
