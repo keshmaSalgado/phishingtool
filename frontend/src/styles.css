@@ -381,3 +381,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .history-empty .button { margin-top: 6px; }
 
 /* Scan report */
+.report-heading { align-items: flex-end; }
+.report-id { margin-left: 8px; padding: 3px 5px; color: #7d93a5; background: #152431; border: 1px solid #273a4c; border-radius: 4px; font-size: 7px; letter-spacing: .05em; }
+.report-date { padding-bottom: 4px; color: #788d9e; font-size: 8px; }
+.report-summary { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 18px; background: linear-gradient(110deg, #122b35, #101e29); border: 1px solid #285344; border-radius: 11px; }
+.summary-suspicious { background: linear-gradient(110deg, #30291d, #171f27); border-color: #53452c; }
+.summary-phishing { background: linear-gradient(110deg, #35202a, #191d27); border-color: #5b3442; }
+.report-status-icon { display: grid; width: 43px; height: 43px; color: #6ce0ad; background: #194032; border: 1px solid #28624e; border-radius: 12px; place-items: center; }
+.summary-suspicious .report-status-icon { color: #f2c56b; background: #3c321f; border-color: #66532d; }
