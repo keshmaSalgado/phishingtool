@@ -483,3 +483,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .loading-view { display: flex; min-height: 70vh; flex-direction: column; align-items: center; justify-content: center; gap: 13px; color: #91a5b5; background: #09131f; font-size: 10px; }
 .loading-spinner { width: 25px; height: 25px; border: 2px solid #26394b; border-top-color: #58c8ec; border-radius: 50%; animation: spin .8s linear infinite; }
 .auth-gate { display: grid; justify-items: center; gap: 10px; max-width: 360px; padding: 18px; text-align: center; }
+.auth-gate svg { color: #f0bf65; }
+.auth-gate strong { color: #e0eaf0; font-size: 13px; }
+.auth-gate span { color: #96a7b4; font-size: 10px; line-height: 1.55; }
+
+@media (min-width: 1500px) {
+  .page-content { padding-right: 42px; padding-left: 42px; }
+  .hero-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 2%; }
+  .hero-lede { max-width: 680px; }
