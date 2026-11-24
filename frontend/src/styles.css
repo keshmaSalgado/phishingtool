@@ -459,3 +459,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .account-card-content > p { margin: 0 0 16px; color: #798d9e; font-size: 8px; }
 .account-detail { display: grid; grid-template-columns: 18px 120px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 34px; border-top: 1px solid #1d2d3a; }
 .account-detail svg { color: #73bcd0; }
+.account-detail span { color: #758b9d; font-size: 8px; }
+.account-detail strong { color: #bdcbd4; font-size: 8px; font-weight: 550; }
+.account-actions { display: grid; justify-items: end; gap: 14px; }
+.verified-chip { display: flex; align-items: center; gap: 5px; color: #74cfa9; font-size: 7px; font-weight: 760; letter-spacing: .08em; }
+.verified-chip svg { color: #63c99f; }
+.account-actions .button { min-height: 34px; font-size: 9px; }
+.account-footnote { align-items: center; }
+.settings-list { display: grid; gap: 10px; }
