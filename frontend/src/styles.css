@@ -499,3 +499,10 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .history-toolbar { align-items: stretch; flex-direction: column; }
   .history-filters { justify-content: space-between; }
+}
+@media (max-width: 900px) and (min-width: 761px) {
+  .hero-section { min-height: 0; }
+  .hero-grid { grid-template-columns: 1fr; gap: 0; }
+  .hero-copy { width: min(100%, 680px); margin: 0 auto; }
+  .hero-visual { min-height: 430px; transform: none; }
+  .hero-art { width: min(100%, 430px); }
