@@ -538,3 +538,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
   .feature-card { min-height: 147px; }
   .cta-section { align-items: flex-start; flex-direction: column; margin: 0 auto 32px; padding: 20px; }
   .cta-section h2 { font-size: 22px; }
+  .landing-footer { align-items: flex-start; flex-wrap: wrap; padding: 16px; }
+  .landing-footer p { order: 2; width: 100%; margin: 0; }
+  .landing-footer > span { align-self: center; margin-left: auto; }
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-left { display: none; }
+  .auth-right { min-height: 100vh; padding: 24px 22px; }
+  .auth-right > .back-link { align-self: flex-start; }
+  .auth-form-wrap { width: min(100%, 390px); padding: 45px 0; }
