@@ -467,3 +467,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .account-actions .button { min-height: 34px; font-size: 9px; }
 .account-footnote { align-items: center; }
 .settings-list { display: grid; gap: 10px; }
+.settings-card { display: grid; grid-template-columns: 38px 1fr; align-items: start; gap: 13px; padding: 15px; }
+.settings-icon { display: grid; width: 34px; height: 34px; color: #75cce4; background: #173346; border: 1px solid #294d60; border-radius: 9px; place-items: center; }
+.settings-copy h2 { margin: 2px 0 6px; color: #d8e3eb; font-size: 10px; font-weight: 640; }
+.settings-copy > p { max-width: 700px; margin: 0; color: #8498a8; font-size: 8px; line-height: 1.7; }
+.settings-state { display: flex; align-items: center; gap: 6px; margin-top: 10px; color: #73d1a9; font-size: 7px; font-weight: 760; letter-spacing: .08em; }
+.settings-state .status-dot { width: 5px; height: 5px; }
+.settings-state-neutral { color: #8398a8; }
+.settings-state-neutral > span { width: 5px; height: 5px; background: #79abc2; border-radius: 50%; }
