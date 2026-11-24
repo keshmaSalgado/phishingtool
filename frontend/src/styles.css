@@ -522,3 +522,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
   .hero-copy h1 { font-size: clamp(48px, 12vw, 66px); }
   .hero-lede { max-width: 520px; font-size: 12px; }
   .hero-form-heading { align-items: flex-start; flex-direction: column; gap: 2px; margin-top: 23px; }
+  .hero-scan-form { display: grid; height: auto; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 11px 12px; }
+  .hero-scan-form .input-icon { grid-row: 1; }
+  .hero-scan-form input { grid-row: 1; grid-column: 2; min-height: 42px; }
+  .hero-scan-form .button { width: 100%; min-width: 0; min-height: 44px; grid-column: 1 / -1; padding: 0 12px; overflow: visible; font-size: 14px; }
+  .hero-scan-form .button svg { flex: 0 0 17px; }
+  .hero-proof { margin-top: 23px; }
+  .hero-visual { min-height: 440px; margin: -4px 0 -12px; transform: none; }
+  .hero-art { width: min(100%, 430px); }
