@@ -475,3 +475,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .settings-state .status-dot { width: 5px; height: 5px; }
 .settings-state-neutral { color: #8398a8; }
 .settings-state-neutral > span { width: 5px; height: 5px; background: #79abc2; border-radius: 50%; }
+.settings-links { display: flex; gap: 14px; margin-top: 10px; }
+.settings-links a { display: inline-flex; align-items: center; gap: 4px; color: #74c8e2; font-size: 8px; }
+.settings-disclaimer { align-items: center; }
+
+/* Loading / empty guards */
+.loading-view { display: flex; min-height: 70vh; flex-direction: column; align-items: center; justify-content: center; gap: 13px; color: #91a5b5; background: #09131f; font-size: 10px; }
+.loading-spinner { width: 25px; height: 25px; border: 2px solid #26394b; border-top-color: #58c8ec; border-radius: 50%; animation: spin .8s linear infinite; }
+.auth-gate { display: grid; justify-items: center; gap: 10px; max-width: 360px; padding: 18px; text-align: center; }
