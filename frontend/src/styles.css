@@ -530,3 +530,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
   .hero-proof { margin-top: 23px; }
   .hero-visual { min-height: 440px; margin: -4px 0 -12px; transform: none; }
   .hero-art { width: min(100%, 430px); }
+  .hero-bottom { min-height: 54px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; }
+  .hero-bottom > div { gap: 13px; }
+  .how-section { padding: 48px 16px 48px; }
+  .section-heading h2 { font-size: 31px; }
+  .feature-grid { grid-template-columns: 1fr; gap: 10px; }
+  .feature-card { min-height: 147px; }
+  .cta-section { align-items: flex-start; flex-direction: column; margin: 0 auto 32px; padding: 20px; }
+  .cta-section h2 { font-size: 22px; }
