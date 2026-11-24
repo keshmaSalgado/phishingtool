@@ -514,3 +514,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
   .landing-actions { gap: 13px; }
   .landing-nav .brand-mark { width: 44px; height: 44px; }
   .landing-nav .brand-lockup { gap: 8px; }
+  .landing-nav .brand-lockup strong { font-size: 15px; }
+  .landing-nav .button { min-height: 33px; }
+  .hero-section { padding: 0 16px; }
+  .hero-grid { min-height: auto; grid-template-columns: 1fr; gap: 0; padding: 52px 0 20px; }
+  .hero-copy { padding: 0; }
+  .hero-copy h1 { font-size: clamp(48px, 12vw, 66px); }
+  .hero-lede { max-width: 520px; font-size: 12px; }
+  .hero-form-heading { align-items: flex-start; flex-direction: column; gap: 2px; margin-top: 23px; }
