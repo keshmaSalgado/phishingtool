@@ -506,3 +506,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
   .hero-copy { width: min(100%, 680px); margin: 0 auto; }
   .hero-visual { min-height: 430px; transform: none; }
   .hero-art { width: min(100%, 430px); }
+}
+@media (max-width: 760px) {
+  .landing-nav, .hero-section, .how-section, .cta-section, .landing-footer { width: calc(100% - 32px); max-width: none; }
+  .landing-nav { height: 67px; padding: 0 16px; }
+  .landing-nav > nav { display: none; }
+  .landing-actions { gap: 13px; }
+  .landing-nav .brand-mark { width: 44px; height: 44px; }
+  .landing-nav .brand-lockup { gap: 8px; }
