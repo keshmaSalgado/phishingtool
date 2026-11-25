@@ -592,3 +592,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 }
 @media (max-width: 430px) {
   .hero-scan-form { gap: 8px; padding: 10px; }
+  .hero-scan-form input { font-size: 14px; }
+  .hero-visual { min-height: 385px; }
+  .hero-art { width: min(100%, 360px); }
+  .stat-mini-label { font-size: 6px; }
+  .stat-card-top { font-size: 8px; }
+  .page-heading { gap: 8px; }
+  .page-heading > .button { gap: 5px; padding: 0 9px; font-size: 8px; }
+  .page-heading > .button > span { display: none; }
