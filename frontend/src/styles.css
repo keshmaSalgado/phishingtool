@@ -585,3 +585,10 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
   .select-filter select { max-width: none; width: 100%; }
   .history-summary { align-items: flex-start; flex-direction: column; gap: 4px; }
   .history-table .url-cell { max-width: 230px; }
+  .account-card { grid-template-columns: 55px minmax(0, 1fr); gap: 13px; padding: 16px; }
+  .account-avatar { width: 48px; height: 48px; border-radius: 14px; font-size: 19px; }
+  .account-actions { grid-column: 2; justify-items: start; }
+  .account-detail { grid-template-columns: 17px 95px minmax(0, 1fr); }
+}
+@media (max-width: 430px) {
+  .hero-scan-form { gap: 8px; padding: 10px; }
