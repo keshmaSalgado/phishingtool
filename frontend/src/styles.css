@@ -608,3 +608,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
   .date-separator { display: none; }
   .account-detail { grid-template-columns: 17px minmax(70px, .7fr) minmax(0, 1.3fr); gap: 5px; }
   .account-detail strong { overflow-wrap: anywhere; }
+}
+
+/* Shared premium dark design system */
+body { color: var(--text); font-size: 14px; line-height: 1.5; }
+.landing-page, .auth-page, .app-frame, .loading-view { color: var(--text); background: var(--background); }
+.brand-mark { color: var(--accent); background: var(--surface-raised); border-color: var(--border); box-shadow: none; }
+.brand-lockup strong { color: var(--text); font-family: var(--font-display); font-size: 18px; }
+.brand-lockup span { color: var(--muted); font-size: 9px; }
