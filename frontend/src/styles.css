@@ -624,3 +624,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .icon-button { color: var(--muted); }
 .icon-button:hover { color: var(--text); background: var(--surface-raised); border-color: var(--border); }
 .eyebrow-pulse, .status-dot { box-shadow: none; }
+.eyebrow-pulse { background: var(--safe); }
+.status-dot { background: var(--safe); }
+.error-banner { color: #FECACA; background: #EF44441A; border-color: #EF44444D; border-radius: 12px; }
+
+.landing-page { background: var(--background); }
+.landing-nav, .landing-footer, .how-section { border-color: var(--border); }
+.landing-nav > nav a, .nav-login { color: var(--muted); font-size: 13px; }
+.landing-nav > nav a:hover, .nav-login:hover { color: var(--text); }
