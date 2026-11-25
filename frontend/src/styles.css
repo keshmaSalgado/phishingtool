@@ -600,3 +600,11 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
   .page-heading { gap: 8px; }
   .page-heading > .button { gap: 5px; padding: 0 9px; font-size: 8px; }
   .page-heading > .button > span { display: none; }
+  .scanner-mode { padding: 6px; font-size: 6px; }
+  .data-table tbody td { padding-right: 8px; padding-left: 8px; }
+  .history-filters { gap: 5px; }
+  .date-filter { flex: 1 1 120px; }
+  .date-filter input { width: 100%; font-size: 7px; }
+  .date-separator { display: none; }
+  .account-detail { grid-template-columns: 17px minmax(70px, .7fr) minmax(0, 1.3fr); gap: 5px; }
+  .account-detail strong { overflow-wrap: anywhere; }
