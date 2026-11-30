@@ -733,3 +733,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .panel-heading h2 { color: var(--text); font-family: var(--font-display); font-size: 15px; }
 .panel-heading p { color: var(--muted); font-size: 11px; }
 .panel-tag { color: var(--muted); font-size: 9px; }
+.chart-empty { color: var(--muted); font-size: 12px; }
+.chart-empty strong, .history-empty strong { color: var(--text); font-size: 13px; }
+.chart-empty span, .history-empty span { color: var(--muted); font-size: 11px; }
+.empty-chart-icon, .risk-empty > div { color: var(--accent); background: var(--surface-raised); border-color: var(--border); }
+.risk-center strong { color: var(--text); }
+.risk-center span, .risk-legend > div, .risk-empty { color: var(--muted); }
+.risk-legend strong { color: var(--text); }
+.data-table thead th { color: var(--muted); background: var(--surface-raised); border-color: var(--border); font-size: 10px; }
