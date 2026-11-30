@@ -702,3 +702,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .topbar-live { color: var(--safe); font-size: 9px; }
 .avatar { color: var(--text); background: var(--surface-raised); border-color: var(--border); }
 .profile-menu { background: var(--surface-raised); border-color: var(--border); }
+.profile-menu a, .profile-menu button { color: var(--text); font-size: 12px; }
+.profile-menu a:hover, .profile-menu button:hover { background: var(--surface-hover); }
+.page-heading h1 { color: var(--text); font-family: var(--font-display); font-size: 30px; }
+.page-heading p { color: var(--muted); font-size: 13px; }
+.page-eyebrow { font-size: 9px; }
+.app-footer { color: var(--muted); border-color: var(--border); font-size: 10px; }
+.app-footer svg { color: var(--accent); }
+
