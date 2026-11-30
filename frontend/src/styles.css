@@ -686,3 +686,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .auth-form input::placeholder { color: var(--muted); }
 .auth-switch a, .text-link, .settings-links a { color: var(--accent); }
 .auth-switch a:hover, .text-link:hover { color: #9AEFFF; }
+.auth-trust { color: var(--muted); background: var(--surface); border-color: var(--border); border-radius: 10px; font-size: 11px; }
+
+.app-frame { background: var(--background); }
+.sidebar { background: var(--sidebar-background); border-color: var(--border); }
+.workspace-label, .sidebar-version, .sidebar-version span { color: var(--muted); }
+.nav-link { min-height: 44px; color: var(--muted); border-radius: 10px; font-size: 13px; }
+.nav-link:hover { color: var(--text); background: var(--surface-raised); }
+.nav-link-active { color: var(--accent); background: #2563EB1A; border-color: #2563EB40; box-shadow: inset 2px 0 var(--accent-secondary); }
