@@ -671,3 +671,10 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .landing-nav > nav a, .nav-login { font-size: 14px; }
 
 .auth-page { background: var(--background); }
+.auth-left { background: var(--sidebar-background); border-color: var(--border); }
+.auth-left::after { display: none; }
+.auth-story h1 { color: var(--text); font-family: var(--font-display); }
+.auth-story h1 span { color: var(--accent); }
+.auth-story > p, .auth-right-footer { color: var(--muted); }
+.auth-story-line > span { color: var(--muted); font-size: 12px; }
+.auth-kicker, .auth-form-kicker, .auth-form-wrap h2 { color: var(--text); }
