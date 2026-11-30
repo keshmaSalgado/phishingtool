@@ -694,3 +694,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .nav-link { min-height: 44px; color: var(--muted); border-radius: 10px; font-size: 13px; }
 .nav-link:hover { color: var(--text); background: var(--surface-raised); }
 .nav-link-active { color: var(--accent); background: #2563EB1A; border-color: #2563EB40; box-shadow: inset 2px 0 var(--accent-secondary); }
+.nav-link-active svg { color: var(--accent); }
+.sidebar-status { color: var(--safe); background: #10B98112; border-color: #10B98135; border-radius: 10px; font-size: 11px; }
+.topbar { background: #0B1220F2; border-color: var(--border); }
+.breadcrumb { color: var(--muted); font-size: 12px; }
+.breadcrumb strong, .profile-trigger { color: var(--text); }
+.topbar-live { color: var(--safe); font-size: 9px; }
+.avatar { color: var(--text); background: var(--surface-raised); border-color: var(--border); }
+.profile-menu { background: var(--surface-raised); border-color: var(--border); }
