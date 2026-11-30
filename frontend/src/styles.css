@@ -647,3 +647,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .hero-note, .hero-proof p { color: var(--muted); font-size: 14px; }
 .hero-note svg, .input-icon { color: var(--accent); }
 .hero-proof span { border-color: var(--background); }
+.hero-art { filter: drop-shadow(0 16px 36px #00D4FF18); }
+.visual-caption { color: var(--muted); font-size: 12px; }
+.visual-caption svg { color: var(--accent); }
+.hero-bottom { color: var(--muted); border-color: var(--border); font-size: 12px; }
+.hero-bottom > div { color: var(--muted); font-size: 13px; }
+.hero-bottom > div span::before { color: var(--accent); }
+.section-kicker, .eyebrow, .page-eyebrow, .auth-kicker { color: var(--accent); }
+.section-heading h2, .cta-section h2 { color: var(--text); font-family: var(--font-display); }
