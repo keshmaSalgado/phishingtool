@@ -663,3 +663,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .feature-icon { color: var(--accent); background: var(--surface-raised); border-color: var(--border); }
 .feature-index { color: var(--muted); }
 .feature-card h3 { color: var(--text); font-size: 16px; }
+.feature-card p { color: var(--muted); font-size: 15px; }
+.cta-section { background: var(--surface); border-color: var(--border); border-radius: 14px; }
+.cta-section h2 { font-size: 30px; }
+.cta-glow { display: none; }
+.landing-footer p, .landing-footer > span { color: var(--muted); font-size: 13px; }
+.landing-nav > nav a, .nav-login { font-size: 14px; }
+
+.auth-page { background: var(--background); }
