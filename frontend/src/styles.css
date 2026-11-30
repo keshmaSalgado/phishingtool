@@ -741,3 +741,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .risk-center span, .risk-legend > div, .risk-empty { color: var(--muted); }
 .risk-legend strong { color: var(--text); }
 .data-table thead th { color: var(--muted); background: var(--surface-raised); border-color: var(--border); font-size: 10px; }
+.data-table tbody td { color: var(--text); border-color: var(--border); font-size: 12px; }
+.data-table tbody tr:hover { background: #17233880; }
+.url-cell { color: var(--text); font-family: var(--font-mono); font-size: 11px; }
+.url-cell:hover { color: var(--accent); }
+.status-badge { border-radius: 999px; font-size: 9px; }
+.badge-safe { color: var(--safe); background: #10B9811A; border-color: #10B9814D; }
+.badge-safe > span { background: var(--safe); }
+.badge-suspicious { color: var(--suspicious); background: #F59E0B1A; border-color: #F59E0B4D; }
