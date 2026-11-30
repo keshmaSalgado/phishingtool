@@ -678,3 +678,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .auth-story > p, .auth-right-footer { color: var(--muted); }
 .auth-story-line > span { color: var(--muted); font-size: 12px; }
 .auth-kicker, .auth-form-kicker, .auth-form-wrap h2 { color: var(--text); }
+.auth-form-wrap h2 { font-family: var(--font-display); font-size: 30px; }
+.auth-subtitle, .auth-switch { color: var(--muted); font-size: 13px; }
+.auth-form > label { color: var(--text); font-size: 13px; }
+.auth-form input { height: 46px; color: var(--text); background: var(--sidebar-background); border-color: var(--border); border-radius: 10px; font-size: 14px; }
+.auth-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #00D4FF1A; }
+.auth-form input::placeholder { color: var(--muted); }
+.auth-switch a, .text-link, .settings-links a { color: var(--accent); }
+.auth-switch a:hover, .text-link:hover { color: #9AEFFF; }
