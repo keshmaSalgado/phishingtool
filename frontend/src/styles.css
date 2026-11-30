@@ -725,3 +725,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .icon-red { color: var(--phishing); background: #EF44441A; }
 .stat-card > strong { color: var(--text); font-size: 30px; }
 .stat-card > small { color: var(--muted); font-size: 11px; }
+.stat-sparkline span { background: var(--accent-secondary); }
+.green-text { color: var(--safe); }
+.amber-text { color: var(--suspicious); }
+.red-text { color: var(--phishing); }
+.chart-grid { gap: 16px; }
+.panel-heading h2 { color: var(--text); font-family: var(--font-display); font-size: 15px; }
+.panel-heading p { color: var(--muted); font-size: 11px; }
+.panel-tag { color: var(--muted); font-size: 9px; }
