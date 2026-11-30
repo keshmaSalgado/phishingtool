@@ -655,3 +655,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .hero-bottom > div span::before { color: var(--accent); }
 .section-kicker, .eyebrow, .page-eyebrow, .auth-kicker { color: var(--accent); }
 .section-heading h2, .cta-section h2 { color: var(--text); font-family: var(--font-display); }
+.section-heading h2 { font-size: 40px; }
+.section-heading p, .cta-section p { color: var(--muted); font-size: 16px; }
+.section-kicker { font-size: 11px; }
+.feature-card { min-height: 190px; padding: 22px; background: var(--surface); border-color: var(--border); border-radius: 14px; }
+.feature-card:hover { background: var(--surface-raised); border-color: var(--border-bright); transform: translateY(-2px); }
+.feature-icon { color: var(--accent); background: var(--surface-raised); border-color: var(--border); }
+.feature-index { color: var(--muted); }
+.feature-card h3 { color: var(--text); font-size: 16px; }
