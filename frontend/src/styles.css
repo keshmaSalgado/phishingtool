@@ -718,3 +718,10 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 }
 .stat-card { min-height: 132px; padding: 17px; }
 .stat-card-primary { background: var(--surface-raised); border-color: var(--border); }
+.stat-card-top { color: var(--muted); font-size: 12px; }
+.stat-icon { color: var(--accent); background: var(--surface-raised); }
+.icon-green { color: var(--safe); background: #10B9811A; }
+.icon-amber { color: var(--suspicious); background: #F59E0B1A; }
+.icon-red { color: var(--phishing); background: #EF44441A; }
+.stat-card > strong { color: var(--text); font-size: 30px; }
+.stat-card > small { color: var(--muted); font-size: 11px; }
