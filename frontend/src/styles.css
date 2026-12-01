@@ -757,3 +757,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .score-low { background: var(--safe); }
 .score-medium { background: var(--suspicious); }
 .score-high, .score-critical { background: var(--phishing); }
+.muted-cell { color: var(--muted) !important; font-size: 11px !important; }
+.row-arrow { color: var(--muted); }
+.row-arrow:hover { color: var(--accent); background: var(--surface-raised); border-color: var(--border); }
+.table-empty strong, .table-empty span { color: var(--muted); font-size: 12px; }
+.dashboard-footnote, .history-privacy, .settings-disclaimer, .report-bottom-note, .account-footnote { color: var(--muted); font-size: 11px; }
+.dashboard-footnote svg, .report-bottom-note svg, .account-footnote svg, .settings-disclaimer svg { color: var(--accent); }
+
+.scanner-mode { color: var(--safe); background: #10B98112; border-color: #10B98135; border-radius: 10px; font-size: 10px; }
