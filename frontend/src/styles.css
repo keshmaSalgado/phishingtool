@@ -819,3 +819,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .risk-score-large.risk-medium em { color: var(--suspicious); }
 .risk-score-large.risk-high em, .risk-score-large.risk-critical em { color: var(--phishing); }
 .indicator-list li, .model-influence-list li { color: var(--text); font-size: 12px; }
+.indicator-check { color: var(--suspicious); background: #F59E0B1A; }
+.no-indicators { color: var(--safe); font-size: 12px; }
+.explanation-footnote, .confidence-disclaimer { color: var(--muted); background: var(--surface-raised); border-color: var(--border); border-radius: 10px; }
+.explanation-footnote span, .confidence-disclaimer p { color: var(--muted); font-size: 11px; }
+.confidence-value { color: var(--text); font-family: var(--font-mono); font-size: 38px; }
+.confidence-value span { color: var(--accent); }
+.confidence-bar { background: var(--surface-raised); }
+.confidence-bar span { background: var(--accent); }
