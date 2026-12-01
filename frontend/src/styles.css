@@ -796,3 +796,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .risk-low { color: var(--safe); }
 .risk-medium { color: var(--suspicious); }
 .risk-high, .risk-critical { color: var(--phishing); }
+.row-delete { color: var(--muted); }
+.row-delete:hover { color: var(--phishing); background: #EF44441A; border-color: #EF44444D; }
+
+.report-id { color: var(--muted); background: var(--surface-raised); border-color: var(--border); font-family: var(--font-mono); }
+.report-date { color: var(--muted); font-size: 11px; }
+.report-summary { background: #10B98112; border-color: #10B98140; border-radius: 14px; }
+.summary-suspicious { background: #F59E0B12; border-color: #F59E0B40; }
+.summary-phishing { background: #EF444412; border-color: #EF444440; }
