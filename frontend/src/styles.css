@@ -780,3 +780,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .privacy-callout strong, .side-panel-heading h3, .signal-preview-list strong { color: var(--text); font-size: 12px; }
 .privacy-callout span { color: var(--muted); font-size: 11px; }
 .signal-preview-number { color: var(--accent); font-family: var(--font-mono); font-size: 11px; }
+.scanner-warning { color: var(--suspicious); background: #F59E0B12; border-color: #F59E0B35; border-radius: 10px; }
+.scanner-warning p { color: var(--muted); font-size: 11px; }
+.scanner-bottom-note p { color: var(--muted); font-size: 11px; }
+.note-line { background: var(--border); }
+
+.history-toolbar, .history-summary { border-color: var(--border); }
+.history-search input, .select-filter select, .date-filter input { font-size: 12px; }
+.history-search kbd { color: var(--muted); background: var(--surface-raised); border-color: var(--border); }
