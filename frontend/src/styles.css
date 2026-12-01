@@ -788,3 +788,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .history-toolbar, .history-summary { border-color: var(--border); }
 .history-search input, .select-filter select, .date-filter input { font-size: 12px; }
 .history-search kbd { color: var(--muted); background: var(--surface-raised); border-color: var(--border); }
+.select-filter option { color: var(--text); background: var(--surface); }
+.history-summary { color: var(--muted); font-size: 11px; }
+.url-host-sub { color: var(--muted); }
+.risk-score-inline { color: var(--text); font-family: var(--font-mono); font-size: 12px; }
+.risk-score-inline small { color: var(--muted); }
+.risk-low { color: var(--safe); }
+.risk-medium { color: var(--suspicious); }
+.risk-high, .risk-critical { color: var(--phishing); }
