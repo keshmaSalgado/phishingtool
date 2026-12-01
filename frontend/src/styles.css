@@ -804,3 +804,10 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .report-summary { background: #10B98112; border-color: #10B98140; border-radius: 14px; }
 .summary-suspicious { background: #F59E0B12; border-color: #F59E0B40; }
 .summary-phishing { background: #EF444412; border-color: #EF444440; }
+.report-status-icon { color: var(--safe); background: #10B9811A; border-color: #10B98140; }
+.summary-suspicious .report-status-icon { color: var(--suspicious); background: #F59E0B1A; border-color: #F59E0B40; }
+.summary-phishing .report-status-icon { color: var(--phishing); background: #EF44441A; border-color: #EF444440; }
+.report-summary-copy h2 { color: var(--safe); font-family: var(--font-display); font-size: 22px; }
+.summary-suspicious .report-summary-copy h2 { color: var(--suspicious); }
+.summary-phishing .report-summary-copy h2 { color: var(--phishing); }
+.report-summary-copy p, .model-override-note { color: var(--muted); font-size: 12px; }
