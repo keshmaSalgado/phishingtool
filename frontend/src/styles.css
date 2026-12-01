@@ -749,3 +749,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .badge-safe { color: var(--safe); background: #10B9811A; border-color: #10B9814D; }
 .badge-safe > span { background: var(--safe); }
 .badge-suspicious { color: var(--suspicious); background: #F59E0B1A; border-color: #F59E0B4D; }
+.badge-suspicious > span { background: var(--suspicious); }
+.badge-phishing { color: var(--phishing); background: #EF44441A; border-color: #EF44444D; }
+.badge-phishing > span { background: var(--phishing); }
+.score-cell { color: var(--text); font-size: 12px; }
+.score-cell small { color: var(--muted); font-size: 10px; }
+.score-low { background: var(--safe); }
+.score-medium { background: var(--suspicious); }
+.score-high, .score-critical { background: var(--phishing); }
