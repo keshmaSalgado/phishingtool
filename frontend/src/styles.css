@@ -827,3 +827,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .confidence-value span { color: var(--accent); }
 .confidence-bar { background: var(--surface-raised); }
 .confidence-bar span { background: var(--accent); }
+.feature-count, .optional-badge { color: var(--muted); background: var(--surface-raised); border-color: var(--border); border-radius: 7px; font-size: 9px; }
+.feature-value { background: var(--sidebar-background); border-color: var(--border); border-radius: 9px; }
+.feature-value span { color: var(--muted); font-size: 10px; }
+.feature-value strong { color: var(--text); font-family: var(--font-mono); font-size: 11px; }
+.influence-mark { color: var(--accent); background: var(--surface-raised); }
+.optional-badge { color: var(--safe); background: #10B98112; border-color: #10B98135; }
+.threat-intro, .external-confirm { color: var(--muted); background: var(--surface-raised); border-color: var(--border); border-radius: 10px; }
+.threat-intro { font-size: 11px; }
