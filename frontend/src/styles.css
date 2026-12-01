@@ -811,3 +811,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .summary-suspicious .report-summary-copy h2 { color: var(--suspicious); }
 .summary-phishing .report-summary-copy h2 { color: var(--phishing); }
 .report-summary-copy p, .model-override-note { color: var(--muted); font-size: 12px; }
+.model-override-note, .model-override-note strong, .confirm-warning { color: var(--suspicious); }
+.risk-score-large > span { color: var(--muted); font-size: 9px; }
+.risk-score-large > strong { color: var(--text); font-family: var(--font-mono); font-size: 30px; }
+.risk-score-large small { color: var(--muted); }
+.risk-score-large em { color: var(--safe); font-size: 11px; }
+.risk-score-large.risk-medium em { color: var(--suspicious); }
+.risk-score-large.risk-high em, .risk-score-large.risk-critical em { color: var(--phishing); }
+.indicator-list li, .model-influence-list li { color: var(--text); font-size: 12px; }
