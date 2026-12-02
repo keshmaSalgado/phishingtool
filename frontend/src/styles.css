@@ -851,3 +851,10 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .account-card-content h2, .settings-copy h2 { color: var(--text); font-family: var(--font-display); font-size: 18px; }
 .account-card-content > p, .account-detail span, .settings-copy > p { color: var(--muted); font-size: 11px; }
 .account-detail { border-color: var(--border); }
+.account-detail svg, .settings-icon { color: var(--accent); }
+.account-detail strong { color: var(--text); font-size: 11px; }
+.verified-chip, .settings-state { color: var(--safe); font-size: 9px; }
+.settings-copy h2 { font-size: 15px; }
+.settings-state-neutral { color: var(--muted); }
+.settings-links a { font-size: 11px; }
+.loading-spinner { border-color: var(--border); border-top-color: var(--accent); }
