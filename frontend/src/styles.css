@@ -858,3 +858,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .settings-state-neutral { color: var(--muted); }
 .settings-links a { font-size: 11px; }
 .loading-spinner { border-color: var(--border); border-top-color: var(--accent); }
+.auth-gate svg { color: var(--suspicious); }
+
+@media (max-width: 760px) {
+  .hero-form-heading { align-items: flex-start; flex-direction: column; gap: 2px; margin: 23px 2px 9px; }
+  .hero-scan-form .button { min-width: 0; }
+  .landing-nav .brand-mark { width: 44px; height: 44px; }
+  .landing-nav .brand-lockup { gap: 8px; }
+  .landing-nav .brand-lockup strong { font-size: 15px; }
