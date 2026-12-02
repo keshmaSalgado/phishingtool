@@ -835,3 +835,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
 .optional-badge { color: var(--safe); background: #10B98112; border-color: #10B98135; }
 .threat-intro, .external-confirm { color: var(--muted); background: var(--surface-raised); border-color: var(--border); border-radius: 10px; }
 .threat-intro { font-size: 11px; }
+.external-confirm strong, .threat-result strong { color: var(--text); font-size: 12px; }
+.confirm-url { color: var(--text); font-family: var(--font-mono); font-size: 11px; }
+.confirm-warning, .consent-check, .threat-result { font-size: 11px; }
+.consent-check { color: var(--muted); }
+.consent-check input { accent-color: var(--accent); }
+.threat-result { background: var(--surface-raised); border-color: var(--border); border-radius: 10px; }
+.threat-result-dot { background: var(--safe); }
+.threat-malicious .threat-result-dot { background: var(--phishing); }
