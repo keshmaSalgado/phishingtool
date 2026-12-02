@@ -866,3 +866,11 @@ body { color: var(--text); font-size: 14px; line-height: 1.5; }
   .landing-nav .brand-mark { width: 44px; height: 44px; }
   .landing-nav .brand-lockup { gap: 8px; }
   .landing-nav .brand-lockup strong { font-size: 15px; }
+  .landing-footer .brand-mark { width: 44px; height: 44px; }
+  .section-heading h2 { font-size: 32px; }
+  .cta-section h2 { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
