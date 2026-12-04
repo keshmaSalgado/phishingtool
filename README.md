@@ -13,3 +13,11 @@ PhishShield AI is a full-stack URL triage application built with React, TypeScri
 - Dashboard charts, scan history search and filters, individual reports, and per-scan deletion.
 - Optional VirusTotal and Google Safe Browsing checks. A user must explicitly choose a provider and confirm submission for each URL.
 - Responsive dark cybersecurity interface with separate landing, login, registration, dashboard, scanner, results, history, profile, and settings views.
+- Docker Compose deployment with PostgreSQL, FastAPI, and an Nginx-served frontend.
+
+## Architecture
+
+```text
+Browser
+  React + TypeScript + Tailwind + Recharts
+        │ same-origin /api (Nginx in Compose; Vite proxy in development)
