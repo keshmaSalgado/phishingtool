@@ -26,3 +26,10 @@ services:
         required: false
     environment:
       APP_ENV: ${APP_ENV:-development}
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-phishshield-local-only}
+      DATABASE_URL: postgresql+psycopg://phishshield:${POSTGRES_PASSWORD:-phishshield-local-only}@db:5432/phishshield
+      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-http://localhost:5173}
+      MODEL_PATH: /app/artifacts/model.joblib
+      TRAINING_DATA_PATH: /app/data/urls.csv
+    volumes:
