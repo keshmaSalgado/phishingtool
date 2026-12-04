@@ -21,3 +21,10 @@ PhishShield AI is a full-stack URL triage application built with React, TypeScri
 Browser
   React + TypeScript + Tailwind + Recharts
         │ same-origin /api (Nginx in Compose; Vite proxy in development)
+        ▼
+FastAPI ─────────────── PostgreSQL
+  │                       SQLAlchemy + Alembic
+  ├─ Static URL analysis
+  ├─ Risk rules + explanations
+  ├─ Optional locally loaded sklearn artifact
+  └─ Explicitly requested provider checks only
