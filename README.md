@@ -36,3 +36,11 @@ The scanner does not resolve DNS, follow redirects, or make HTTP requests to sub
 
 | Area | Tools |
 |---|---|
+| Frontend | React, TypeScript, Vite, Tailwind CSS, React Router, Axios, Recharts, Lucide, Framer Motion |
+| API | Python, FastAPI, Pydantic, SQLAlchemy, Alembic |
+| Authentication | JWT bearer tokens, Argon2 password hashing |
+| ML | scikit-learn Random Forest and Decision Tree, pandas, NumPy, Joblib |
+| Persistence | PostgreSQL |
+| Operations | Docker Compose, Nginx, environment-based configuration |
+| Tests | Pytest, Vitest, Testing Library |
+
