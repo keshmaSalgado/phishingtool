@@ -28,3 +28,11 @@ FastAPI ─────────────── PostgreSQL
   ├─ Risk rules + explanations
   ├─ Optional locally loaded sklearn artifact
   └─ Explicitly requested provider checks only
+```
+
+The scanner does not resolve DNS, follow redirects, or make HTTP requests to submitted URLs. The optional provider adapters only call the provider APIs; they do not automatically run when a scan is submitted.
+
+## Technology
+
+| Area | Tools |
+|---|---|
