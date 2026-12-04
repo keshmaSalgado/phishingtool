@@ -33,3 +33,10 @@ services:
       MODEL_PATH: /app/artifacts/model.joblib
       TRAINING_DATA_PATH: /app/data/urls.csv
     volumes:
+      - ./data:/app/data:ro
+      - model_artifacts:/app/artifacts
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
