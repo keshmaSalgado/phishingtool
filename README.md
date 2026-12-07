@@ -105,3 +105,10 @@ If Python 3.12 is not installed, use the available Python launcher version with 
 | `GOOGLE_SAFE_BROWSING_API_KEY` | Optional server-side key; never put it in frontend configuration. |
 | `MODEL_PATH` | Trusted local Joblib artifact path. No model is included by default. |
 | `TRAINING_DATA_PATH` | Optional path to operator-provided labeled URL CSV data. |
+
+The API signing key and provider keys are not compiled into the frontend. The browser keeps its short-lived bearer token in `sessionStorage`; as with any browser-stored token, an XSS vulnerability could expose it, so keep dependencies patched and preserve the restrictive content security policy.
+
+## API
+
+All application endpoints are under `/api`. Interactive Swagger documentation is available at `/docs`.
+
