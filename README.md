@@ -59,3 +59,11 @@ Requirements: Docker Desktop with Docker Compose.
 4. Open:
    - Frontend: <http://localhost:5173>
    - FastAPI documentation: <http://localhost:5173/docs>
+
+The API is bound to `127.0.0.1:8000` for local Vite development; Nginx proxies API and documentation requests when using the Compose frontend. PostgreSQL is bound to localhost for local development. Compose applies the Alembic migration before starting the API.
+
+To stop the stack, use `Ctrl+C`; then `docker compose down`. The named PostgreSQL and model-artifact volumes are retained unless explicitly removed.
+
+## Local development
+
+Use Python 3.12 or newer, Node.js 22.12+ (Node 24 is recommended), npm, and a PostgreSQL server. The checked-in `.env.example` is configured for the Compose database on `localhost:5432`; if that port is occupied, set `POSTGRES_PORT` to an available host port.
