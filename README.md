@@ -97,3 +97,11 @@ If Python 3.12 is not installed, use the available Python launcher version with 
 | `APP_ENV` | `development` or `production`; production requires a configured secret. |
 | `SECRET_KEY` | JWT signing key; use a random value of at least 32 characters. |
 | `DATABASE_URL` | SQLAlchemy PostgreSQL URL. Compose overrides the host with its database service. |
+| `POSTGRES_PASSWORD` | Local Compose database password. Change it before deployment. |
+| `POSTGRES_PORT` | Host port for the local Compose database; defaults to `5432`. |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | Maximum bearer-token lifetime. |
+| `FRONTEND_ORIGINS` | Comma-separated CORS origins. Restrict this to the deployed frontend origin. |
+| `VIRUSTOTAL_API_KEY` | Optional server-side key; never put it in frontend configuration. |
+| `GOOGLE_SAFE_BROWSING_API_KEY` | Optional server-side key; never put it in frontend configuration. |
+| `MODEL_PATH` | Trusted local Joblib artifact path. No model is included by default. |
+| `TRAINING_DATA_PATH` | Optional path to operator-provided labeled URL CSV data. |
