@@ -74,3 +74,11 @@ Copy-Item .env.example .env
 py -3.12 -m pip install -r backend\requirements.txt
 docker compose up -d db
 py -3.12 -m alembic -c backend\alembic.ini upgrade head
+py -3.12 -m uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000
+```
+
+In another terminal:
+
+```powershell
+npm install
+npm run dev
