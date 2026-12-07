@@ -82,3 +82,10 @@ In another terminal:
 ```powershell
 npm install
 npm run dev
+```
+
+The Vite server runs on <http://localhost:5173> and proxies `/api`, `/docs`, `/redoc`, and `/openapi.json` to the local API at port 8000.
+
+If Python 3.12 is not installed, use the available Python launcher version with compatible wheels (for example `py -3.14` on Windows).
+
+## Environment configuration
