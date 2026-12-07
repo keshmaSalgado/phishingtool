@@ -112,3 +112,11 @@ The API signing key and provider keys are not compiled into the frontend. The br
 
 All application endpoints are under `/api`. Interactive Swagger documentation is available at `/docs`.
 
+| Method | Path | Purpose |
+|---|---|---|
+| `POST` | `/api/auth/register` | Register a user; password must be at least 12 characters. |
+| `POST` | `/api/auth/login` | Exchange email/password for a short-lived bearer token. |
+| `GET` | `/api/auth/me` | Return the authenticated user's profile. |
+| `POST` | `/api/scanner/scan` | Validate and analyze a URL; saves a scan for the authenticated user. |
+| `GET` | `/api/scanner/history` | Search/filter the current user's scans with pagination. |
+| `GET` | `/api/scanner/{scan_id}` | Retrieve a scan owned by the current user. |
