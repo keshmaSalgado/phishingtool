@@ -89,3 +89,11 @@ The Vite server runs on <http://localhost:5173> and proxies `/api`, `/docs`, `/r
 If Python 3.12 is not installed, use the available Python launcher version with compatible wheels (for example `py -3.14` on Windows).
 
 ## Environment configuration
+
+`.env.example` lists supported variables. Important values:
+
+| Variable | Purpose |
+|---|---|
+| `APP_ENV` | `development` or `production`; production requires a configured secret. |
+| `SECRET_KEY` | JWT signing key; use a random value of at least 32 characters. |
+| `DATABASE_URL` | SQLAlchemy PostgreSQL URL. Compose overrides the host with its database service. |
