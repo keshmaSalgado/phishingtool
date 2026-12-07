@@ -67,3 +67,10 @@ To stop the stack, use `Ctrl+C`; then `docker compose down`. The named PostgreSQ
 ## Local development
 
 Use Python 3.12 or newer, Node.js 22.12+ (Node 24 is recommended), npm, and a PostgreSQL server. The checked-in `.env.example` is configured for the Compose database on `localhost:5432`; if that port is occupied, set `POSTGRES_PORT` to an available host port.
+
+```powershell
+Copy-Item .env.example .env
+# Edit .env and replace SECRET_KEY and POSTGRES_PASSWORD.
+py -3.12 -m pip install -r backend\requirements.txt
+docker compose up -d db
+py -3.12 -m alembic -c backend\alembic.ini upgrade head
