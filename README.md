@@ -51,3 +51,11 @@ Requirements: Docker Desktop with Docker Compose.
 1. Copy `.env.example` to `.env`.
 2. Replace `SECRET_KEY` and `POSTGRES_PASSWORD` with strong random values. The example values are for local development only.
 3. Start the stack:
+
+   ```powershell
+   docker compose up --build
+   ```
+
+4. Open:
+   - Frontend: <http://localhost:5173>
+   - FastAPI documentation: <http://localhost:5173/docs>
