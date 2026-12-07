@@ -44,3 +44,10 @@ The scanner does not resolve DNS, follow redirects, or make HTTP requests to sub
 | Operations | Docker Compose, Nginx, environment-based configuration |
 | Tests | Pytest, Vitest, Testing Library |
 
+## Quick start with Docker
+
+Requirements: Docker Desktop with Docker Compose.
+
+1. Copy `.env.example` to `.env`.
+2. Replace `SECRET_KEY` and `POSTGRES_PASSWORD` with strong random values. The example values are for local development only.
+3. Start the stack:
