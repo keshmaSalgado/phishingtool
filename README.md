@@ -150,3 +150,11 @@ With Docker, place the CSV at `data/urls.csv` and run:
 ```powershell
 docker compose exec backend python -m app.ml.train --data /app/data/urls.csv --output /app/artifacts/model.joblib
 docker compose restart backend
+```
+
+The training command makes a stratified holdout split (at least one example per class in each split), compares a class-weighted Random Forest and Decision Tree, selects by macro F1, and writes the evaluation and source-data SHA-256 into the Joblib artifact. It reports accuracy, macro precision/recall/F1, confusion matrices, and binary or multiclass ROC-AUC when applicable. It does not claim that a holdout score proves real-world performance. Training fails when the dataset is too small, labels are unsupported, or examples conflict.
+
+### Evaluation results
+
+**Not evaluated:** no real labeled dataset was supplied with this project. The default installation has no trained model and makes no ML performance claim. Run the training command with a documented dataset to produce actual metrics.
+
