@@ -181,3 +181,10 @@ Foreign keys, uniqueness, risk-score constraints, and user/date indexes are incl
 
 ## Tests and checks
 
+```powershell
+py -3.12 -m pytest -c backend\pyproject.toml backend\tests -q
+py -3.12 -m ruff check backend
+npm run test
+npm run typecheck
+npm run build
+```
