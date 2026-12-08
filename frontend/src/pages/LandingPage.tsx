@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../auth";
+import ThemeToggle from "../components/ThemeToggle";
 
 const capabilities = [
   { icon: Radar, title: "Static URL analysis", text: "Inspect URL structure without opening the destination or exposing your network." },
@@ -29,6 +30,7 @@ export default function LandingPage() {
         <Link className="brand-lockup" to="/"><div className="brand-mark"><img src="/phishing-shield-security-scan.webp" alt="" /></div><div><strong>phishshield</strong><span>AI SECURITY</span></div></Link>
         <nav aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#security">Features</a></nav>
         <div className="landing-actions">
+          <ThemeToggle />
           {user ? <Link className="button button-outline button-small" to="/app">Open dashboard <ArrowRight size={15} /></Link> : <><Link className="nav-login" to="/login">Log in</Link><Link className="button button-primary button-small" to="/register">Get started <ChevronRight size={15} /></Link></>}
         </div>
       </motion.header>
