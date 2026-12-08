@@ -173,3 +173,11 @@ Foreign keys, uniqueness, risk-score constraints, and user/date indexes are incl
 - **No URL fetching:** the scanner parses text only. It never follows redirects, downloads content, executes URLs, or performs DNS resolution.
 - **External disclosure is opt-in:** provider checks are separate API requests requiring a positive confirmation for each saved scan. Do not check URLs containing secrets or private information.
 - **Private targets:** literal non-global IPs and common local/reserved hostname suffixes are blocked for provider checks. The application does not resolve public-looking domains; do not submit a hostname that may resolve to an internal service. The provider's own handling is outside this application's control.
+- **Authentication and authorization:** Argon2 hashes, expiring JWTs, and owner-scoped query filters protect scan history. SQLAlchemy parameterizes database operations.
+- **Rate limits:** sensitive endpoints have per-IP limits. The default limiter is process-local; use a shared rate-limit store or an edge gateway for horizontally scaled deployments.
+- **Browser and API controls:** CORS origins are configurable; security headers and a restrictive frontend CSP are configured. The API container is not published by the Compose stack.
+- **Sensitive URLs:** scans are stored in the user's database history. User-info credentials are redacted, but query strings may contain sensitive tokens. Avoid submitting secrets and restrict database access/retention.
+- **Model artifacts:** Joblib/pickle artifacts can execute code when loaded. Only load artifacts trained by a trusted operator; never accept uploaded model files.
+
+## Tests and checks
+
