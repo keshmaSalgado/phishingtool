@@ -158,3 +158,11 @@ The training command makes a stratified holdout split (at least one example per 
 
 **Not evaluated:** no real labeled dataset was supplied with this project. The default installation has no trained model and makes no ML performance claim. Run the training command with a documented dataset to produce actual metrics.
 
+## Database
+
+Alembic manages the initial schema:
+
+- `users`: unique username/email and Argon2 password hash.
+- `scans`: owner, original/redacted and normalized URL, verdict, risk score, confidence type, features, indicators, status, and timestamp.
+- `threat_intelligence_results`: provider-specific result and timestamp, cascaded with the associated scan.
+
