@@ -14,6 +14,7 @@ import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../auth";
+import ThemeToggle from "./ThemeToggle";
 
 const mainNavigation = [
   { to: "/app", label: "Overview", icon: LayoutDashboard, end: true },
@@ -62,6 +63,7 @@ export default function AppShell() {
           <div className="breadcrumb"><span>Workspace</span><span className="breadcrumb-divider">/</span><strong>Security</strong></div>
           <div className="topbar-right">
             <span className="topbar-live"><span className="status-dot" /> SYSTEM OPERATIONAL</span>
+            <ThemeToggle />
             <div className="profile-wrap">
               <button className="profile-trigger" onClick={() => setProfileOpen(!profileOpen)} aria-expanded={profileOpen}>
                 <span className="avatar">{user?.username.slice(0, 1).toUpperCase() ?? "U"}</span>
