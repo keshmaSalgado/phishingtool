@@ -127,3 +127,11 @@ All application endpoints are under `/api`. Interactive Swagger documentation is
 | `GET` | `/api/dashboard/scan-history` | User-specific daily scan counts. |
 | `POST` | `/api/threat-intelligence/check` | Explicitly submit a saved scan to one selected provider. |
 
+Protected routes require `Authorization: Bearer <access_token>`. Scanner input accepts absolute HTTP(S) URLs (or a hostname, which is treated as HTTPS for parsing); non-web schemes, invalid ports, control characters, malformed domains, and URLs longer than 2048 characters are rejected. URL user-info credentials are redacted before persistence. Scan responses distinguish `confidence_kind: "heuristic"` from `"model"` and include extracted features and only the indicators actually detected. For a model-backed scan, the report also shows one-feature sensitivity probes: each non-zero input is set to zero with other inputs held fixed; these are not causal explanations and may miss feature interactions. A more severe static-rule assessment can raise the final label above the raw classifier output.
+
+Threat-intelligence requests require a saved scan ID and `confirm_external_submission: true`. They return provider status separately from the local prediction, including `not_configured`, `not_found`, `rate_limited`, and provider failure states. Private/non-global IP literals and local/reserved hostnames are rejected. Do not submit confidential URLs: provider retention and analysis are controlled by the external provider.
+
+## Machine-learning data and evaluation
+
+No URL dataset, trained model, or performance numbers are bundled. The application starts with transparent rule-based scoring and labels that mode as `heuristic`. A real labeled dataset must be supplied before the ML model is enabled.
+
