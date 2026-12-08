@@ -120,3 +120,10 @@ All application endpoints are under `/api`. Interactive Swagger documentation is
 | `POST` | `/api/scanner/scan` | Validate and analyze a URL; saves a scan for the authenticated user. |
 | `GET` | `/api/scanner/history` | Search/filter the current user's scans with pagination. |
 | `GET` | `/api/scanner/{scan_id}` | Retrieve a scan owned by the current user. |
+| `DELETE` | `/api/scanner/{scan_id}` | Delete an owned scan and dependent provider results. |
+| `GET` | `/api/dashboard/stats` | User-specific totals by classification. |
+| `GET` | `/api/dashboard/recent-scans` | Recent user scans. |
+| `GET` | `/api/dashboard/risk-distribution` | User-specific score-band distribution. |
+| `GET` | `/api/dashboard/scan-history` | User-specific daily scan counts. |
+| `POST` | `/api/threat-intelligence/check` | Explicitly submit a saved scan to one selected provider. |
+
