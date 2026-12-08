@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { getErrorMessage } from "../api";
 import { useAuth } from "../auth";
+import ThemeToggle from "../components/ThemeToggle";
 
 export default function AuthPage({ mode }: { mode: "login" | "register" }) {
   const isRegister = mode === "register";
@@ -41,7 +42,7 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
         <div className="auth-bottom">PHISHSHIELD AI <span>•</span> RESPONSIBLE URL TRIAGE</div>
       </div>
       <div className="auth-right">
-        <Link className="back-link" to="/"><ArrowLeft size={15} /> Back to home</Link>
+        <div className="auth-top-actions"><ThemeToggle /><Link className="back-link" to="/"><ArrowLeft size={15} /> Back to home</Link></div>
         <div className="auth-form-wrap">
           <div className="auth-form-kicker">{isRegister ? "YOUR SECURITY WORKSPACE" : "WELCOME BACK"}</div>
           <h2>{isRegister ? "Create your account" : "Sign in to PhishShield"}</h2>
