@@ -188,3 +188,11 @@ npm run test
 npm run typecheck
 npm run build
 ```
+
+Backend tests use an isolated in-memory SQLite database; the deployed application uses PostgreSQL. Tests cover URL parsing and scoring, password hashing/JWTs, user-scoped API flows, and explicit/private-target threat-check behavior. Frontend tests cover the scanner form's API submission and report navigation.
+
+## Screenshots
+
+![PhishShield AI landing page](./docs/screenshots/landing-page.png)
+
+The responsive application views can be previewed by running the frontend. No verdict screenshot or sample model score is committed: displayed analysis results should come from a real submitted URL and the configured scanner.
