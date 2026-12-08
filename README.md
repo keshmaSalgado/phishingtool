@@ -135,3 +135,11 @@ Threat-intelligence requests require a saved scan ID and `confirm_external_submi
 
 No URL dataset, trained model, or performance numbers are bundled. The application starts with transparent rule-based scoring and labels that mode as `heuristic`. A real labeled dataset must be supplied before the ML model is enabled.
 
+The training CSV must contain:
+
+```csv
+url,label
+https://example.org/,safe
+https://some-labeled-phishing-url.invalid/,phishing
+```
+
