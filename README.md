@@ -166,3 +166,10 @@ Alembic manages the initial schema:
 - `scans`: owner, original/redacted and normalized URL, verdict, risk score, confidence type, features, indicators, status, and timestamp.
 - `threat_intelligence_results`: provider-specific result and timestamp, cascaded with the associated scan.
 
+Foreign keys, uniqueness, risk-score constraints, and user/date indexes are included in the migration under `backend/alembic/versions/`.
+
+## Security considerations
+
+- **No URL fetching:** the scanner parses text only. It never follows redirects, downloads content, executes URLs, or performs DNS resolution.
+- **External disclosure is opt-in:** provider checks are separate API requests requiring a positive confirmation for each saved scan. Do not check URLs containing secrets or private information.
+- **Private targets:** literal non-global IPs and common local/reserved hostname suffixes are blocked for provider checks. The application does not resolve public-looking domains; do not submit a hostname that may resolve to an internal service. The provider's own handling is outside this application's control.
