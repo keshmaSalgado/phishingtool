@@ -143,3 +143,10 @@ https://example.org/,safe
 https://some-labeled-phishing-url.invalid/,phishing
 ```
 
+Use a properly sourced dataset with documented provenance, collection date, label definitions, and license. Do not use synthetic/random labels as performance evidence, and do not commit datasets containing personal or restricted URLs. Accepted labels include `safe`/`legitimate`/`benign`/`good`/`0`, `suspicious`, and `phishing`/`malicious`/`bad`/`1`. Rows are URL-normalized, duplicate URLs are collapsed, and conflicting labels or invalid input rows fail training instead of being silently dropped.
+
+With Docker, place the CSV at `data/urls.csv` and run:
+
+```powershell
+docker compose exec backend python -m app.ml.train --data /app/data/urls.csv --output /app/artifacts/model.joblib
+docker compose restart backend
